@@ -1,0 +1,150 @@
+{
+  "cases_failed": 0,
+  "cases_passed": 12,
+  "cases_total": 12,
+  "checks": [
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_p99",
+      "name": "RAY p99 ≤ 200µs",
+      "note": "逐次 p99=100µs，批量均值=35.68µs",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_p99",
+      "name": "CIRCLE p99 ≤ 200µs",
+      "note": "逐次 p99=58µs，批量均值=22.88µs",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_p99",
+      "name": "RECT p99 ≤ 200µs",
+      "note": "逐次 p99=50µs，批量均值=21.30µs",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_p99",
+      "name": "CELLS p99 ≤ 200µs",
+      "note": "逐次 p99=62µs，批量均值=29.24µs",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_p99",
+      "name": "GROUND_RING p99 ≤ 200µs",
+      "note": "逐次 p99=109µs，批量均值=42.12µs",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "query_frame",
+      "name": "18 次/帧 合计 p99 ≤ 3.6 ms",
+      "note": "p50=0.414ms p99=1.042ms",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "query_invariant",
+      "name": "升序违规 = 0",
+      "note": "C-3 全序",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "query_invariant",
+      "name": "alive-only 违规 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": -3,
+      "expected": -3,
+      "group": "engine_semantics",
+      "name": "int/int 负数向零截断",
+      "note": "-7/2；若为 -4 则须改 floor 口径",
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "group": "engine_semantics",
+      "name": "% 符号随被除数",
+      "note": "-7%3",
+      "pass": true
+    },
+    {
+      "actual": -3.5,
+      "expected": -3.5,
+      "group": "engine_semantics",
+      "name": "浮点除可用",
+      "note": "float(a)/float(b)；注：4.7.2 无 fdiv() 全局函数，须自实现",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "engine_semantics",
+      "name": "全序键不依赖 sort_custom 稳定性",
+      "note": "实测 observed_stable=true；无论真假都必须带唯一分量",
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official) (build ed1daf0bf001b61586d9930840f2f1394092c079)",
+  "extra": {
+    "harness": "main_scene",
+    "note": "构建类型见 runtime.build：build=release 时即正式判定值；editor 时绝对值偏保守"
+  },
+  "metrics": {
+    "batch_avg_us_CELLS": 29.24,
+    "batch_avg_us_CIRCLE": 22.88,
+    "batch_avg_us_GROUND_RING": 42.12,
+    "batch_avg_us_RAY": 35.68,
+    "batch_avg_us_RECT": 21.3,
+    "dead_leaks": 0,
+    "engine_div_zero_float": "inf",
+    "engine_fdiv_neg": -3.5,
+    "engine_int_div_neg": -3,
+    "engine_int_div_neg2": -3,
+    "engine_mod_neg": -1,
+    "engine_mod_neg2": 1,
+    "engine_sort_custom_stable": true,
+    "frame_query_ms_p99": 1.042,
+    "frame_query_us_p50": 414,
+    "frame_query_us_p99": 1042,
+    "order_violations": 0,
+    "p50_us_CELLS": 22,
+    "p50_us_CIRCLE": 19,
+    "p50_us_GROUND_RING": 27,
+    "p50_us_RAY": 50,
+    "p50_us_RECT": 19,
+    "p99_us_CELLS": 62,
+    "p99_us_CIRCLE": 58,
+    "p99_us_GROUND_RING": 109,
+    "p99_us_RAY": 100,
+    "p99_us_RECT": 50,
+    "p99_us_all_shapes": 89,
+    "query_calls_total": 18200,
+    "sort_custom_observed_stable": true
+  },
+  "report": "spike2_query",
+  "runtime": {
+    "build": "debug/editor",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "cpu_cores": 12,
+    "elapsed_ms": 565,
+    "is_debug_build": true,
+    "static_mem_bytes": 25522418
+  },
+  "verdict": "PASS"
+}

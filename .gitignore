@@ -1,0 +1,35 @@
+# 《织咒》仓库级忽略规则
+# 纪律：设计文档、进度日志、spike 原始报告（JSON）**都要进版本库**——
+#       冷机/热态两套数据是 ADR-005 结论的证据，丢了就无法复核。
+
+# ---------- 构建产物 ----------
+code/build_release/
+*.exe
+*.x86_64
+*.pck
+*.zip
+
+# ---------- 引擎缓存 ----------
+code/godot/.godot/
+code/godot/android/
+code/godot/export_presets.cfg.bak
+
+# ---------- 本地探针/冒烟产物 ----------
+production/spike_results/_ci_smoke*/
+production/spike_results/ci*/
+production/spike_results/_stdout.txt
+production/spike_results/_stderr.txt
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# ---------- 系统/编辑器 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp

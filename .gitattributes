@@ -1,0 +1,23 @@
+# 行尾统一 LF —— 本仓库要在 Windows 本机与 Linux CI 上跑同一套脚本
+# （pwsh 7 与 bash 都能正确处理 LF；混合 CRLF 会让 diff 噪声盖住真实改动）
+* text=auto eol=lf
+
+*.ps1   text eol=lf
+*.gd    text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.sh    text eol=lf
+*.tscn  text eol=lf
+*.godot text eol=lf
+*.cfg   text eol=lf
+
+# 二进制
+*.exe          binary
+*.x86_64       binary
+*.pck          binary
+*.png          binary
+*.jpg          binary
+*.zip          binary

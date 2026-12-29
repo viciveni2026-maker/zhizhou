@@ -1,0 +1,425 @@
+{
+  "cases_failed": 0,
+  "cases_passed": 43,
+  "cases_total": 43,
+  "checks": [
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "equivalence",
+      "name": "内联 mix32 与 Kernel.mix32 一致（4096 抽样）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "equivalence",
+      "name": "九档闭式与阈值链一致（4096 抽样）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4223086992,
+      "expected": 4223086992,
+      "group": "determinism",
+      "name": "control worker=1 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "control worker=1 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "determinism",
+      "name": "control worker=1 归并段数 == 1",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4223086992,
+      "expected": 4223086992,
+      "group": "determinism",
+      "name": "control worker=2 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "control worker=2 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "determinism",
+      "name": "control worker=2 归并段数 == 2",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4223086992,
+      "expected": 4223086992,
+      "group": "determinism",
+      "name": "control worker=4 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "control worker=4 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "group": "determinism",
+      "name": "control worker=4 归并段数 == 4",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4223086992,
+      "expected": 4223086992,
+      "group": "determinism",
+      "name": "control worker=8 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "control worker=8 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "group": "determinism",
+      "name": "control worker=8 归并段数 == 8",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "calls worker=1 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "calls worker=1 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "determinism",
+      "name": "calls worker=1 归并段数 == 1",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "calls worker=2 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "calls worker=2 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "determinism",
+      "name": "calls worker=2 归并段数 == 2",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "calls worker=4 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "calls worker=4 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "group": "determinism",
+      "name": "calls worker=4 归并段数 == 4",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "calls worker=8 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "calls worker=8 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "group": "determinism",
+      "name": "calls worker=8 归并段数 == 8",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "inline worker=1 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "inline worker=1 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "group": "determinism",
+      "name": "inline worker=1 归并段数 == 1",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "inline worker=2 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "inline worker=2 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "group": "determinism",
+      "name": "inline worker=2 归并段数 == 2",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "inline worker=4 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "inline worker=4 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "group": "determinism",
+      "name": "inline worker=4 归并段数 == 4",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "determinism",
+      "name": "inline worker=8 digest 与 1 段逐位一致",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 1224561,
+      "expected": 1224561,
+      "group": "determinism",
+      "name": "inline worker=8 覆盖线数 == 1224561",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "group": "determinism",
+      "name": "inline worker=8 归并段数 == 8",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3349839720,
+      "expected": 3349839720,
+      "group": "equivalence",
+      "name": "calls 与 inline 全量 digest 逐位一致（1224561 行）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "equivalence",
+      "name": "calls 与 inline 的违规计数一致（同 ordinal 语义）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "gate",
+      "name": "46 断言外推 ≤ 60 s（最佳：inline / 8 worker）",
+      "note": "实测 0.830 s → 外推 12.726 s（0.21× 门）",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "gate",
+      "name": "并行确有收益（相对 calls 单线程 speedup > 1）",
+      "note": "speedup 7.96×",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "gate",
+      "name": "峰值内存增量 ≤ 512 MB",
+      "note": "实测 0.00 MB",
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official) (build ed1daf0bf001b61586d9930840f2f1394092c079)",
+  "extra": {
+    "adr": "ADR-005",
+    "determinism_ref": "S14-A01 / S14-A11 / B-14",
+    "gate_seconds": 60.0,
+    "harness": "main_scene",
+    "note": "3 条断言实测 + 46 条线性外推；每线输入由 ordinal 派生（非共享 RNG）故可切域；不含 canonicalBytes 枚举/排序成本",
+    "workloads": {
+      "calls": "每线 Kernel.mix32 ×1 + _tier ×6",
+      "control": "纯整数运算，仅作硬件并行上限对照，不参与 S14 判定",
+      "inline": "同语义但内联，零函数调用"
+    }
+  },
+  "metrics": {
+    "assertions_matrix": 46,
+    "assertions_measured": 3,
+    "best_elapsed_s": 0.83,
+    "best_mode": "inline",
+    "best_workers": 8,
+    "calls_per_line_us": 5.398,
+    "calls_serial_s": 6.61,
+    "calls_workers_1_s": 6.61,
+    "calls_workers_2_efficiency": 0.83,
+    "calls_workers_2_s": 3.999,
+    "calls_workers_2_speedup": 1.65,
+    "calls_workers_4_efficiency": 0.41,
+    "calls_workers_4_s": 4.063,
+    "calls_workers_4_speedup": 1.63,
+    "calls_workers_8_efficiency": 0.27,
+    "calls_workers_8_s": 3.086,
+    "calls_workers_8_speedup": 2.14,
+    "control_per_line_us": 0.867,
+    "control_serial_s": 1.061,
+    "control_workers_1_s": 1.061,
+    "control_workers_2_efficiency": 0.91,
+    "control_workers_2_s": 0.586,
+    "control_workers_2_speedup": 1.81,
+    "control_workers_4_efficiency": 0.3,
+    "control_workers_4_s": 0.873,
+    "control_workers_4_speedup": 1.22,
+    "control_workers_8_efficiency": 0.17,
+    "control_workers_8_s": 0.78,
+    "control_workers_8_speedup": 1.36,
+    "cpu_cores": 12,
+    "extrapolated_46_s": 12.726,
+    "gate_headroom_x": 4.71,
+    "gate_seconds": 60.0,
+    "inline_per_line_us": 1.531,
+    "inline_serial_s": 1.875,
+    "inline_workers_1_s": 1.875,
+    "inline_workers_2_efficiency": 0.87,
+    "inline_workers_2_s": 1.084,
+    "inline_workers_2_speedup": 1.73,
+    "inline_workers_4_efficiency": 0.47,
+    "inline_workers_4_s": 0.989,
+    "inline_workers_4_speedup": 1.9,
+    "inline_workers_8_efficiency": 0.28,
+    "inline_workers_8_s": 0.83,
+    "inline_workers_8_speedup": 2.26,
+    "lines": 1224561,
+    "mem_delta_mb": 0.0,
+    "mem_start_mb": 0.0,
+    "speedup_vs_serial_calls": 7.96
+  },
+  "report": "spike4_parallel",
+  "runtime": {
+    "build": "release",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "cpu_cores": 12,
+    "elapsed_ms": 25850,
+    "is_debug_build": false,
+    "static_mem_bytes": 0
+  },
+  "verdict": "PASS"
+}

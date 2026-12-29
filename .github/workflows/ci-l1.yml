@@ -1,0 +1,138 @@
+# L1 功能/正确性门 —— 每次 push / PR 都跑，**不判性能**
+#
+# 为什么单独一个 workflow（而不是塞进性能 workflow）：
+#   1. L1 只依赖「代码对不对」，与机器状态无关 → 可以跑在 GitHub 托管的免费 runner 上；
+#   2. L1 挂了必须立刻红，不能被「自建 runner 离线」拖住；
+#   3. 托管 runner 的 CPU 型号与邻居负载都不固定 → **绝不能**在这里判 p99/比值（见 ci-perf.yml）。
+#
+# 判定的唯一真源是 code/ci/gate.py（本地 `python code/ci/gate.py --level L1` 是同一条判定）。
+
+name: L1 功能门
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: l1-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+  # 引擎二进制缓存目录：4.7.2 stable 的 Linux 版约 60 MB，每次下会白烧 20 s+
+  GODOT_CACHE: ${{ github.workspace }}/.toolchain
+
+jobs:
+  python-kernel:
+    name: Python 参考内核（golden / 判定核心 / 枚举器）
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 三个脚本都是自带断言、非零退出即失败（不要加 `|| true` 掩盖）
+      - name: 规则内核 86/86 GDD 夹具
+        run: python code/rule_kernel/run_golden.py
+
+      - name: S14 判定核心 37 向量
+        run: python code/rule_kernel/s14_judge.py
+
+      # 全量枚举：4 套规模 + MVP 全量 digest（单线程约 6–11 s）
+      - name: 真实枚举器（规模 + enumDigest）
+        run: python code/rule_kernel/enum_ref.py
+
+      - name: 上传参考结果（GDScript 侧要拿它对比 digest）
+        uses: actions/upload-artifact@v4
+        with:
+          name: enum-ref-result
+          path: code/rule_kernel/enum_ref_result.json
+          if-no-files-found: error
+
+  godot-functional:
+    name: Godot 功能套件（golden / spike5 / spike6）
+    needs: python-kernel
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # ---------- 引擎（缓存） ----------
+      - name: 缓存 Godot ${{ env.GODOT_VERSION }}-stable
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.GODOT_CACHE }}
+          key: godot-${{ env.GODOT_VERSION }}-linux-x64
+
+      - name: 下载 Godot（缓存未命中时）
+        run: |
+          set -euo pipefail
+          mkdir -p "$GODOT_CACHE"
+          BIN="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          if [ ! -x "$BIN" ]; then
+            URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+            echo "downloading $URL"
+            curl -fL --retry 5 --retry-delay 3 -o /tmp/godot.zip "$URL"
+            unzip -o -q /tmp/godot.zip -d "$GODOT_CACHE"
+            chmod +x "$BIN"
+          fi
+          "$BIN" --version
+
+      # ---------- 冷启动导入 ----------
+      # 全新 checkout 没有 .godot 缓存，main.tscn 这类资源要靠导入元数据才能 load()。
+      - name: 首次导入（无 .godot 缓存时必需）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$GODOT" --headless --path code/godot --import || "$GODOT" --headless --path code/godot --editor --quit
+
+      - name: 同步黄金向量（真源在 Python 侧）
+        run: cp code/rule_kernel/golden_vectors.json code/godot/tests/golden/golden_vectors.json
+
+      # ---------- 跑套件 ----------
+      # 注意：导出模板会静默忽略 --script，所以一律「主场景 + -- --suite」
+      - name: 功能套件（editor 构建，L1 不判性能）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          OUT="production/spike_results/ci_l1/editor/r1"
+          mkdir -p "$OUT"
+          for suite in golden spike5 spike6; do
+            echo "::group::$suite"
+            "$GODOT" --headless --path code/godot -- --suite "$suite" --out-dir "$PWD/$OUT" || echo "[warn] $suite 退出码 $?"
+            echo "::endgroup::"
+            ls -l "$OUT" || true
+          done
+
+      # ---------- 判定 ----------
+      # gate.py 是三层门共用的一份判定；这里跑 L1
+      - name: L1 判定
+        run: |
+          set -euo pipefail
+          python code/ci/gate.py --level L1 \
+            --results production/spike_results/ci_l1 \
+            --build editor \
+            --md-out production/spike_results/ci_l1/gate_l1.md \
+            --json-out production/spike_results/ci_l1/gate_l1.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 报告进 Job Summary
+        if: always()
+        run: |
+          if [ -f production/spike_results/ci_l1/gate_l1.md ]; then
+            cat production/spike_results/ci_l1/gate_l1.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 上传原始报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l1-reports
+          path: production/spike_results/ci_l1
+          if-no-files-found: warn

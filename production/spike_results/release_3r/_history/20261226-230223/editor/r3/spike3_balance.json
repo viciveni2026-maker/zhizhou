@@ -1,0 +1,84 @@
+{
+  "cases_failed": 1,
+  "cases_passed": 5,
+  "cases_total": 6,
+  "checks": [
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "assert",
+      "name": "A 模式断言违规 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "assert",
+      "name": "B 模式断言违规 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "budget",
+      "name": "B（无分配）× 3 断言 ≤ 60 s",
+      "note": "实测 6.777 s（5.535 µs/线）",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "budget",
+      "name": "B 外推到 46 断言矩阵 ≤ 60 s",
+      "note": "外推 103.921 s；超出 1.7×",
+      "pass": false
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "memory",
+      "name": "峰值内存增量 ≤ 512 MB",
+      "note": "实测 0.00 MB",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "alloc",
+      "name": "无分配写法确实更快（speedup > 1）",
+      "note": "实测 2.74×",
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official) (build ed1daf0bf001b61586d9930840f2f1394092c079)",
+  "extra": {
+    "disposal_chain": "评审 §6.3 顺序：流式/手写插入排序 → 减断言矩阵投影 → C#/GDExtension 下沉内环 → 抽样（需用户批准）",
+    "gate_seconds": 60.0,
+    "harness": "main_scene",
+    "note": "只测吞吐不测枚举器；46 断言为线性外推（最坏情况，部分断言是全套级不变量）；构建类型见 runtime.build"
+  },
+  "metrics": {
+    "A_alloc_elapsed_s": 18.539,
+    "A_alloc_per_line_us": 15.14,
+    "B_extrapolated_46_assertions_s": 103.921,
+    "B_noalloc_elapsed_s": 6.777,
+    "B_noalloc_per_line_us": 5.535,
+    "alloc_vs_noalloc_speedup": 2.74,
+    "lines": 1224561,
+    "mem_delta_mb": 0.0,
+    "viol_total_A": 0,
+    "viol_total_B": 0
+  },
+  "report": "spike3_balance",
+  "runtime": {
+    "build": "debug/editor",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "cpu_cores": 12,
+    "elapsed_ms": 25318,
+    "is_debug_build": true,
+    "static_mem_bytes": 25273122
+  },
+  "verdict": "FAIL"
+}

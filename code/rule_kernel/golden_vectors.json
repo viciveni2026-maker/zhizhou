@@ -1,0 +1,1693 @@
+{
+  "meta": {
+    "version": "v0.2",
+    "date": "2026-12-26",
+    "verdict": "PASS",
+    "cases": 86,
+    "passed": 86,
+    "note": "生成自 code/rule_kernel/kernel.py；只覆盖 S8/S9/S1/S2判档/S12编码，不含 S3 相邻修正与 S2 席位命名"
+  },
+  "s8": {
+    "A": 2287170060,
+    "B": 4038475290
+  },
+  "s9_wave_budget": {
+    "(0,0,False)": 600000,
+    "(0,0,True)": 900000,
+    "(0,1,False)": 660000,
+    "(1,0,False)": 750000,
+    "(0,1,True)": 990000,
+    "(1,0,True)": 1125000,
+    "(0,2,False)": 720000,
+    "(2,0,False)": 900000,
+    "(0,2,True)": 1080000,
+    "(2,0,True)": 1350000,
+    "(0,3,False)": 780000,
+    "(2,3,False)": 1170000,
+    "(0,3,True)": 1170000,
+    "(2,3,True)": 1755000,
+    "(0,4,True)": 1260000,
+    "(1,4,True)": 1575000,
+    "(2,4,True)": 1890000,
+    "(0,4,False)": 840000
+  },
+  "s1": {
+    "castingOf": {
+      "12": {
+        "cooldownMs": 3000,
+        "overloaded": true,
+        "overloadStunMs": 1200
+      },
+      "10": {
+        "cooldownMs": 2500,
+        "overloaded": true,
+        "overloadStunMs": 1200
+      },
+      "9": {
+        "cooldownMs": 2250,
+        "overloaded": false,
+        "overloadStunMs": 0
+      },
+      "8": {
+        "cooldownMs": 2000,
+        "overloaded": false,
+        "overloadStunMs": 0
+      },
+      "3": {
+        "cooldownMs": 750,
+        "overloaded": false,
+        "overloadStunMs": 0
+      }
+    }
+  },
+  "s12": {
+    "code_len": 18,
+    "sample_code": "6G060WRGMVJ1G938MH",
+    "bits_42": 81,
+    "bits_51": 83
+  },
+  "calls": [
+    {
+      "fn": "virtual_seed_for",
+      "args": [
+        20261223,
+        "A"
+      ],
+      "expected": 2287170060
+    },
+    {
+      "fn": "virtual_seed_for",
+      "args": [
+        20261223,
+        "B"
+      ],
+      "expected": 4038475290
+    },
+    {
+      "fn": "virtual_seed_for",
+      "args": [
+        0,
+        "A"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "virtual_seed_for",
+      "args": [
+        0,
+        "B"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "virtual_seed_for",
+      "args": [
+        1,
+        "A"
+      ],
+      "expected": 1787497112
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        0
+      ],
+      "expected": 669
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1237
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        2
+      ],
+      "expected": 1133
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        3
+      ],
+      "expected": 1054
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        4
+      ],
+      "expected": 1317
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1,
+        5
+      ],
+      "expected": 1321
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        0
+      ],
+      "expected": 619
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        1
+      ],
+      "expected": 1338
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        2
+      ],
+      "expected": 1069
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        3
+      ],
+      "expected": 885
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        4
+      ],
+      "expected": 1189
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        5
+      ],
+      "expected": 874
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        6
+      ],
+      "expected": 1400
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        2287170060,
+        7
+      ],
+      "expected": 1077
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        0
+      ],
+      "expected": 1322
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        1
+      ],
+      "expected": 615
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        2
+      ],
+      "expected": 662
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        3
+      ],
+      "expected": 1035
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        4
+      ],
+      "expected": 1252
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        5
+      ],
+      "expected": 653
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        6
+      ],
+      "expected": 1140
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        4038475290,
+        7
+      ],
+      "expected": 1002
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1029,
+        0
+      ],
+      "expected": 600
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1029,
+        1
+      ],
+      "expected": 852
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1029,
+        2
+      ],
+      "expected": 851
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1165,
+        0
+      ],
+      "expected": 1400
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1165,
+        1
+      ],
+      "expected": 1022
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        1165,
+        2
+      ],
+      "expected": 720
+    },
+    {
+      "fn": "virtual_factor_ppm",
+      "args": [
+        0,
+        0
+      ],
+      "expected": 1000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        0,
+        false
+      ],
+      "expected": 600000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        0,
+        true
+      ],
+      "expected": 900000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        1,
+        false
+      ],
+      "expected": 660000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        1,
+        0,
+        false
+      ],
+      "expected": 750000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        1,
+        true
+      ],
+      "expected": 990000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        1,
+        0,
+        true
+      ],
+      "expected": 1125000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        2,
+        false
+      ],
+      "expected": 720000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        2,
+        0,
+        false
+      ],
+      "expected": 900000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        2,
+        true
+      ],
+      "expected": 1080000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        2,
+        0,
+        true
+      ],
+      "expected": 1350000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        3,
+        false
+      ],
+      "expected": 780000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        2,
+        3,
+        false
+      ],
+      "expected": 1170000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        3,
+        true
+      ],
+      "expected": 1170000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        2,
+        3,
+        true
+      ],
+      "expected": 1755000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        4,
+        true
+      ],
+      "expected": 1260000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        1,
+        4,
+        true
+      ],
+      "expected": 1575000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        2,
+        4,
+        true
+      ],
+      "expected": 1890000
+    },
+    {
+      "fn": "wave_budget",
+      "args": [
+        0,
+        4,
+        false
+      ],
+      "expected": 840000
+    },
+    {
+      "fn": "e100",
+      "args": [
+        2,
+        0
+      ],
+      "expected": 200
+    },
+    {
+      "fn": "e100",
+      "args": [
+        2,
+        -25
+      ],
+      "expected": 150
+    },
+    {
+      "fn": "clamp_c",
+      "args": [
+        -25
+      ],
+      "expected": -25
+    },
+    {
+      "fn": "clamp_c",
+      "args": [
+        -60
+      ],
+      "expected": -40
+    },
+    {
+      "fn": "clamp_c",
+      "args": [
+        40
+      ],
+      "expected": 25
+    },
+    {
+      "fn": "casting_cooldown",
+      "args": [
+        12
+      ],
+      "expected": 3000
+    },
+    {
+      "fn": "casting_overloaded",
+      "args": [
+        12
+      ],
+      "expected": true
+    },
+    {
+      "fn": "casting_cooldown",
+      "args": [
+        10
+      ],
+      "expected": 2500
+    },
+    {
+      "fn": "casting_overloaded",
+      "args": [
+        10
+      ],
+      "expected": true
+    },
+    {
+      "fn": "casting_cooldown",
+      "args": [
+        9
+      ],
+      "expected": 2250
+    },
+    {
+      "fn": "casting_overloaded",
+      "args": [
+        9
+      ],
+      "expected": false
+    },
+    {
+      "fn": "casting_cooldown",
+      "args": [
+        8
+      ],
+      "expected": 2000
+    },
+    {
+      "fn": "casting_overloaded",
+      "args": [
+        8
+      ],
+      "expected": false
+    },
+    {
+      "fn": "casting_cooldown",
+      "args": [
+        3
+      ],
+      "expected": 750
+    },
+    {
+      "fn": "casting_overloaded",
+      "args": [
+        3
+      ],
+      "expected": false
+    },
+    {
+      "fn": "final_cooldown_ms",
+      "args": [
+        2500,
+        -30,
+        true
+      ],
+      "expected": 2250
+    },
+    {
+      "fn": "final_cooldown_ms",
+      "args": [
+        2500,
+        0,
+        true
+      ],
+      "expected": 3000
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        499,
+        10000
+      ],
+      "expected": "未成"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        500,
+        10000
+      ],
+      "expected": "染"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        999,
+        10000
+      ],
+      "expected": "染"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        1000,
+        10000
+      ],
+      "expected": "痕二"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        1499,
+        10000
+      ],
+      "expected": "痕二"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        1500,
+        10000
+      ],
+      "expected": "痕一"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        1999,
+        10000
+      ],
+      "expected": "痕一"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        2000,
+        10000
+      ],
+      "expected": "次四"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        2499,
+        10000
+      ],
+      "expected": "次四"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        2500,
+        10000
+      ],
+      "expected": "次三"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        2999,
+        10000
+      ],
+      "expected": "次三"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        3000,
+        10000
+      ],
+      "expected": "次二"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        3499,
+        10000
+      ],
+      "expected": "次二"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        3500,
+        10000
+      ],
+      "expected": "次一"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        3999,
+        10000
+      ],
+      "expected": "次一"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        4000,
+        10000
+      ],
+      "expected": "主"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        150,
+        500
+      ],
+      "expected": "次二"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        100,
+        500
+      ],
+      "expected": "次四"
+    },
+    {
+      "fn": "tier_of",
+      "args": [
+        250,
+        500
+      ],
+      "expected": "主"
+    },
+    {
+      "fn": "pack_bits",
+      "args": [
+        [
+          "ver",
+          1,
+          3
+        ],
+        [
+          "setId",
+          2,
+          2
+        ],
+        [
+          "lineId",
+          1,
+          1
+        ],
+        [
+          "ord",
+          12345,
+          25
+        ],
+        [
+          "vseed",
+          2287170060,
+          32
+        ],
+        [
+          "tag",
+          74565,
+          20
+        ]
+      ],
+      "expected": [
+        6,
+        16,
+        0,
+        6,
+        0,
+        28,
+        24,
+        16,
+        20,
+        27,
+        18,
+        1,
+        16,
+        9,
+        3,
+        8,
+        20
+      ]
+    },
+    {
+      "fn": "base32",
+      "args": [
+        6,
+        16,
+        0,
+        6,
+        0,
+        28,
+        24,
+        16,
+        20,
+        27,
+        18,
+        1,
+        16,
+        9,
+        3,
+        8,
+        20
+      ],
+      "expected": "6G060WRGMVJ1G938M"
+    },
+    {
+      "fn": "checksum32",
+      "args": [
+        6,
+        16,
+        0,
+        6,
+        0,
+        28,
+        24,
+        16,
+        20,
+        27,
+        18,
+        1,
+        16,
+        9,
+        3,
+        8,
+        20
+      ],
+      "expected": 17
+    },
+    {
+      "fn": "code_len_for_bits",
+      "args": [
+        81
+      ],
+      "expected": 18
+    },
+    {
+      "fn": "code_len_for_bits",
+      "args": [
+        83
+      ],
+      "expected": 18
+    },
+    {
+      "fn": "code_len_for_bits",
+      "args": [
+        82
+      ],
+      "expected": 18
+    }
+  ],
+  "results": [
+    {
+      "group": "S8",
+      "name": "virtualSeedFor(20261223,A)",
+      "actual": 2287170060,
+      "expected": 2287170060,
+      "pass": true,
+      "note": "S8-A08 / §4.6.1 L611"
+    },
+    {
+      "group": "S8",
+      "name": "virtualSeedFor(20261223,B)",
+      "actual": 4038475290,
+      "expected": 4038475290,
+      "pass": true,
+      "note": "S8-A08 / §4.6.1 L611"
+    },
+    {
+      "group": "S8",
+      "name": "A != B",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "I7"
+    },
+    {
+      "group": "S8",
+      "name": "virtualSeedFor(0,A)",
+      "actual": 0,
+      "expected": 0,
+      "pass": true,
+      "note": "B-08 中性"
+    },
+    {
+      "group": "S8",
+      "name": "virtualSeedFor(0,B)",
+      "actual": 0,
+      "expected": 0,
+      "pass": true,
+      "note": "B-08 中性"
+    },
+    {
+      "group": "S8",
+      "name": "seed 1..20000 派生不落 0",
+      "actual": [],
+      "expected": [],
+      "pass": true,
+      "note": "I7 / X4"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(1, 0..5)",
+      "actual": [
+        669,
+        1237,
+        1133,
+        1054,
+        1317,
+        1321
+      ],
+      "expected": [
+        669,
+        1237,
+        1133,
+        1054,
+        1317,
+        1321
+      ],
+      "pass": true,
+      "note": "§4.6.4 夹具 1"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(2287170060, 0..7)",
+      "actual": [
+        619,
+        1338,
+        1069,
+        885,
+        1189,
+        874,
+        1400,
+        1077
+      ],
+      "expected": [
+        619,
+        1338,
+        1069,
+        885,
+        1189,
+        874,
+        1400,
+        1077
+      ],
+      "pass": true,
+      "note": "§4.6.4 夹具 2（seg6=1400 上界）"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(4038475290, 0..7)",
+      "actual": [
+        1322,
+        615,
+        662,
+        1035,
+        1252,
+        653,
+        1140,
+        1002
+      ],
+      "expected": [
+        1322,
+        615,
+        662,
+        1035,
+        1252,
+        653,
+        1140,
+        1002
+      ],
+      "pass": true,
+      "note": "§4.6.4 夹具 3"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(1029, 0..2)",
+      "actual": [
+        600,
+        852,
+        851
+      ],
+      "expected": [
+        600,
+        852,
+        851
+      ],
+      "pass": true,
+      "note": "§4.6.4 夹具 4（seg0=600 下界）"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(1165, 0..2)",
+      "actual": [
+        1400,
+        1022,
+        720
+      ],
+      "expected": [
+        1400,
+        1022,
+        720
+      ],
+      "pass": true,
+      "note": "§4.6.4 夹具 5（seg0=1400 上界）"
+    },
+    {
+      "group": "S8",
+      "name": "virtualFactorPpm(0, i) == 1000",
+      "actual": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "expected": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "pass": true,
+      "note": "B-04 中性"
+    },
+    {
+      "group": "S8",
+      "name": "前缀稳定 0..2 与 0..7 同",
+      "actual": [
+        619,
+        1338,
+        1069
+      ],
+      "expected": [
+        619,
+        1338,
+        1069
+      ],
+      "pass": true,
+      "note": "I6 / P2"
+    },
+    {
+      "group": "S8",
+      "name": "120000 样本均值 ≈1000.1",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "S8-A10；实测 999.80"
+    },
+    {
+      "group": "S8",
+      "name": "值域落 600..1400",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "实测 600..1400"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,0,False)",
+      "actual": 600000,
+      "expected": 600000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,0,True)",
+      "actual": 900000,
+      "expected": 900000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,1,False)",
+      "actual": 660000,
+      "expected": 660000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(1,0,False)",
+      "actual": 750000,
+      "expected": 750000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,1,True)",
+      "actual": 990000,
+      "expected": 990000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(1,0,True)",
+      "actual": 1125000,
+      "expected": 1125000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,2,False)",
+      "actual": 720000,
+      "expected": 720000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(2,0,False)",
+      "actual": 900000,
+      "expected": 900000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,2,True)",
+      "actual": 1080000,
+      "expected": 1080000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(2,0,True)",
+      "actual": 1350000,
+      "expected": 1350000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,3,False)",
+      "actual": 780000,
+      "expected": 780000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(2,3,False)",
+      "actual": 1170000,
+      "expected": 1170000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,3,True)",
+      "actual": 1170000,
+      "expected": 1170000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(2,3,True)",
+      "actual": 1755000,
+      "expected": 1755000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,4,True)",
+      "actual": 1260000,
+      "expected": 1260000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(1,4,True)",
+      "actual": 1575000,
+      "expected": 1575000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(2,4,True)",
+      "actual": 1890000,
+      "expected": 1890000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "waveBudget(0,4,False)",
+      "actual": 840000,
+      "expected": 840000,
+      "pass": true,
+      "note": "§5.6 L1231-1236 / 评审 §5-6"
+    },
+    {
+      "group": "S9",
+      "name": "Boss(roomIdx=4) = Boss(roomIdx=0) × 1.4",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "R-03 / B-3"
+    },
+    {
+      "group": "S9",
+      "name": "checkTemplate 恰等预算 → ok",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "L1248：必须 ≤"
+    },
+    {
+      "group": "S9",
+      "name": "checkTemplate 超 1 → 拒",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "L1248"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(12).cooldownMs",
+      "actual": 3000,
+      "expected": 3000,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(12).overloaded",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(10).cooldownMs",
+      "actual": 2500,
+      "expected": 2500,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(10).overloaded",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(9).cooldownMs",
+      "actual": 2250,
+      "expected": 2250,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(9).overloaded",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(8).cooldownMs",
+      "actual": 2000,
+      "expected": 2000,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(8).overloaded",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(3).cooldownMs",
+      "actual": 750,
+      "expected": 750,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(3).overloaded",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(10).cooldownMs",
+      "actual": 2500,
+      "expected": 2500,
+      "pass": true,
+      "note": "§4.2 L226"
+    },
+    {
+      "group": "S1",
+      "name": "castingOf(10).overloaded",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "§4.2 L227"
+    },
+    {
+      "group": "S1",
+      "name": "W8+修饰2 → totalCost10 冷却",
+      "actual": 2500,
+      "expected": 2500,
+      "pass": true,
+      "note": "§4.4 夹具 12"
+    },
+    {
+      "group": "S1",
+      "name": "finalCooldown 2500 −30%+20%",
+      "actual": 2250,
+      "expected": 2250,
+      "pass": true,
+      "note": "S2 §4.9 / S1 L235"
+    },
+    {
+      "group": "S1",
+      "name": "finalCooldown 2500 仅过载",
+      "actual": 3000,
+      "expected": 3000,
+      "pass": true,
+      "note": "S1 L235"
+    },
+    {
+      "group": "S1",
+      "name": "e100(2, 0)",
+      "actual": 200,
+      "expected": 200,
+      "pass": true,
+      "note": "E100 = w×(100+C)"
+    },
+    {
+      "group": "S1",
+      "name": "clamp_c(-25)",
+      "actual": -25,
+      "expected": -25,
+      "pass": true,
+      "note": "区间内"
+    },
+    {
+      "group": "S1",
+      "name": "clamp_c(-60)",
+      "actual": -40,
+      "expected": -40,
+      "pass": true,
+      "note": "下界"
+    },
+    {
+      "group": "S1",
+      "name": "clamp_c(+40)",
+      "actual": 25,
+      "expected": 25,
+      "pass": true,
+      "note": "上界"
+    },
+    {
+      "group": "S2",
+      "name": "B40 木 p=40.0 → 主",
+      "actual": "主",
+      "expected": "主",
+      "pass": true,
+      "note": "L834：40.0 恰等于阈值 = 主"
+    },
+    {
+      "group": "S2",
+      "name": "B30 木 30.0 → 次二",
+      "actual": "次二",
+      "expected": "次二",
+      "pass": true,
+      "note": "L836"
+    },
+    {
+      "group": "S2",
+      "name": "B30 金 20.0 → 次四",
+      "actual": "次四",
+      "expected": "次四",
+      "pass": true,
+      "note": "L836"
+    },
+    {
+      "group": "S2",
+      "name": "B30 火 50.0 → 主",
+      "actual": "主",
+      "expected": "主",
+      "pass": true,
+      "note": "L836"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 5% 下侧",
+      "actual": "未成",
+      "expected": "未成",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 5% 恰等",
+      "actual": "染",
+      "expected": "染",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 10% 下侧",
+      "actual": "染",
+      "expected": "染",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 10% 恰等",
+      "actual": "痕二",
+      "expected": "痕二",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 15% 下侧",
+      "actual": "痕二",
+      "expected": "痕二",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 15% 恰等",
+      "actual": "痕一",
+      "expected": "痕一",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 20% 下侧",
+      "actual": "痕一",
+      "expected": "痕一",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 20% 恰等",
+      "actual": "次四",
+      "expected": "次四",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 25% 下侧",
+      "actual": "次四",
+      "expected": "次四",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 25% 恰等",
+      "actual": "次三",
+      "expected": "次三",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 30% 下侧",
+      "actual": "次三",
+      "expected": "次三",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 30% 恰等",
+      "actual": "次二",
+      "expected": "次二",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 35% 下侧",
+      "actual": "次二",
+      "expected": "次二",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 35% 恰等",
+      "actual": "次一",
+      "expected": "次一",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 40% 下侧",
+      "actual": "次一",
+      "expected": "次一",
+      "pass": true,
+      "note": "恰小于阈值"
+    },
+    {
+      "group": "S2",
+      "name": "阈值 40% 恰等",
+      "actual": "主",
+      "expected": "主",
+      "pass": true,
+      "note": "恰等于 → 入该档"
+    },
+    {
+      "group": "S12",
+      "name": "§4.2 字段位宽合计",
+      "actual": 81,
+      "expected": 81,
+      "pass": true,
+      "note": "L219『定长 81 bit』"
+    },
+    {
+      "group": "S12",
+      "name": "§5.1 字段位宽合计",
+      "actual": 83,
+      "expected": 83,
+      "pass": true,
+      "note": "L316『= 83 bit』"
+    },
+    {
+      "group": "S12",
+      "name": "§4.2 body 组数",
+      "actual": 17,
+      "expected": 17,
+      "pass": true,
+      "note": "ceil(81/5)=17"
+    },
+    {
+      "group": "S12",
+      "name": "§5.1 body 组数",
+      "actual": 17,
+      "expected": 17,
+      "pass": true,
+      "note": "ceil(83/5)=17"
+    },
+    {
+      "group": "S12",
+      "name": "正确 CODE_LEN（body+校验）",
+      "actual": 18,
+      "expected": 18,
+      "pass": true,
+      "note": "§5.1 L316 / S12-A02 / P01"
+    },
+    {
+      "group": "S12",
+      "name": "§4.2 L241 算式 ceil(81/5)+1 的真值",
+      "actual": 18,
+      "expected": 18,
+      "pass": true,
+      "note": "文档写 17 → 算术本身即错"
+    },
+    {
+      "group": "S12",
+      "name": "『82 bit → 17 字符』再算一次",
+      "actual": 18,
+      "expected": 18,
+      "pass": true,
+      "note": "L222 的 82 bit 也得 18 字符，17 无论按哪种位宽都不成立"
+    },
+    {
+      "group": "S12",
+      "name": "生成的码长",
+      "actual": 18,
+      "expected": 18,
+      "pass": true,
+      "note": "B-1 期望"
+    },
+    {
+      "group": "S12",
+      "name": "码只含 BASE32 字符",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "A02"
+    },
+    {
+      "group": "S12",
+      "name": "17 字符码被长度门拒绝",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "note": "按 §4.2 的 CODE_LEN=17 实现 → 自产 18 字符码被自拒"
+    },
+    {
+      "group": "S12",
+      "name": "golden code 样例",
+      "actual": "6G060WRGMVJ1G938MH",
+      "expected": "6G060WRGMVJ1G938MH",
+      "pass": true,
+      "note": "供 Godot 对照"
+    }
+  ]
+}

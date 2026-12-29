@@ -1,0 +1,150 @@
+# L2 / L3 性能门 + ADR-005 D6 并行度重测 —— **只能跑自建 runner**
+#
+# 为什么不能跑 GitHub 托管 runner（本文件最重要的约束）：
+#   · 托管 runner 是共享 VM（ubuntu-latest 4 vCPU），CPU 型号/邻居负载/频率策略都不固定：
+#     同一份代码两次跑可以差 1.4×（本机实测热降频就有 1.84×），而 p99 门比的是**比值与尾延迟**；
+#   · 无法关掉超线程/绑核/固定频率 → 尾延迟的物理来源不可控，判出来的 FAIL 无法区分「代码慢」与「邻居吵」。
+#   因此：L1 走 ci-l1.yml（托管 runner），L2/L3 + D6 只认自建 runner。
+#
+# 默认跑在「现成那台 Windows 机器」上（本仓库已在本机验证过的就是这条路径：Windows 导出 + 峰值内存采样）。
+# 换机器只改一个仓库变量，不用改本文件：
+#   Settings → Secrets and variables → Actions → Variables → 新建 PERF_RUNNER_LABELS
+#     Windows 机器：["self-hosted","windows","x64","perf"]
+#     Linux  机器：["self-hosted","linux","x64","perf"]
+#
+# 全程用 pwsh 编排（不是 bash）：判定脚本、跑批器、探针本来就是 PowerShell，
+# 一份实现同时覆盖 Windows/Linux，避免两套脚本漂移。
+#
+# 前置（一次性，见 docs/architecture/2026-12-27-CI-GitHub-Actions-设计.md §7）：
+#   1. 注册 self-hosted runner，标签 windows,x64,perf（或 linux,x64,perf）；
+#   2. 该机器装 Godot 4.7.2-stable + 导出模板 + Python 3.10+；
+#   3. 冷机静置 ≥10 min 跑一次 heat_probe.ps1 -Rebaseline；
+#   4. 电源方案切「高性能」，跑批期间别用这台机器干别的（否则探针 UNUSABLE，L3 自动作废）。
+
+name: L2L3 性能门
+
+on:
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: "每套件轮数（取中位数）"
+        default: "3"
+        required: true
+      suites:
+        description: "只跑指定套件（golden/spike1…spike6，留空=全部）"
+        default: ""
+        required: false
+      rebaseline:
+        description: "重建热态基线（须冷机静置 ≥10 min）"
+        type: boolean
+        default: false
+  schedule:
+    # 每天 18:00 UTC = 次日 02:00 CST。**前提是那台机器夜间开着且空闲**；
+    # 若它白天要给人用，建议只用手动 dispatch，别开定时（跑在忙时只会得到 UNUSABLE）。
+    - cron: "0 18 * * *"
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: false          # 性能判定不允许互相打断
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  perf:
+    name: 性能门（自建）
+    runs-on: ${{ fromJSON(vars.PERF_RUNNER_LABELS || '["self-hosted","windows","x64","perf"]') }}
+    timeout-minutes: 120
+    steps:
+      # 防呆：被误派到托管 runner 就明确报错，避免产出无法解释的「假 FAIL」
+      - name: 校验 runner 类型
+        run: |
+          if ("${{ runner.environment }}" -eq "github-hosted") {
+            Write-Error "性能门必须跑在自建 runner 上：托管 runner 的 CPU 型号与频率策略不固定，L3（p99/比值）结论无效。改用 [self-hosted, perf]，或先只跑 ci-l1.yml。"
+            exit 1
+          }
+          "runner: $env:RUNNER_NAME ($env:RUNNER_OS)"
+
+      - uses: actions/checkout@v4
+
+      # ---------- 环境自检（表格同时进 step summary） ----------
+      - name: 环境自检
+        run: |
+          pwsh -File code/ci/check_env.ps1 | Tee-Object -FilePath env_check.txt
+          Get-Content env_check.txt | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          # 缺项不在这里中断：探针与 gate 会给出更准确的判定（例如产物缺了会自动导出）
+          # 必须显式 exit 0：GitHub 的 pwsh 包装会在脚本末尾 `exit $LASTEXITCODE`，
+          # 而 check_env 缺项时返回 2 → 不写这句整步就红了
+          exit 0
+
+      # ---------- 热态探针：先证明这台机器现在是冷的 ----------
+      # 没有这一步，L3 的结论无法区分「代码退化」与「机器被烤过」
+      - name: 热态探针（COLD 才允许判 L3）
+        run: |
+          $a = @{ OutDir = "production/spike_results/ci_perf" }
+          if ("${{ inputs.rebaseline }}" -eq "true") { $a.Rebaseline = $true }
+          pwsh -File code/godot/tools/heat_probe.ps1 @a
+          # 退出码 1=HOT / 2=UNUSABLE 不在这里中断：交给 gate.py 判「L3 作废」，
+          # 以保证机器热了仍然产出 L1/L2 结论 —— 这三层的有效性条件本来就不同。
+          exit 0
+
+      # ---------- 跑批（导出 release + N 轮 + 峰值内存实测） ----------
+      - name: 跑 release 复测
+        id: run
+        continue-on-error: true          # 失败归因交给 gate.py，别让跑批器先替我们判死
+        run: |
+          $a = @{
+            Rounds      = "${{ inputs.rounds || '3' }}"
+            CooldownSec = 10
+            Builds      = "release"
+            OutRoot     = "production/spike_results/ci_perf"
+          }
+          if ("${{ inputs.suites }}") { $a.Only = "${{ inputs.suites }}" }
+          pwsh -File code/godot/tools/run_spikes_release.ps1 @a
+
+      # ---------- 三层判定（同一份 gate.py，本地同命令） ----------
+      - name: L1（release 构建的功能复核）
+        run: |
+          python code/ci/gate.py --level L1 --results production/spike_results/ci_perf --build release --md-out production/spike_results/ci_perf/gate_l1.md
+          if ($LASTEXITCODE -ne 0) { "L1_FAIL=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          if (Test-Path production/spike_results/ci_perf/gate_l1.md) { Get-Content production/spike_results/ci_perf/gate_l1.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8 }
+          exit 0       # 判定结果由「汇总」步骤统一裁决，这里不中断后续 L2/L3/D6
+
+      - name: L2（绝对值预算：60 s / 512 MB）
+        run: |
+          python code/ci/gate.py --level L2 --results production/spike_results/ci_perf --build release --md-out production/spike_results/ci_perf/gate_l2.md
+          if ($LASTEXITCODE -ne 0) { "L2_FAIL=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          if (Test-Path production/spike_results/ci_perf/gate_l2.md) { Get-Content production/spike_results/ci_perf/gate_l2.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8 }
+          exit 0
+
+      - name: L3（比值/尾延迟，须 COLD）
+        run: |
+          python code/ci/gate.py --level L3 --results production/spike_results/ci_perf --build release --md-out production/spike_results/ci_perf/gate_l3.md
+          if ($LASTEXITCODE -eq 1) { "L3_FAIL=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          if (Test-Path production/spike_results/ci_perf/gate_l3.md) { Get-Content production/spike_results/ci_perf/gate_l3.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8 }
+          exit 0
+
+      - name: ADR-005 D6 并行度重测
+        run: |
+          python code/ci/measure_d6.py --results production/spike_results/ci_perf --build release --json-out production/spike_results/ci_perf/d6.json
+          if ($LASTEXITCODE -eq 1) { "D6_ADJUST=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          exit 0
+
+      - name: 上传报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-reports-${{ github.run_id }}
+          path: production/spike_results/ci_perf
+          if-no-files-found: warn
+
+      # 汇总：L1/L2 硬门；L3 只在 COLD 且 gate 判 FAIL 时红；D6 需修订不算失败（那是预期的 ADR 动作）
+      - name: 汇总
+        if: always()
+        run: |
+          "L1=$($env:L1_FAIL) L2=$($env:L2_FAIL) L3=$($env:L3_FAIL) D6_ADJUST=$($env:D6_ADJUST)"
+          if ($env:L1_FAIL -eq "1" -or $env:L2_FAIL -eq "1") {
+            Write-Error "L1/L2 硬门未过。L3 只作参考（非 COLD 时 gate.py 已自动作废其结论）。"
+            exit 1
+          }

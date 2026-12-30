@@ -68,6 +68,14 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      # Python 由 Action 自带，不假设 runner 机器装过 Python。
+      # 自建 Windows 机器常只有系统 PowerShell 5.1 + 无 python：
+      # 前者必须另装 PowerShell 7（`pwsh`，本文件 defaults.run.shell 依赖它），
+      # 后者用这个 step 补齐，避免把「机器没装」误判成「代码坏了」。
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       # ---------- 环境自检（表格同时进 step summary） ----------
       - name: 环境自检
         run: |

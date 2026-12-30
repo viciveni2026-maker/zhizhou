@@ -47,10 +47,16 @@ jobs:
         run: python code/rule_kernel/enum_ref.py
 
       # S5 法相库：e1–e6（47 条覆盖对账 / 文案 lint / params 四要素 / 名重建 / 反查双射 / 枚举锁）
-      # 恒 2 条 BLOCKED（e1 全量对账、e4 运行时 verifyName）依赖 S2 spine，不影响退出码；
+      # e1 全量对账与 e4 运行时 verifyName 现由 s2_spine 实跑 22 万条线覆盖（约 21 s）；
+      # 恒 1 条 BLOCKED（DEF-06 en 名 ≤28 上限冲突，待裁），不影响退出码；
       # 有 FAIL 则 exit 1（不要加 `|| true`）
-      - name: S5 法相库 e1–e6（47 条 + 文案 lint + GDD §4.8.6 对账）
+      - name: S5 法相库 e1–e6（47 条 + 文案 lint + GDD §4.8.6 对账 + S2 全量扫线）
         run: python code/rule_kernel/s5_verify.py --json production/s5_results/s5_verify.json
+
+      # S5 §8.2 用例回放：直读 GDD 表驱动 23 组（名/术式+系数/附性痕味微相/逆法四项对账）
+      # Ex10 因 DEF-05（7 爻超 S1 上限）记 BLOCKED，有 FAIL 则 exit 1
+      - name: S5 §8.2 用例回放（23 组）
+        run: python code/rule_kernel/s5_replay.py
 
       - name: 上传 S5 判定报告
         if: always()

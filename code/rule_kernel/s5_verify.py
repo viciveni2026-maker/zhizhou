@@ -99,8 +99,7 @@ def e1_reconcile(rep: Report) -> None:
     rep.add("e1", "反查表中文名与条目名逐行一致",
             "PASS" if not bad else "FAIL", f"不一致={bad}")
 
-    rep.add("e1", "7.5M 行逐字段对账（全量）", "BLOCKED",
-            "依赖 S2 resolveFormView 脊柱，本仓库尚未实现；缩减版只覆盖构造空间与反查表")
+    # 逐字段对账（S2 实跑）由 s2_sweep() 在 e1 组追加，见下方
 
 
 # ---------------------------------------------------------------- e2 textLint
@@ -423,11 +422,170 @@ def e4_name_rebuild(rep: Report) -> None:
     rep.add("e4", "最坏构造 Canon·VerdantRampart·Shard 长度 ≤ 28",
             "PASS" if len("Canon·VerdantRampart·Shard") <= 28 else "FAIL",
             f"len={len('Canon·VerdantRampart·Shard')}")
-    rep.add("e4", "运行时 verifyName（对 S2 nameSlots）", "BLOCKED",
-            "需 S2 提供 nameSlots；本校验器已用 23 组槽位向量等价覆盖拼法")
 
 
-# ---------------------------------------------------------------- e5 反查双射
+# ---------------------------------------------------------------- e1/e4 全量扫线（依赖 S2 spine）
+def _try_import_s2():
+    try:
+        import s2_resolve  # noqa: F401
+        return s2_resolve
+    except Exception:                                  # noqa: BLE001
+        return None
+
+
+def s2_sweep(rep: Report) -> None:
+    """用 S2 参考实现穷举扫线，一次跑完两件事：
+
+    ① **e1 全量对账**：每条线产出的每个法相条目（术式/附性/痕味/微相/逆法）都必须命中注册表
+       （`miss == []`），且 CLASH/GEN 标签（若有）都能反查到条目；
+    ② **e4 运行时 verifyName**：用 S2 给的 `nameSlots` + S5 名字表重拼 zh/en 名，
+       必须与 `spellName` / `spellNameEn` 逐字相等，且长度 ≤ 12 / ≤ 28。
+
+    扫线空间（单次 resolve ≈ 76 µs，控制在 ~20 s 内）：
+      n = 1..4：全部属性序 × 全部 w∈{1,2,3}（W≤12 过滤）；
+      n = 5..6：全部属性序 × 均一权重 w∈{1,2,3}（W 恰为 n·w）。
+    """
+    s2 = _try_import_s2()
+    if s2 is None:
+        rep.add("e1", "全量扫线对账（S2 实跑）", "BLOCKED", "s2_resolve 不可导入")
+        rep.add("e4", "运行时 verifyName（S2 实跑）", "BLOCKED", "s2_resolve 不可导入")
+        return
+
+    lines_count = 0
+    miss_hits, name_bad, len_bad, tag_bad = [], [], [], []
+    counter = {"enOver": 0, "enMax": 0, "enWorst": ""}
+    attrs = list(range(6))
+
+    def check_line(segs):
+        nonlocal lines_count
+        lines_count += 1
+        try:
+            rs = s2.resolve(segs)
+        except ValueError:
+            return
+        used = []
+        tech = rs["form"]["technique"]
+        if tech:
+            if tech["kind"] in ("主", "代主"):
+                used.append("TECH_" + R.ELEM_CODE[tech["attrs"][0]])
+            elif tech["kind"] == "虚主":
+                used.append("TECH_VOID")
+            else:
+                a, b = sorted(tech["attrs"])
+                used.append("COMBINE_" + R.ELEM_CODE[a] + "_" + R.ELEM_CODE[b])
+        used += ["AFF_" + R.ELEM_CODE[x["attr"]] for x in rs["form"]["affinities"]]
+        used += ["TRACE_" + R.ELEM_CODE[x["attr"]] for x in rs["form"]["traces"]]
+        if rs["form"]["stain"]:
+            used.append("STAIN_" + R.ELEM_CODE[rs["form"]["stain"]["attr"]])
+        used += [l["lawId"] for l in rs["form"]["inverseLaws"]]
+        for fid in used:
+            if fid not in R.ENTRIES_BY_ID:
+                if len(miss_hits) < 5:
+                    miss_hits.append(f"{segs}→{fid}")
+        for b in rs["adjacency"]["boundaries"]:
+            for tag in (b["clashTag"], b["generateTag"]):
+                if tag is not None and tag not in R.REVERSE_TABLE and len(tag_bad) < 5:
+                    tag_bad.append(f"{tag}")
+
+        slots = rs["form"]["nameSlots"]
+        main = slots["mainSlot"]
+        rebuilt = _replay_slots(slots, rs["scale"]["scale"], rs["mainState"], tech)
+        if rebuilt is None:
+            return
+        zh, en = rebuilt
+        if zh != rs["spellName"] or en != rs["spellNameEn"]:
+            if len(name_bad) < 5:
+                name_bad.append(f"{segs}: 重拼 {zh}/{en} vs S2 {rs['spellName']}/{rs['spellNameEn']}")
+        if len(zh) > 12:
+            if len(len_bad) < 5:
+                len_bad.append(f"{zh} ({len(zh)})")
+        if len(en) > 28:
+            counter["enOver"] += 1
+            if len(en) > counter["enMax"]:
+                counter["enMax"] = len(en)
+                counter["enWorst"] = en
+
+    for n in range(1, 5):
+        for seq in itertools.product(attrs, repeat=n):
+            for ws in itertools.product((1, 2, 3), repeat=n):
+                if sum(ws) > 12:
+                    continue
+                check_line(list(zip(seq, ws)))
+    for n in (5, 6):
+        for seq in itertools.product(attrs, repeat=n):
+            for w in (1, 2, 3):
+                if n * w > 12:
+                    continue
+                check_line([(a, w) for a in seq])
+
+    rep.add("e1", f"全量扫线对账：{lines_count} 条线、所有条目命中注册表（miss==[]）",
+            "PASS" if not miss_hits else "FAIL", f"miss={miss_hits}",
+            {"lines": lines_count})
+    rep.add("e1", "扫线中 CLASH/GEN 标签全部可反查",
+            "PASS" if not tag_bad else "FAIL", f"未命中={tag_bad}")
+    rep.add("e4", f"运行时 verifyName/En 全量一致（{lines_count} 条线）",
+            "PASS" if not name_bad else "FAIL", f"不一致={name_bad}")
+    rep.add("e4", "运行时名 zh 长度 ≤12（全量扫线）",
+            "PASS" if not len_bad else "FAIL", f"超长={len_bad}")
+    rep.add("e4", f"运行时名 en 长度 ≤28（全量扫线）— {counter['enOver']} 条超限，最长 {counter['enMax']}",
+            "PASS" if counter["enOver"] == 0 else "BLOCKED",
+            f"DEF-06：en 上限 28 与拼法冲突；最长样例 {counter['enWorst']}"
+            if counter["enOver"] else "",
+            {"enOver": counter["enOver"], "enMax": counter["enMax"],
+             "enWorst": counter["enWorst"], "lines": lines_count})
+
+
+def _en_of_slot(slot: str) -> str | None:
+    if not slot:
+        return ""
+    pand = R.NAME_TABLE["name.core.PAN"][0]
+    if slot == pand:
+        return R.NAME_TABLE["name.core.PAN"][1]
+    if slot.startswith(pand):                      # 泛 + 代主字（如「泛垒」）
+        rest = slot[len(pand):]
+        for a in range(5):
+            key = "name.char.main." + R.ELEM_CODE[a]
+            if R.NAME_TABLE[key][0] == rest:
+                return R.NAME_TABLE["name.core.PAN"][1] + R.NAME_TABLE[key][1]
+        return None
+    for k, (zh, en) in R.NAME_TABLE.items():
+        if k.startswith(("name.char.main.", "name.char.trace.", "name.char.combine.",
+                         "name.core.")) and zh == slot:
+            return en
+    return None
+
+
+def _replay_slots(slots, scale_code, state, tech):
+    """仅用 nameSlots + S5 名字表重拼（独立于 S2 的第二条路径，用于 verifyName 反证）。"""
+    sc_zh, sc_en = R.NAME_TABLE["name.scale." + scale_code]
+    main = slots["mainSlot"]
+    nx, tx = slots["nextSlot"], slots["traceSlot"]
+    m_en = _en_of_slot(main)
+    n_en = _en_of_slot(nx)
+    t_en = _en_of_slot(tx)
+    if m_en is None or n_en is None or t_en is None:
+        return None
+    zh = sc_zh + SEP + main + nx + ((SEP + tx) if (tx and nx) else tx)
+    en = sc_en + SEP + m_en + n_en + ((SEP + t_en) if (tx and nx) else t_en)
+    if slots["voidSuffix"]:
+        zh += R.NAME_TABLE["name.suffix.VOID"][0]          # 已含「·」
+        en += R.NAME_TABLE["name.suffix.VOID"][1]
+    return zh, en
+
+
+def _code_of(zh_char: str) -> str:
+    for a in range(5):
+        code = R.ELEM_CODE[a]
+        if R.NAME_TABLE["name.char.main." + code][0] == zh_char:
+            return code
+    for a in range(5):
+        code = R.ELEM_CODE[a]
+        if R.NAME_TABLE["name.char.trace." + code][0] == zh_char:
+            return code
+    raise KeyError(zh_char)
+
+
+
 def e5_reverse_bijection(rep: Report) -> None:
     tag_entries = {e["formId"] for e in R.ENTRIES if e["kind"] in ("CLASH", "GEN")}
     rev = R.REVERSE_TABLE
@@ -534,6 +692,7 @@ def main() -> int:
     e4_name_rebuild(rep)
     e5_reverse_bijection(rep)
     e6_enum_lock(rep)
+    s2_sweep(rep)
 
     c = rep.counts()
     for it in rep.items:

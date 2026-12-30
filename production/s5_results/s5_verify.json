@@ -3,9 +3,9 @@
   "generatedBy": "code/rule_kernel/s5_verify.py",
   "entryCount": 47,
   "counts": {
-    "PASS": 44,
+    "PASS": 48,
     "FAIL": 0,
-    "BLOCKED": 2
+    "BLOCKED": 1
   },
   "items": [
     {
@@ -31,13 +31,6 @@
       "check": "反查表中文名与条目名逐行一致",
       "status": "PASS",
       "detail": "不一致=[]",
-      "data": null
-    },
-    {
-      "case": "e1",
-      "check": "7.5M 行逐字段对账（全量）",
-      "status": "BLOCKED",
-      "detail": "依赖 S2 resolveFormView 脊柱，本仓库尚未实现；缩减版只覆盖构造空间与反查表",
       "data": null
     },
     {
@@ -189,13 +182,6 @@
       "data": null
     },
     {
-      "case": "e4",
-      "check": "运行时 verifyName（对 S2 nameSlots）",
-      "status": "BLOCKED",
-      "detail": "需 S2 提供 nameSlots；本校验器已用 23 组槽位向量等价覆盖拼法",
-      "data": null
-    },
-    {
       "case": "e5",
       "check": "反查表 10 行 == CLASH(5)+GEN(5)",
       "status": "PASS",
@@ -341,6 +327,48 @@
       "status": "PASS",
       "detail": "",
       "data": null
+    },
+    {
+      "case": "e1",
+      "check": "全量扫线对账：220014 条线、所有条目命中注册表（miss==[]）",
+      "status": "PASS",
+      "detail": "miss=[]",
+      "data": {
+        "lines": 220014
+      }
+    },
+    {
+      "case": "e1",
+      "check": "扫线中 CLASH/GEN 标签全部可反查",
+      "status": "PASS",
+      "detail": "未命中=[]",
+      "data": null
+    },
+    {
+      "case": "e4",
+      "check": "运行时 verifyName/En 全量一致（220014 条线）",
+      "status": "PASS",
+      "detail": "不一致=[]",
+      "data": null
+    },
+    {
+      "case": "e4",
+      "check": "运行时名 zh 长度 ≤12（全量扫线）",
+      "status": "PASS",
+      "detail": "超长=[]",
+      "data": null
+    },
+    {
+      "case": "e4",
+      "check": "运行时名 en 长度 ≤28（全量扫线）— 780 条超限，最长 33",
+      "status": "BLOCKED",
+      "detail": "DEF-06：en 上限 28 与拼法冲突；最长样例 Canon·RampartVerdant·Ember·Unmade",
+      "data": {
+        "enOver": 780,
+        "enMax": 33,
+        "enWorst": "Canon·RampartVerdant·Ember·Unmade",
+        "lines": 220014
+      }
     }
   ]
 }

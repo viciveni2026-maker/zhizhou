@@ -2,10 +2,10 @@
 
 | 字段 | 内容 |
 |---|---|
-| 编号 | **CI-DESIGN-001 v0.2** |
-| 日期 | 2026-12-27（v0.2 更新于 2026-12-28） |
-| 状态 | 已落地为可运行文件；**托管侧未跑过（本机无 git 仓库/远端），自建侧用现成 Windows 机、待注册 runner** |
-| 依据 | ADR-005 v1.3 §5.3（V5 落点）、PERF-GATE-001 §2（三层门）、S14 GDD §4.7、DEF-02 |
+| 编号 | **CI-DESIGN-001 v0.3** |
+| 日期 | 2026-12-27（v0.2 更新于 2026-12-28；v0.3 更新于 2026-12-30） |
+| 状态 | **已端到端跑通**：托管侧 L1 首跑即绿（12/12）；自建侧 `VENI-perf` 冷机全绿（L1 34/34、L2 9/9、L3 3/3、D6 ADJUST）。剩余未验证项见 §9 |
+| 依据 | ADR-005 v1.4 §5.3/§5.4（V5 落点与取数）、PERF-GATE-001 §2（三层门）、S14 GDD §4.7、DEF-02 |
 | 关联 | `code/ci/gate.py`、`code/ci/measure_d6.py`、`code/ci/check_env.ps1`、`.github/workflows/ci-l1.yml`、`.github/workflows/ci-perf.yml`、`code/godot/tools/run_spikes_release.ps1` |
 
 ## 1. 为什么不是"一个 CI 把门全判了"
@@ -173,18 +173,39 @@ Settings → Secrets and variables → Actions → Variables → PERF_RUNNER_LAB
 - [ ] 手动 dispatch 一次 `ci-perf.yml`（轮数 3），看 L2/L3 与 D6 三份输出
 - [ ] 拿到目标机的 D6 数据后，回来定 DEF-02 的二选一（改 D6 正文）
 
-## 9. 已知未验证项（诚实清单）
+## 9. 已验证 / 未验证（诚实清单）
+
+**2026-12-30 更新：除 Linux 分支外，全部已在真实 Actions 上跑过。** 实测记录见 `进度日志/2026-12-30.md`。
 
 | 项 | 状态 |
 |---|---|
-| Linux 分支的 `run_spikes_release.ps1`（模板路径 / `spike_runner.x86_64` / `/usr/bin/time -v` / `chmod +x`） | **未验证**（判定机是 Windows）。换 Linux runner 时首跑即为验证 |
-| `ci-l1.yml` 是否能在托管 runner 上 green | **未跑过**（本机无 git 远端） |
-| `ci-perf.yml` 在自建 Windows runner 上端到端 | **未跑过**（runner 未注册）；各步骤已在本机以等价命令逐条验证 |
-| `Gate L3` 的 spike2/spike3 多数判定 | 逻辑已跑通；历史数据是热态表现，L3 被判 INVALID/FAIL（符合设计） |
-| Windows 峰值内存（10 Hz 采样）vs Linux `time -v`（内核记账） | 采样有偏低风险（瞬时峰值可能被跨过），判 512 MB 量级足够 |
-| GitHub 表达式 `fromJSON(vars.PERF_RUNNER_LABELS ...)` | YAML 解析通过，但**未在真实 Actions 上跑过** |
+| `ci-l1.yml` 在托管 runner 上 green | ✅ **已验证**：首跑 35 s，Python 37/37 + GDScript 三套件 + L1 判定 12/12 PASS，digest 与本地一致 |
+| `ci-perf.yml` 在自建 Windows runner 端到端 | ✅ **已验证**：run `52691879648` 全绿（L1 34/34、L2 9/9、L3 3/3、D6 ADJUST），冷机 `ratio 1.000` |
+| GitHub 表达式 `fromJSON(vars.PERF_RUNNER_LABELS ...)` | ✅ 已验证（未设仓库变量时走默认 `[self-hosted,windows,x64,perf]`，标签大小写不敏感，能匹配到 `Windows,X64`） |
+| `Gate L3` 的 spike2/spike3 多数判定 | ✅ 已验证（COLD 下 3/3 PASS） |
+| Windows 峰值内存（10 Hz 采样）vs Linux `time -v` | 仍在用采样口径；本次实测 67.2 MB，判 512 MB 量级足够 |
+| Linux 分支的 `run_spikes_release.ps1`（模板路径 / `spike_runner.x86_64` / `/usr/bin/time -v` / `chmod +x`） | **仍未验证**（判定机是 Windows）。换 Linux runner 时首跑即为验证 |
 
-## 10. 本轮新增的两个 pwsh 坑（都踩了）
+### 9.1 runner 机器前置条件（本次用血的代价换来的，别省）
+
+| 依赖 | 要求 | 本次踩的坑 |
+|---|---|---|
+| PowerShell 7（`pwsh`） | **真正的 exe 在 PATH 上** | 机器只有系统 5.1；Windows 商店版 pwsh 的**应用别名**对非交互进程 `stat` 报 `EACCES`，Node 系的 Action 会直接崩 → 只认便携版 |
+| Python 3.10+ | 在 PATH 上 | 机器上的 `python` 只是别的运行时；`actions/setup-python` 在本机因 `ExecutionPolicy` 拦 `setup.ps1` 而失败（该 Action 无法传 `-ExecutionPolicy`）→ **本仓库故意不用该 Action**，改由 `check_env.ps1` 校验 |
+| 电源方案 | 高性能 / 卓越性能 | 平衡方案实测让基线慢 **20%**（71.48 → 59.5 ns/iter） |
+| Godot 4.7.2 + release 导出模板 | 见 §7.2 | — |
+
+### 9.2 runner 进程的持久化（未闭合）
+
+本次是用 WMI `Win32_Process.Create` 拉起的**分离进程**（避免被调用方收掉），因此：
+- ✅ 不随本轮命令结束而死；
+- ❌ **开机不会自启**。`schtasks /create /sc onlogon` 被拒（`Access is denied`，需要管理员）；`svc.cmd install` 同样需要管理员。
+- 待办：拿到一次管理员授权后，用 `svc.cmd` 装成服务，或在计划任务里勾"最高权限"。
+
+## 10. 本轮踩的 pwsh / Python 坑（全部已修）
 
 1. **`-f` 格式化的参数里不能做除法**：`"{0}（{1:N1} MB）" -f $name, $len / 1MB` 会**漏掉除法**，把 109,268,480 字节打成 `109,268,480.0 MB`，随后的类型绑定还会报 `Cannot convert to Int32`（错误信息完全指向别处）。必须先算进变量再传。
 2. **GitHub 的 pwsh 包装会在脚本末尾 `exit $LASTEXITCODE`**：因此"故意容忍非零退出"的步骤（环境自检、热态探针、三层 gate）**必须显式 `exit 0`**，否则整步变红，且后续 L2/L3/D6 全部被跳过。
+3. **Python 判定器在 Windows 控制台（cp936）会 `UnicodeEncodeError`**：`gate.py` 输出含 ✅/⚠️ 的中文 markdown，`print` 直接崩 —— 而且崩在**最后一步**，前面的判定全白算。已修：入口强制 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`（`gate.py` 与 `measure_d6.py` 都加了）。
+4. **相对 `-OutDir` 会让报告静默丢失**（跑批器已修，`heat_probe.ps1` 这次才补）：引擎收到相对路径不按当前目录解析，写进 `%APPDATA%\Godot\app_userdata\<项目名>\`，调用方只看到"探针未产出 JSON"。
+5. **`gh auth login --web` 不能挂在短命子进程里**：命令一返回进程被收掉，设备码立即失效（浏览器显示 `not_found`）。必须丢后台长驻进程。

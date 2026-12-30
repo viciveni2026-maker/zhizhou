@@ -68,13 +68,11 @@ jobs:
 
       - uses: actions/checkout@v4
 
-      # Python 由 Action 自带，不假设 runner 机器装过 Python。
-      # 自建 Windows 机器常只有系统 PowerShell 5.1 + 无 python：
-      # 前者必须另装 PowerShell 7（`pwsh`，本文件 defaults.run.shell 依赖它），
-      # 后者用这个 step 补齐，避免把「机器没装」误判成「代码坏了」。
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      # 关于依赖：这里**故意不用** actions/setup-python / setup 类 Action。
+      # 实测本 runner 机（Windows，执行策略非标准）上 setup-python 内部的 setup.ps1
+      # 会被 ExecutionPolicy 拦掉（"running scripts is disabled"），而该 Action 无法传 -ExecutionPolicy。
+      # 因此把「python 3.10+ 在 PATH 上」「真正的 PowerShell 7 在 PATH 上」都列为 runner 前置条件，
+      # 由 check_env.ps1 校验；缺了就红，而不是靠 Action 现装。
 
       # ---------- 环境自检（表格同时进 step summary） ----------
       - name: 环境自检

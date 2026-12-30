@@ -69,6 +69,17 @@ try {
     Add-Item "Python" $false "未找到 python" "CI 门判定是 Python 写的；装 3.10+ 并加进 PATH"
 }
 
+# ---------- 3b. PowerShell 7（CI 的 defaults.run.shell=pwsh，以及跑批器内部 `pwsh -File`） ----------
+# 踩过两次：Windows 机器只带系统 5.1；商店版 pwsh 的应用别名对非交互进程会 EACCES。
+# 所以这里不只查「有没有 pwsh」，还要查它是不是真能跑起来。
+try {
+    $pwshExe = (Get-Command pwsh -ErrorAction Stop).Source
+    $pwshVer = (& $pwshExe -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()' 2>&1) -join ""
+    Add-Item "PowerShell 7（pwsh）" ($pwshVer -match '^7\.') ("{0} → {1}" -f $pwshExe, $pwshVer) "需要真正的 7.x 可执行文件在 PATH 上（商店别名不可靠）"
+} catch {
+    Add-Item "PowerShell 7（pwsh）" $false "未找到可用的 pwsh" "装 PowerShell 7 便携版并把目录加到 runner 的 PATH"
+}
+
 # ---------- 4. 已导出产物（可复用则免去每次导出） ----------
 $exeName = if ($isWin) { "spike_runner.exe" } else { "spike_runner.x86_64" }
 $exePath = Join-Path $root "code/build_release/$exeName"

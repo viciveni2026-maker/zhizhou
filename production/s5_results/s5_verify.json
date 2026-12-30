@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "code/rule_kernel/s5_verify.py",
+  "entryCount": 47,
+  "counts": {
+    "PASS": 38,
+    "FAIL": 3,
+    "BLOCKED": 2
+  },
+  "items": [
+    {
+      "case": "e1",
+      "check": "构造空间无 miss（TECH/AFF/TRACE/STAIN/LAW/COMBINE）",
+      "status": "PASS",
+      "detail": "构造 97 键，miss=[]",
+      "data": {
+        "constructed": 97,
+        "miss": [],
+        "unregistered_directed_pairs": 50
+      }
+    },
+    {
+      "case": "e1",
+      "check": "CLASH/GEN 有向序 formId == attrs（前→后）",
+      "status": "PASS",
+      "detail": "错序=[]",
+      "data": null
+    },
+    {
+      "case": "e1",
+      "check": "反查表中文名与条目名逐行一致",
+      "status": "PASS",
+      "detail": "不一致=[]",
+      "data": null
+    },
+    {
+      "case": "e1",
+      "check": "7.5M 行逐字段对账（全量）",
+      "status": "BLOCKED",
+      "detail": "依赖 S2 resolveFormView 脊柱，本仓库尚未实现；缩减版只覆盖构造空间与反查表",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "name.* 宿量 == 30（实 30）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "模板宿量 == 22（实 22）",
+      "status": "PASS",
+      "detail": "明细=['template.codex.unknown', 'template.hud.cooling', 'template.hud.entropy', 'template.pan.balance', 'template.stain', 'template.trace.affinity', 'template.trace.correction', 'template.trace.mainState', 'template.trace.scale', 'template.trace.seatFull', 'template.trace.stain', 'template.trace.tier', 'template.trace.trace', 'template.trace.void', 'template.warn.INFO_LAW_NOT_PRESENT', 'template.warn.WARN_CLIFF_DROP', 'template.warn.WARN_NEAR_DOWN', 'template.warn.WARN_NEAR_UP', 'template.warn.WARN_OVERLOAD', 'template.warn.WARN_PURE_PAN', 'template.warn.WARN_SEAT_FULL', 'template.warn.WARN_VOID_LOST']",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "占位符对齐（zh/en 同下标集、不越界）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "无禁用词",
+      "status": "PASS",
+      "detail": "命中=[]",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "名/模板长度上限（≤12/28、≤34/68）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "form.*.name 94 行（47 zh + 47 en）",
+      "status": "PASS",
+      "detail": "实 94/94",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "form.*.desc 94 行（47 zh + 47 en）",
+      "status": "FAIL",
+      "detail": "实 0/94；缺口 = GDD §4.8.3 只定义行类型，未落 47 条一句话文案",
+      "data": {
+        "missing_formIds": [
+          "TECH_WOOD",
+          "TECH_FIRE",
+          "TECH_EARTH",
+          "TECH_METAL",
+          "TECH_WATER",
+          "TECH_VOID",
+          "COMBINE_WOOD_FIRE",
+          "COMBINE_WOOD_EARTH",
+          "COMBINE_WOOD_WATER",
+          "COMBINE_FIRE_EARTH",
+          "COMBINE_FIRE_METAL",
+          "COMBINE_FIRE_WATER",
+          "COMBINE_EARTH_METAL",
+          "COMBINE_EARTH_WATER",
+          "COMBINE_METAL_WATER",
+          "COMBINE_WOOD_METAL",
+          "AFF_WOOD",
+          "AFF_FIRE",
+          "AFF_EARTH",
+          "AFF_METAL",
+          "AFF_WATER",
+          "TRACE_WOOD",
+          "TRACE_FIRE",
+          "TRACE_EARTH",
+          "TRACE_METAL",
+          "TRACE_WATER",
+          "STAIN_WOOD",
+          "STAIN_FIRE",
+          "STAIN_EARTH",
+          "STAIN_METAL",
+          "STAIN_WATER",
+          "LAW_FIRE",
+          "LAW_WATER",
+          "LAW_METAL",
+          "LAW_WOOD",
+          "LAW_EARTH",
+          "LAW_FULL_HEX",
+          "CLASH_WATER_FIRE",
+          "CLASH_FIRE_METAL",
+          "CLASH_METAL_WOOD",
+          "CLASH_WOOD_EARTH",
+          "CLASH_EARTH_WATER",
+          "GEN_FIRE_EARTH",
+          "GEN_WOOD_FIRE",
+          "GEN_EARTH_METAL",
+          "GEN_METAL_WATER",
+          "GEN_WATER_WOOD"
+        ]
+      }
+    },
+    {
+      "case": "e2",
+      "check": "TEXT_ROW_ZH == 146（实 99）",
+      "status": "FAIL",
+      "detail": "缺 47 行",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "TEXT_ROW_EN == 189（实 142）",
+      "status": "FAIL",
+      "detail": "缺 47 行",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "arg.* 宿量 == 43（实 43）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "textKey 文法无野键",
+      "status": "PASS",
+      "detail": "野键=[]",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "name.* en 词两两不同（S5-A09）+ 势词两表一致",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "mainState 7 行变体齐全 + 占位符同集",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e3",
+      "check": "47 条 params 键集/类型/枚举/豁免",
+      "status": "PASS",
+      "detail": "0 处问题：",
+      "data": {
+        "problems": []
+      }
+    },
+    {
+      "case": "e3",
+      "check": "四要素（触发/数值/持续/作用域）逐条有落值（空表豁免 COMBINE/LAW_FULL_HEX）",
+      "status": "PASS",
+      "detail": "缺=[]",
+      "data": null
+    },
+    {
+      "case": "e4",
+      "check": "23 组用例名重建（23 例）",
+      "status": "PASS",
+      "detail": "",
+      "data": {
+        "failures": []
+      }
+    },
+    {
+      "case": "e4",
+      "check": "最坏构造 Canon·VerdantRampart·Shard 长度 ≤ 28",
+      "status": "PASS",
+      "detail": "len=26",
+      "data": null
+    },
+    {
+      "case": "e4",
+      "check": "运行时 verifyName（对 S2 nameSlots）",
+      "status": "BLOCKED",
+      "detail": "需 S2 提供 nameSlots；本校验器已用 23 组槽位向量等价覆盖拼法",
+      "data": null
+    },
+    {
+      "case": "e5",
+      "check": "反查表 10 行 == CLASH(5)+GEN(5)",
+      "status": "PASS",
+      "detail": "表10 目标10",
+      "data": null
+    },
+    {
+      "case": "e5",
+      "check": "名 → formId 单射（无二义）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e5",
+      "check": "「伐」双字不同 formId、反查只给 CLASH（C-5）",
+      "status": "PASS",
+      "detail": "reverse(伐)=CLASH_METAL_WOOD｜combine 名=伐",
+      "data": null
+    },
+    {
+      "case": "e5",
+      "check": "反查表不含非 tag 条目名（C-5「伐」为唯一在册例外）",
+      "status": "PASS",
+      "detail": "混入=[]",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "条目数 == 47（实 47）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "formId 文法 + 唯一",
+      "status": "PASS",
+      "detail": "非法=[]",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind TECH 前缀 1:1（6 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind COMBINE 前缀 1:1（10 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind AFF 前缀 1:1（5 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind TRACE 前缀 1:1（5 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind STAIN 前缀 1:1（5 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind LAW 前缀 1:1（6 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind CLASH 前缀 1:1（5 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "kind GEN 前缀 1:1（5 条）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "分组计数 6/10/5/5/5/6/5/5",
+      "status": "PASS",
+      "detail": "{'TECH': 6, 'COMBINE': 10, 'AFF': 5, 'TRACE': 5, 'STAIN': 5, 'LAW': 6, 'CLASH': 5, 'GEN': 5}",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "scope 42 MVP / 5 V1",
+      "status": "PASS",
+      "detail": "MVP=42 V1=5",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "V1 集合 == {LAW_WATER,METAL,WOOD,EARTH,FULL_HEX}",
+      "status": "PASS",
+      "detail": "差=set()",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "MVP_AVAILABLE_LAWS ⊂ MVP 条目",
+      "status": "PASS",
+      "detail": "[]",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "V1 只落在 LAW 组（其它组无 V1）",
+      "status": "PASS",
+      "detail": "[]",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "coeffMode / coeffField 闭包（§4.2–§4.4）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e6",
+      "check": "attrs 形状（单/升序对/有向对/五基础）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    }
+  ]
+}

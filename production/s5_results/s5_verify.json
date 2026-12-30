@@ -3,8 +3,8 @@
   "generatedBy": "code/rule_kernel/s5_verify.py",
   "entryCount": 47,
   "counts": {
-    "PASS": 38,
-    "FAIL": 3,
+    "PASS": 44,
+    "FAIL": 0,
     "BLOCKED": 2
   },
   "items": [
@@ -77,6 +77,22 @@
     },
     {
       "case": "e2",
+      "check": "form.*desc 键集 == 47 条 formId（无野键、无漏条）",
+      "status": "PASS",
+      "detail": "实 47/47，缺=[]",
+      "data": {
+        "missing_formIds": []
+      }
+    },
+    {
+      "case": "e2",
+      "check": "desc 长度（zh ≤28 字 / en ≤72 字符）",
+      "status": "PASS",
+      "detail": "",
+      "data": null
+    },
+    {
+      "case": "e2",
       "check": "form.*.name 94 行（47 zh + 47 en）",
       "status": "PASS",
       "detail": "实 94/94",
@@ -85,72 +101,22 @@
     {
       "case": "e2",
       "check": "form.*.desc 94 行（47 zh + 47 en）",
-      "status": "FAIL",
-      "detail": "实 0/94；缺口 = GDD §4.8.3 只定义行类型，未落 47 条一句话文案",
-      "data": {
-        "missing_formIds": [
-          "TECH_WOOD",
-          "TECH_FIRE",
-          "TECH_EARTH",
-          "TECH_METAL",
-          "TECH_WATER",
-          "TECH_VOID",
-          "COMBINE_WOOD_FIRE",
-          "COMBINE_WOOD_EARTH",
-          "COMBINE_WOOD_WATER",
-          "COMBINE_FIRE_EARTH",
-          "COMBINE_FIRE_METAL",
-          "COMBINE_FIRE_WATER",
-          "COMBINE_EARTH_METAL",
-          "COMBINE_EARTH_WATER",
-          "COMBINE_METAL_WATER",
-          "COMBINE_WOOD_METAL",
-          "AFF_WOOD",
-          "AFF_FIRE",
-          "AFF_EARTH",
-          "AFF_METAL",
-          "AFF_WATER",
-          "TRACE_WOOD",
-          "TRACE_FIRE",
-          "TRACE_EARTH",
-          "TRACE_METAL",
-          "TRACE_WATER",
-          "STAIN_WOOD",
-          "STAIN_FIRE",
-          "STAIN_EARTH",
-          "STAIN_METAL",
-          "STAIN_WATER",
-          "LAW_FIRE",
-          "LAW_WATER",
-          "LAW_METAL",
-          "LAW_WOOD",
-          "LAW_EARTH",
-          "LAW_FULL_HEX",
-          "CLASH_WATER_FIRE",
-          "CLASH_FIRE_METAL",
-          "CLASH_METAL_WOOD",
-          "CLASH_WOOD_EARTH",
-          "CLASH_EARTH_WATER",
-          "GEN_FIRE_EARTH",
-          "GEN_WOOD_FIRE",
-          "GEN_EARTH_METAL",
-          "GEN_METAL_WATER",
-          "GEN_WATER_WOOD"
-        ]
-      }
-    },
-    {
-      "case": "e2",
-      "check": "TEXT_ROW_ZH == 146（实 99）",
-      "status": "FAIL",
-      "detail": "缺 47 行",
+      "status": "PASS",
+      "detail": "实 94/94",
       "data": null
     },
     {
       "case": "e2",
-      "check": "TEXT_ROW_EN == 189（实 142）",
-      "status": "FAIL",
-      "detail": "缺 47 行",
+      "check": "TEXT_ROW_ZH == 146（实 146）",
+      "status": "PASS",
+      "detail": "缺 0 行",
+      "data": null
+    },
+    {
+      "case": "e2",
+      "check": "TEXT_ROW_EN == 189（实 189）",
+      "status": "PASS",
+      "detail": "缺 0 行",
       "data": null
     },
     {
@@ -180,6 +146,15 @@
       "status": "PASS",
       "detail": "",
       "data": null
+    },
+    {
+      "case": "e2",
+      "check": "GDD §4.8.6 与注册表逐行一致（47 行）",
+      "status": "PASS",
+      "detail": "文档 47 行；不一致=[]",
+      "data": {
+        "differs": []
+      }
     },
     {
       "case": "e3",

@@ -4,8 +4,8 @@
 |---|---|
 | 文档编号 | **GDD-S5** |
 | 系统编号 | **S5**（照 CN-002 §16.1） |
-| 版本 | **v0.3**（下一波第 1 份；Phase 2 · 玩家可见层第一件；题材口径「织法」+ 双语文本 + 4 个生 tag 命名落定；**v0.3 = AR-002 高 1 R-01（`params` 字段字典 + 47 条逐条落值）+ R-13（C-10 全虚 4 处改对）+ R-24（念点 = `totalCost`）+ S8 C-1（同 C-10）+ C2-7（`TECH_VOID` 两字段）+ R-03 后半（`entries[].boundaryIdx`）**；v0.2 = 关闭 C-1/C-2/C-3） |
-| 变更记录 | 见 **附录 A**（**v0.3：`params` schema + 47 条落值、全虚 4 处改对、`boundaryIdx`、断言 18 条**；v0.1 首版：47 条法相条目、146 条文本行 + 43 条英译词、15 条断言、23 组冒烟用例、C-1..C-6 登记；**v0.2：C-1 / C-2 / C-3 → 已关闭（S2 v0.4 `CONC_STEP_PPM=20` + §4.12 `Warning.args` 冻结；S3 v0.4 / CN-002 v2.3 生 tag 5 名回写）+ §8.2 系数列改 1100 系（16 例）**） |
+| 版本 | **v0.4**（**v0.4 = 补 §4.8.6 `form.<FORM>.desc` 47 条落值，宿量 146/189 首次实证**；v0.3 = 下一波第 1 份；Phase 2 · 玩家可见层第一件；题材口径「织法」+ 双语文本 + 4 个生 tag 命名落定；**v0.3 = AR-002 高 1 R-01（`params` 字段字典 + 47 条逐条落值）+ R-13（C-10 全虚 4 处改对）+ R-24（念点 = `totalCost`）+ S8 C-1（同 C-10）+ C2-7（`TECH_VOID` 两字段）+ R-03 后半（`entries[].boundaryIdx`）**；v0.2 = 关闭 C-1/C-2/C-3） |
+| 变更记录 | 见 **附录 A**（**v0.4：§4.8.6 补 47 条 desc 落值（此前只定义行类型，`TEXT_ROW_ZH` 实缺 47 行）**；v0.3：`params` schema + 47 条落值、全虚 4 处改对、`boundaryIdx`、断言 18 条**；v0.1 首版：47 条法相条目、146 条文本行 + 43 条英译词、15 条断言、23 组冒烟用例、C-1..C-6 登记；**v0.2：C-1 / C-2 / C-3 → 已关闭（S2 v0.4 `CONC_STEP_PPM=20` + §4.12 `Warning.args` 冻结；S3 v0.4 / CN-002 v2.3 生 tag 5 名回写）+ §8.2 系数列改 1100 系（16 例）**） |
 | 上游 | **CN-002 v2.3**（§2 支柱 / §4.1 五基础属性与术式家族 / §4.4 逆法 / §5.3 Step 7–8 / §6.2 相邻关系与生 tag 5 名 / §6.4 并主泛相 / §7 示例 / §9.3 预览 / §17.6 命名文法）；**GDD-S1 v0.3**（§3.1 属性表与三套字表 / §3.2 相生相克序）；**GDD-S2 v0.4**（§3.4 系数与字表 / §3.5 逆法表 / §3.6 `ResolvedSpell` / §4.5 法相组装 / §4.6 浓度（`20×k`）/ §4.7 逆法 / §4.8 命名文法 / §4.11 `verdictTrace` 9 key / §4.12 `Warning.args` 8 码 / §3.7 警告码）；**GDD-S3 v0.4**（§3.3 对撞名 5 + 生 tag 5 名（已命名））；**GDD-S4 v0.2**（§3.3 修饰表 / §3.5 常量，仅效果表引用） |
 | 依赖 | S1（属性/字表，读）、S2（判定结果，只读）、S3（相激名，只读）、S4（修饰 id，只读） |
 | 被依赖 | **S6**（预览/编辑器文案、判定说明、警告渲染）、**S7**（施法/战斗执行：读效果数值表）、**S11**（图鉴：条目/未发现态/双语）、**S14**（锚点与穷举：读表与文本 lint） |
@@ -715,7 +715,7 @@ textKey := "form." <formId> "." ("name" | "desc")          # 条目名 / 条目�
 | `textKey` | zh | en | 说明 |
 |---|---|---|---|
 | `template.codex.unknown` | 未见之相 | Unseen Form | 图鉴/典藏中未发现的法相占位串（0 args）。**不给数值、不给条件提示**（P5：不泄答案）；已发现后才显示 `form.<formId>.name` + `.desc` + 效果表 |
-| `form.<FORM>.desc` | 一句话（≤28 字） | 一句话（≤72 字符） | 条目简述（图鉴/预览/判定面板共用；长释文归 S8/S11 内容生产，不在本文件） |
+| `form.<FORM>.desc` | 一句话（≤28 字） | 一句话（≤72 字符） | 条目简述（图鉴/预览/判定面板共用；长释文归 S8/S11 内容生产，不在本文件）；**47 条落值见 §4.8.6** |
 
 - **未发现态的「区间」文案**（如「区间 20–25%」）**不属 S5**：那需要读 `nextTierGap` / 档位，归 S6/S11；S5 只给「未见之相」这个串。
 - 已发现但未命名（`generateTag == null`）→ 不显示 tag 名，**不显示「未命名」占位**（就是没有这一项）。
@@ -756,6 +756,62 @@ textKey := "form." <formId> "." ("name" | "desc")          # 条目名 / 条目�
 | `formatTenths(t)` | `(t div 10)` + `"."` + `(t mod 10)` | `5`→`0.5`；`10`→`1.0`；`0`→`0.0` |
 | `levelToken(level)` | `red/yellow/info` → `LEVEL_RED / LEVEL_YELLOW / LEVEL_INFO` | — |
 | `subst(tpl, args)` / `mapArgs(key, args)` | `subst` 逐 `{n}` 替换；`mapArgs` 仅 en 侧按 `arg.*` 换词（数字原样、`+` 连接串逐名换） | — |
+
+#### 4.8.6 `form.<FORM>.desc` 落值表（47 条；zh ≤28 字 / en ≤72 字符）
+
+> **v0.4 新增**：§4.8.3 只定义过 `form.<FORM>.desc` 的行类型，47 条实际文案此前未落，导致 `TEXT_ROW_ZH 146` 实际只有 99 行（缺口恒 47 行，S5-A06 / e2 无法通过）。本节补齐 47 条值，机械对账见 `code/rule_kernel/s5_verify.py`。**写法纪律**：只陈述「做什么 + 量级 + 持续 + 范围」，量级与 §4.7.7 的 `params` 同值；不承诺、不诱导（S5-A13）；每句 ≤28 字 / ≤72 字符（§4.9）。
+
+| `textKey` | zh（≤28 字） | en（≤72 字符） |
+|---|---|---|
+| `form.TECH_WOOD.desc` | 落点生藤：8 跳各 0.35 SU，束缚 0.6 s | Vines at the point: 8 ticks of 0.5 s; on-hit bind 0.6 s |
+| `form.TECH_FIRE.desc` | 命中即爆 1.00 SU，灼烧 6 跳，半径 1.5 格 | Instant burst 1.00 SU, then 6 burn ticks; radius 1.5 tiles |
+| `form.TECH_EARTH.desc` | 震地 0.80 SU，护体按念点计，击退 1 格 | Ground slam 0.80 SU; ward by cost; 1-tile knockback |
+| `form.TECH_METAL.desc` | 直线两段各 1.00 SU，射程 5 格，穿透 1 | Straight line, two 1.00 SU hits; 5-tile range; pierces 1 |
+| `form.TECH_WATER.desc` | 弹射 3 次各 0.60 SU，命中减速 30% | Bounces 3 times at 0.60 SU; hits slow 30% for 2 s |
+| `form.TECH_VOID.desc` | 无相直击 1.00 SU，不吃五行家族行 | Void direct hit 1.00 SU; ignores elemental family rows |
+| `form.COMBINE_WOOD_FIRE.desc` | 生与爆各半：木火并主，系数 500‰ | Sprout and Blast half each; Wood-Fire dual; coefficient 500‰ |
+| `form.COMBINE_WOOD_EARTH.desc` | 生与垒各半：木土并主，系数 500‰ | Sprout and Rampart half each; Wood-Earth dual; coefficient 500‰ |
+| `form.COMBINE_WOOD_WATER.desc` | 生与流各半：木水并主，系数 500‰ | Sprout and Stream half each; Wood-Water dual; coefficient 500‰ |
+| `form.COMBINE_FIRE_EARTH.desc` | 爆与垒各半：火土并主，系数 500‰ | Blast and Rampart half each; Fire-Earth dual; coefficient 500‰ |
+| `form.COMBINE_FIRE_METAL.desc` | 爆与锋各半：火金并主，系数 500‰ | Blast and Lance half each; Fire-Metal dual; coefficient 500‰ |
+| `form.COMBINE_FIRE_WATER.desc` | 爆与流各半：火水并主，系数 500‰ | Blast and Stream half each; Fire-Water dual; coefficient 500‰ |
+| `form.COMBINE_EARTH_METAL.desc` | 垒与锋各半：土金并主，系数 500‰ | Rampart and Lance half each; Earth-Metal dual; coefficient 500‰ |
+| `form.COMBINE_EARTH_WATER.desc` | 垒与流各半：土水并主，系数 500‰ | Rampart and Stream half each; Earth-Water dual; coefficient 500‰ |
+| `form.COMBINE_METAL_WATER.desc` | 锋与流各半：金水并主，系数 500‰ | Lance and Stream half each; Metal-Water dual; coefficient 500‰ |
+| `form.COMBINE_WOOD_METAL.desc` | 生与锋各半：木金并主，系数 500‰ | Sprout and Lance half each; Wood-Metal dual; coefficient 500‰ |
+| `form.AFF_WOOD.desc` | 命中附束缚 0.4 s，系数每满千再加 0.4 s | On hit, binds for 0.4 s; +0.4 s per full 1000 coefficient |
+| `form.AFF_FIRE.desc` | 命中点火 4 跳，爆炸半径 +0.5 格 | On hit, ignites 4 ticks; blast radius +0.5 tile |
+| `form.AFF_EARTH.desc` | 命中给护体，按念点计，击退 +0.5 格 | On hit, grants ward by cost; knockback +0.5 tile |
+| `form.AFF_METAL.desc` | 命中破甲 +10%，再穿透 1 个目标 | On hit, armor break +10%; pierces one more target |
+| `form.AFF_WATER.desc` | 命中减速 +20%，易伤 +5%，均 2 s | On hit, slow +20% and vulnerability +5%, both 2 s |
+| `form.TRACE_WOOD.desc` | 痕味：持续伤害 +8%，3 s，入名 | Trace: damage over time +8%, 3 s, in name |
+| `form.TRACE_FIRE.desc` | 痕味：灼烧 +8%，3 s，入名 | Trace: burn +8%, 3 s, in name |
+| `form.TRACE_EARTH.desc` | 痕味：护体 +6%，3 s，入名 | Trace: ward +6%, 3 s, in name |
+| `form.TRACE_METAL.desc` | 痕味：破甲 +6%，3 s，入名 | Trace: armor break +6%, 3 s, in name |
+| `form.TRACE_WATER.desc` | 痕味：减速 +8%，3 s，入名 | Trace: slow +8%, 3 s, in name |
+| `form.STAIN_WOOD.desc` | 微相：持续伤害 +4%，2 s，不入名 | Stain: damage over time +4%, 2 s, not in name |
+| `form.STAIN_FIRE.desc` | 微相：灼烧 +4%，2 s，不入名 | Stain: burn +4%, 2 s, not in name |
+| `form.STAIN_EARTH.desc` | 微相：护体 +3%，2 s，不入名 | Stain: ward +3%, 2 s, not in name |
+| `form.STAIN_METAL.desc` | 微相：破甲 +3%，2 s，不入名 | Stain: armor break +3%, 2 s, not in name |
+| `form.STAIN_WATER.desc` | 微相：减速 +4%，2 s，不入名 | Stain: slow +4%, 2 s, not in name |
+| `form.LAW_FIRE.desc` | 命中不结算，延迟 1.2 s 后全额爆，半径 1 格 | No instant settle; full burst after 1.2 s; 1-tile radius |
+| `form.LAW_WATER.desc` | 弹道停驻成障碍，耐久 0.5 SU，触者减速 30% | Shot halts into an obstacle; 0.5 SU durability; slows 30% |
+| `form.LAW_METAL.desc` | 命中后折返，二次命中 50% 伤害，0.2 s 内 | Folds back on hit for 50% damage within 0.2 s |
+| `form.LAW_WOOD.desc` | 持续合并瞬发，总和 1.00 一次放出 | Ongoing damage merged and released at once, full 1.00 |
+| `form.LAW_EARTH.desc` | 护体等值转为伤害，3 s | Ward converts to damage at equal value, 3 s |
+| `form.LAW_FULL_HEX.desc` | 五条逆法并开，全量 1.0 | All five reversals open together at full scale |
+| `form.CLASH_WATER_FIRE.desc` | 水→火：即时 0.60 SU，遮蔽 0.8 s | Water into Fire: 0.60 SU instant; 0.8 s shroud; 1.5 tiles |
+| `form.CLASH_FIRE_METAL.desc` | 火→金：破甲 15%，击退 1 格，持续 2 s | Fire into Metal: armor break 15%; 1-tile knockback; 2 s |
+| `form.CLASH_METAL_WOOD.desc` | 金→木：削护体 30%，瞬时 | Metal into Wood: strips 30% ward; instant |
+| `form.CLASH_WOOD_EARTH.desc` | 木→土：裂地 2×2，减速 20%，削土护体 20% | Wood into Earth: 2x2 rift; slow 20%; strips 20% Earth ward |
+| `form.CLASH_EARTH_WATER.desc` | 土→水：土堤 1 段，阻弹阻冲，2 s | Earth into Water: one dike; blocks shots and charges; 2 s |
+| `form.GEN_FIRE_EARTH.desc` | 火→土：燃地 4 跳各 0.05 SU，2 s | Fire into Earth: burning ground, 4 ticks of 0.05 SU; 2 s |
+| `form.GEN_WOOD_FIRE.desc` | 木→火：火段 +10%，扩散 +1 格，1.5 s | Wood into Fire: Fire segment +10%, spread +1 tile; 1.5 s |
+| `form.GEN_EARTH_METAL.desc` | 土→金：下次金段穿透 +1，3 s | Earth into Metal: next Metal segment pierces +1; 3 s |
+| `form.GEN_METAL_WATER.desc` | 金→水：下次水段弹射 +1，2 s | Metal into Water: next Water segment bounces +1; 2 s |
+| `form.GEN_WATER_WOOD.desc` | 水→木：木段在该格 +1 跳，2 s | Water into Wood: Wood segment +1 tick on that tile; 2 s |
+
+> **宿量**：本节 47 × 2 = 94 行 → `TEXT_ROW_ZH` 99 + 47 = **146** ✓、`TEXT_ROW_EN` 142 + 47 = **189** ✓（§3.5 常量与实测一致）。
 
 ### 4.9 文案约束（**Standard 起步；最低规格 = Steam Deck 1280×800**）
 
@@ -1078,6 +1134,7 @@ FormView {
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | **v0.1** | 2026-12-23 | **首版（下一波第 1 份，玩家可见层起点）**：① 题材口径「织法」（§2.4：咒线=丝线/经纬、五行=五色丝、虚=断线、法相=纹样；**建筑/地点专名不进任何键**）+ 禁用词表 `BANNED_TERMS`；② 语言 = **中英双语**（146 zh + 189 en 文本行；`arg.*` 43 词仅 en）；③ 可访问性 **Standard 起步**、最低规格 **Steam Deck 1280×800**（§4.9 只写文案约束）；④ **47 条 `FormEntry`**（术式 6 / 合体 10 / 附性 5 / 痕味 5 / 微相 5 / 逆法 6 / 对撞 5 / 生 tag 5；MVP 42 + V1 5），`formId` 文法与 `textKey` 键集（§3.2 / §3.6）；⑤ **4 个生 tag 新命名**：木→火 **薪火 Kindling**、土→金 **矿脉 Ore Vein**、金→水 **凝露 Dewfall**、水→木 **抽枝 Budding**（沿用 火→土 焦土；附录 D）；⑥ 效果数值表（§4.7，全部 `[占位·待 S14 标定]`：术式/合体/附性/痕味/微相/逆法/对撞/生 tag 的触发·数值·持续·作用域）；⑦ 展示文案（§4.8：`template.trace.*` 9 key 对照 S2 冻结 args、`template.trace.mainState` 7 行、`arg.*` 43 词、未发现态「未见之相」、`template.stain`「染 X」、8 个 `messageKey` 模板、`LEVEL_*` token）；⑧ 15 条断言（S5-A01..A15）+ 23 组冒烟用例（Ex1–Ex14 全 21 行 + W7 + STV）+ 6 条 CI 穷举断言（e1..e6）；⑨ **登记上游口径缺口 C-1..C-6**（只登记、不擅改）。**未改 CN-002 v2.2 / S1–S4 / ART-001**。 |
+| **v0.4** | 2026-12-30 | **补 `form.<FORM>.desc` 47 条落值（唯一改动）**：① 新增 **§4.8.6** 落值表（47 行 × zh/en；zh ≤28 字 / en ≤72 字符）；② §4.8.3 行类型注指向 §4.8.6。**动机**：v0.3 只定义了 desc 的行类型（「一句话（≤28 字）」），**47 条实际文案从未落值** → `TEXT_ROW_ZH 146` 实测只有 99 行、`TEXT_ROW_EN 189` 实测 142 行，缺口恒 47 行，S5-A06 / 断言 e2 结构上不可能通过（2026-12-30 由 `code/rule_kernel/s5_verify.py` 首次机械暴露，登记为 DEF-03）。**未改**：47 条 `formId` / 名 / `name.*` 30 行 / 8 码模板 / `arg.*` 43 行 / `params` 落值 / 23 用例 / 断言 18 条 |
 | **v0.3** | 2026-12-23 | **AR-002 回修（R-01 高 1 / R-13 / R-24 / R-03 后半 / C2-7）+ S8 附录 C-1**：① **R-01**：新增 **§3.1.1 `params` 字段字典**（5 组必需键 + 可选白名单 + 枚举值域 + 单位 + 0 = 不适用 + 未知键 lint fail + MVP 条目不含 V1 键）+ **§4.7.7 47 条逐条落值**（`COMBINE_*` 10 与 `LAW_FULL_HEX` 例外为空对象）；`FormEntry.params` 行改指 §3.1.1；② **R-13 / S8 C-1**：全虚改对 **4 处**——§4.2 表行（`虚显 = true` + 仍发 `INFO_LAW_NOT_PRESENT` + `N` 出「—」）、§4.7.5 末注（「`虚显 == false`」→ **`虚显 == true`**，S2 为唯一判定源）、§6-#6（删「含全虚」）、§6-#10（补 `warns` 含 `INFO_LAW_NOT_PRESENT` 与 `args[2] = —`）；③ **R-24**：§4.7 读法 + §3.1.1 定「**念点 = 该线 `totalCost`（含修饰）**」；④ **R-03 后半**：`FormView.entries[].boundaryIdx`（边界条目 = S3 `boundaryIdx`、非边界 `−1`；§5.1 步 20/21 的 `withB`）；⑤ **C2-7 / C-4 关闭**：`TECH_VOID` 落 `hitBaseMilliSU 1000` · `appliesFamilyEffects false`（S7 `UNMAKE_HIT_MILLISU` 降 fallback）；⑥ 断言 **15 → 18**（新增 S5-A16 `params` schema / A17 同 kind 键集一致 / A18 `boundaryIdx`）。**未改**：47 条 `formId` / 146·189 文本 / 名 / 8 码模板 / 23 用例 |
 | **v0.2** | 2026-12-23 | **关闭 C-1 / C-2 / C-3（规则、键集、断言数、用例数均不变）**：① **C-1**：S2 v0.4 修 `CONC_STEP_PPM` `200 → 20`（`concPpm = 20×k`、`coeffPpm = 1000 + 20×k`）→ §3.5 单位提醒、§4.2 浓度 bullet 改写为「已关闭」；**§8.2 系数列 16 例复核**（Ex1 1240 / Ex3 1100 / Ex4b 1080 / Ex5 1060 / Ex6a 1200 / Ex6b-1 1160 / Ex6b-2 1180 / Ex9 1060 / Ex11A 1100 / Ex11B 1120 / Ex12B 1020 / Ex13A 1240 / Ex13B 1240 / Ex14 1200 / W7 1160 / STV 1160；Ex8 1000 与 500 系不变）+ §8.2 注 + S5-A04 注；② **C-2**：S2 v0.4 §4.12 冻结 `Warning.args` 8 码（与 §4.8.4 同序同长）+ `messageKey = "template.warn." + code` → §4.8.4 注、§6-#12 改「已关闭」；③ **C-3**：S3 v0.4 §3.3 / CN-002 v2.3 §6.2 已回写生 tag 5 名 → 附录 B / C / D 标已关闭，§8.2 Ex2a 的 `GEN` ×4 改「4 条全出」；④ 头部：上游 **CN-002 v2.3 / S2 v0.4 / S3 v0.4**，版本/状态/变更记录同步；**C-4 / C-5 / C-6 保留**（C-5「伐」撞名的处理方式不变） |
 

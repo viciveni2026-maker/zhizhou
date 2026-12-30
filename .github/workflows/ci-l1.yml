@@ -46,6 +46,20 @@ jobs:
       - name: 真实枚举器（规模 + enumDigest）
         run: python code/rule_kernel/enum_ref.py
 
+      # S5 法相库：e1–e6（47 条覆盖对账 / 文案 lint / params 四要素 / 名重建 / 反查双射 / 枚举锁）
+      # 恒 2 条 BLOCKED（e1 全量对账、e4 运行时 verifyName）依赖 S2 spine，不影响退出码；
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S5 法相库 e1–e6（47 条 + 文案 lint + GDD §4.8.6 对账）
+        run: python code/rule_kernel/s5_verify.py --json production/s5_results/s5_verify.json
+
+      - name: 上传 S5 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s5-verify-report
+          path: production/s5_results/s5_verify.json
+          if-no-files-found: warn
+
       - name: 上传参考结果（GDScript 侧要拿它对比 digest）
         uses: actions/upload-artifact@v4
         with:

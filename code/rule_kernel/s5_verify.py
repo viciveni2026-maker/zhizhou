@@ -176,15 +176,26 @@ def e2_textlint(rep: Report) -> None:
     # (6) 条目名 94 行 + 47 条 desc：数据宿量核对（当前 GDD 未落 desc 值）
     need = 47 * 2
     have_name = sum(1 for e in R.ENTRIES if e["nameZh"] and e["nameEn"])
-    have_desc = 0        # GDD §4.8.3 只定义行类型（"一句话（≤28 字）"），未给出 47 条实际文案
-    missing_desc = [e["formId"] for e in R.ENTRIES]
+    have_desc = sum(1 for e in R.ENTRIES if e["formId"] in R.DESC
+                    and all(R.DESC[e["formId"]]))
+    missing_desc = [e["formId"] for e in R.ENTRIES if e["formId"] not in R.DESC]
+    rep.add("e2", "form.*desc 键集 == 47 条 formId（无野键、无漏条）",
+            "PASS" if not missing_desc and len(R.DESC) == 47 else "FAIL",
+            f"实 {len(R.DESC)}/47，缺={missing_desc}",
+            {"missing_formIds": missing_desc})
+    # desc 长度：zh ≤28 字 / en ≤72 字符（§4.9 / S5-A13 的同组约束）
+    over = []
+    for fid, (dzh, den) in R.DESC.items():
+        if len(dzh) > 28 or len(den) > 72:
+            over.append(f"{fid} zh{len(dzh)}/en{len(den)}")
+    rep.add("e2", "desc 长度（zh ≤28 字 / en ≤72 字符）",
+            "PASS" if not over else "FAIL", "; ".join(over[:6]))
     rep.add("e2", "form.*.name 94 行（47 zh + 47 en）",
             "PASS" if have_name * 2 == need else "FAIL",
             f"实 {have_name * 2}/{need}")
     rep.add("e2", "form.*.desc 94 行（47 zh + 47 en）",
-            "FAIL" if not have_desc else "PASS",
-            f"实 {have_desc}/{need}；缺口 = GDD §4.8.3 只定义行类型，未落 47 条一句话文案",
-            {"missing_formIds": missing_desc})
+            "PASS" if have_desc * 2 == need else "FAIL",
+            f"实 {have_desc * 2}/{need}")
 
     # (7) 总宿量
     zh_total = len(zh_rows) + have_name + have_desc
@@ -225,6 +236,21 @@ def e2_textlint(rep: Report) -> None:
         ms_bad.append("mainState 7 行键集不全")
     rep.add("e2", "mainState 7 行变体齐全 + 占位符同集",
             "PASS" if not ms_bad else "FAIL", "; ".join(ms_bad))
+
+    # (11) 文档同步：GDD §4.8.6 的 47 行 desc 必须与注册表逐字一致（防两处漂移）
+    gdd = Path(__file__).resolve().parents[2] / "design/gdd/systems/spell-form-registry.md"
+    if not gdd.exists():
+        rep.add("e2", "GDD §4.8.6 与注册表逐行一致", "BLOCKED", f"未见 {gdd}")
+    else:
+        txt = gdd.read_text(encoding="utf-8")
+        doc = {}
+        for m in re.finditer(r"^\|\s*`form\.([A-Z0-9_]+)\.desc`\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$",
+                             txt, re.M):
+            doc[m.group(1)] = (m.group(2), m.group(3))
+        diff = [fid for fid, v in R.DESC.items() if doc.get(fid) != v]
+        rep.add("e2", "GDD §4.8.6 与注册表逐行一致（%d 行）" % len(doc),
+                "PASS" if not diff and len(doc) == 47 else "FAIL",
+                f"文档 {len(doc)} 行；不一致={diff[:6]}", {"differs": diff})
 
 
 # ---------------------------------------------------------------- e3 params

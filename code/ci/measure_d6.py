@@ -3,8 +3,8 @@
 """ADR-005 D6 的 CI 重测器 —— 在**目标 CI 机器**上把「默认并行度」重新量一遍。
 
 为什么必须有它（ADR-005 V5 的兑现方式）：
-  D6 现值 `max(2, min(8, 物理核数))` 是在 i7-8750H（6C/12T、移动版、有功耗墙）上测出来的，
-  原文自带一句"**若 CI 是 8 物理核服务器，本 ADR 的并行度与余量必须重测后修订**"。
+  D6 现值 `max(2, min(8, 逻辑核数))`（ADR-005 v1.5 定稿；v1.5 之前写的是"物理核数"，见 ADR §5.4 的 DEF-02 处置）。
+  D6 原文自带一句"**若 CI 机器不同，本 ADR 的并行度与余量必须重测后修订**"。
   所以 D6 不能靠人记，要每次在 CI 机器上跑完 spike4 后自动给出比对结论。
 
 判定口径（全部机械可复算，不含主观"差不多"）：
@@ -160,7 +160,7 @@ def main() -> int:
         phys = max(1, logical // 2) if logical else 0
         phys_src = f"未取到物理核 → 用逻辑核 {logical} // 2 估算（**不可作 ADR 依据**）"
 
-    formula = max(2, min(8, phys)) if phys else 0
+    formula = max(2, min(8, logical or phys)) if (logical or phys) else 0
     measured = ref["best_workers"]
     extr = max((float(r.get("metrics", {}).get("extrapolated_46_s", -1)) for r in reports), default=-1)
     headroom = (GATE_SECONDS / extr) if extr > 0 else None
@@ -176,7 +176,7 @@ def main() -> int:
         "## ADR-005 D6 并行度重测（目标 CI 机器）",
         "",
         f"- 物理核：**{phys}**（来源：{phys_src}）· 逻辑核：{logical}",
-        f"- D6 公式值：`max(2, min(8, {phys}))` = **{formula}**",
+        f"- D6 公式值（v1.5：按逻辑核）：`max(2, min(8, {logical or phys}))` = **{formula}**",
         f"- 实测最优（inline 模式，多轮取中位）：**{measured} worker**",
         f"- 46 断言外推：{extr:.2f} s → 余量 **{headroom:.2f}×**" if headroom else "- 46 断言外推：缺字段",
         f"- **结论：{verdict}** —— {hint}",

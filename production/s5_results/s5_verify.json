@@ -3,9 +3,9 @@
   "generatedBy": "code/rule_kernel/s5_verify.py",
   "entryCount": 47,
   "counts": {
-    "PASS": 48,
+    "PASS": 49,
     "FAIL": 0,
-    "BLOCKED": 1
+    "BLOCKED": 0
   },
   "items": [
     {
@@ -176,9 +176,9 @@
     },
     {
       "case": "e4",
-      "check": "最坏构造 Canon·VerdantRampart·Shard 长度 ≤ 28",
+      "check": "最坏构造 Canon·RampartVerdant·Ember·Unmade 长度 ≤ 34",
       "status": "PASS",
-      "detail": "len=26",
+      "detail": "len=33",
       "data": null
     },
     {
@@ -360,13 +360,13 @@
     },
     {
       "case": "e4",
-      "check": "运行时名 en 长度 ≤28（全量扫线）— 780 条超限，最长 33",
-      "status": "BLOCKED",
-      "detail": "DEF-06：en 上限 28 与拼法冲突；最长样例 Canon·RampartVerdant·Ember·Unmade",
+      "check": "运行时名 en 长度 ≤34（全量扫线）—— 实测最长 33",
+      "status": "PASS",
+      "detail": "最长样例 Craft·LanceVerdant·Bulwark·Unmade",
       "data": {
-        "enOver": 780,
+        "enOver": 0,
         "enMax": 33,
-        "enWorst": "Canon·RampartVerdant·Ember·Unmade",
+        "enWorst": "Craft·LanceVerdant·Bulwark·Unmade",
         "lines": 220014
       }
     }

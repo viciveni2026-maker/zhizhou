@@ -28,6 +28,11 @@ FORM_ENTRY_COUNT = 47
 MVP_COUNT = 42
 V1_COUNT = 5
 COEFF_STAIN_PPM = 500
+# §3.5：名长度上限（v0.5 · DEF-06：en 由 28 提至 34，22 万线扫线实测最坏 33）
+NAME_MAX_ZH = 12
+NAME_MAX_EN = 34
+DESC_MAX_ZH = 28
+DESC_MAX_EN = 72
 
 # §3.1.1 params 字段字典：必需键（同组恒等）+ 可选白名单
 PARAM_SCHEMA = {

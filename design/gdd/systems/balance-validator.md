@@ -503,6 +503,7 @@ SimMode          ∈ { UNIFORM_RANDOM, TYPICAL_LIB, MANUAL }
 
 1. **有序 token 串**（人读定位用）：`tokenStr(line) = "[" + 名 + 权 + "]" ...`，修饰写作 `[裂]`（无权重）；`tokenStr` 只用于定位与日志，**不参与哈希**（名字多语言风险，见附录 C-9）。
 2. **规范化字节流** `canonicalBytes(line)`：按**爻位**顺序写定长记录，每条 = `u16 attrIdx` `u8 weight` `u8 modCount` `u8[modCount] modifierIdx`（升序），线末 `0xFF` 分隔；整集 = 线按 **`(len, ordinal)` 全序** 拼；**长度 = Σ(4 + modCount) + 1 每条**。字节流不依赖 locale / 名字 / 字典顺序。
+   - **`attrIdx` 编号来源（v0.2 注 · 2026-12-30 定案）**：取 **S1 §3.1 属性表序号（唯一定义处）：木 `0` / 火 `1` / 土 `2` / 金 `3` / 水 `4` / 虚 `5`**。早期 `spike5_enumerator` 自取「火0 金1 木2 土3 水4 虚5」，与本条不符 → **编号切换时必须重算 `enumDigest` 并同步 CI 基线**（切换前两者不可跨实现比对）；S2/S5/S7 一律按 S1 §3.1 顺序取 `attrIdx`。
 3. **摘要** `digest = sha256(canonicalBytes) → hex64`；另有 **断言结果 digest**（`assertSig`）= `sha256( 按 (assertionId, setId, ordinal) 全序 的 "id:pass/fail;" 串 )`，用于 A11 的「两次运行 byte-equal」。
 
 | 对象 | 摘要 | 用途 |

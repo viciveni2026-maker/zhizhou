@@ -4,8 +4,8 @@
 |---|---|
 | 文档编号 | **GDD-S5** |
 | 系统编号 | **S5**（照 CN-002 §16.1） |
-| 版本 | **v0.4**（**v0.4 = 补 §4.8.6 `form.<FORM>.desc` 47 条落值，宿量 146/189 首次实证**；v0.3 = 下一波第 1 份；Phase 2 · 玩家可见层第一件；题材口径「织法」+ 双语文本 + 4 个生 tag 命名落定；**v0.3 = AR-002 高 1 R-01（`params` 字段字典 + 47 条逐条落值）+ R-13（C-10 全虚 4 处改对）+ R-24（念点 = `totalCost`）+ S8 C-1（同 C-10）+ C2-7（`TECH_VOID` 两字段）+ R-03 后半（`entries[].boundaryIdx`）**；v0.2 = 关闭 C-1/C-2/C-3） |
-| 变更记录 | 见 **附录 A**（**v0.4：§4.8.6 补 47 条 desc 落值（此前只定义行类型，`TEXT_ROW_ZH` 实缺 47 行）**；v0.3：`params` schema + 47 条落值、全虚 4 处改对、`boundaryIdx`、断言 18 条**；v0.1 首版：47 条法相条目、146 条文本行 + 43 条英译词、15 条断言、23 组冒烟用例、C-1..C-6 登记；**v0.2：C-1 / C-2 / C-3 → 已关闭（S2 v0.4 `CONC_STEP_PPM=20` + §4.12 `Warning.args` 冻结；S3 v0.4 / CN-002 v2.3 生 tag 5 名回写）+ §8.2 系数列改 1100 系（16 例）**） |
+| 版本 | **v0.5**（**v0.5 = 用例与上限两处自洽修正：DEF-05 §8.2 Ex10 改 6 爻顶格线（原 7 爻超 S1 `MAX_ELEMENT_RUNES=6`）、DEF-06 `NAME_MAX_EN` 28 → 34（22 万线扫线实测最坏 33）**；v0.4 = 补 §4.8.6 `form.<FORM>.desc` 47 条落值，宿量 146/189 首次实证；v0.3 = 下一波第 1 份；Phase 2 · 玩家可见层第一件；题材口径「织法」+ 双语文本 + 4 个生 tag 命名落定；**v0.3 = AR-002 高 1 R-01（`params` 字段字典 + 47 条逐条落值）+ R-13（C-10 全虚 4 处改对）+ R-24（念点 = `totalCost`）+ S8 C-1（同 C-10）+ C2-7（`TECH_VOID` 两字段）+ R-03 后半（`entries[].boundaryIdx`）**；v0.2 = 关闭 C-1/C-2/C-3） |
+| 变更记录 | 见 **附录 A**（**v0.5：DEF-05 §8.2 Ex10 由 7 爻改 6 爻 `[木1][火1][土1][金2][水2][虚3]`、期望值按 S2 实跑重写；DEF-06 `NAME_MAX_EN` 28 → 34（§3.5 / §4.6 长度实测 / §8.4 验收表）**；v0.4：§4.8.6 补 47 条 desc 落值（此前只定义行类型，`TEXT_ROW_ZH` 实缺 47 行）**；v0.3：`params` schema + 47 条落值、全虚 4 处改对、`boundaryIdx`、断言 18 条**；v0.1 首版：47 条法相条目、146 条文本行 + 43 条英译词、15 条断言、23 组冒烟用例、C-1..C-6 登记；**v0.2：C-1 / C-2 / C-3 → 已关闭（S2 v0.4 `CONC_STEP_PPM=20` + §4.12 `Warning.args` 冻结；S3 v0.4 / CN-002 v2.3 生 tag 5 名回写）+ §8.2 系数列改 1100 系（16 例）**） |
 | 上游 | **CN-002 v2.3**（§2 支柱 / §4.1 五基础属性与术式家族 / §4.4 逆法 / §5.3 Step 7–8 / §6.2 相邻关系与生 tag 5 名 / §6.4 并主泛相 / §7 示例 / §9.3 预览 / §17.6 命名文法）；**GDD-S1 v0.3**（§3.1 属性表与三套字表 / §3.2 相生相克序）；**GDD-S2 v0.4**（§3.4 系数与字表 / §3.5 逆法表 / §3.6 `ResolvedSpell` / §4.5 法相组装 / §4.6 浓度（`20×k`）/ §4.7 逆法 / §4.8 命名文法 / §4.11 `verdictTrace` 9 key / §4.12 `Warning.args` 8 码 / §3.7 警告码）；**GDD-S3 v0.4**（§3.3 对撞名 5 + 生 tag 5 名（已命名））；**GDD-S4 v0.2**（§3.3 修饰表 / §3.5 常量，仅效果表引用） |
 | 依赖 | S1（属性/字表，读）、S2（判定结果，只读）、S3（相激名，只读）、S4（修饰 id，只读） |
 | 被依赖 | **S6**（预览/编辑器文案、判定说明、警告渲染）、**S7**（施法/战斗执行：读效果数值表）、**S11**（图鉴：条目/未发现态/双语）、**S14**（锚点与穷举：读表与文本 lint） |
@@ -313,7 +313,7 @@ CODE   := <ELEM>                      # 单属性：WOOD | FIRE | EARTH | METAL 
 | `SEAT_LABEL_COUNT` | `5` | 席位类名 en：主/次/痕/染/舍（`trace.seatFull` 用） |
 | `LAW_EN_PASSTHROUGH` | `"—"` | `trace.void.args[3]` 为空时原样透传（S2 给的 `"—"`） |
 | `NAME_MAX_ZH` | `12` | 中文名上限（含「势·」与后缀；最长实见 = 6 字（含两个 `·`）：`禁·炎垒·锐` / `禁·泛炎·妄` / `宗·无相·妄`） |
-| `NAME_MAX_EN` | `28` | 英文名上限（字符；最长实见 `Ban·FlameRampart·Shard` = 22，最坏构造 `Canon·VerdantRampart·Shard` = 26） |
+| `NAME_MAX_EN` | `34` | 英文名上限（字符）。**v0.5 · DEF-06**：原 `28` 与 §4.6 拼法冲突 —— 22 万线扫线有 780 条（0.35%）超 28，最长 `Canon·RampartVerdant·Ember·Unmade` = 33（宗 + 主+次 + 痕 + 虚显后缀）；上限随实测提到 `34`，UI 侧按 `34` 预留并加省略号兜底 |
 | `DESC_MAX_ZH` | `28` | 中文单句描述上限（字） |
 | `DESC_MAX_EN` | `72` | 英文单句描述上限（字符） |
 | `LINE_WRAP_VIEWPORT` | `"1280×800"` | 最低规格（Steam Deck）；**只作字串预算依据**（§4.9），不做布局 |
@@ -517,8 +517,8 @@ textKey := "form." <formId> "." ("name" | "desc")          # 条目名 / 条目�
 | | `name.core.VOID_ONLY` | 无相 | Formless | 全虚 |
 
 - **en 词不重复**（30 词两两不同；`Unmake` ≠ `Unmade` ≠ `Unwoven`，`Coil` ≠ `Coils`，`Ore` ≠ `Ore Vein`）；见 §8.1 S5-A09 的 `EN_UNIQUE` 检查。
-- **长度实测**：zh 最长实见 = 6 字（`禁·炎垒·锐` / `禁·泛炎·妄` / `宗·无相·妄`）；en 最长实见 = 22 字符（`Ban·FlameRampart·Shard`）；**最坏构造** = `Canon·VerdantRampart·Shard` = 26 ≤ `NAME_MAX_EN` 28。
-- `name.char.main.VOID`（妄 `Unmake`）**只在 `TECH_VOID` 名上出现**；任何**书写的名**都不含 `name.char.main.VOID`（虚主的整词是 `name.core.VOID_MAIN`）。
+- **长度实测**：zh 最长实见 = 6 字（`禁·炎垒·锐` / `禁·泛炎·妄` / `宗·无相·妄`）；en 最长实见 = 22 字符（`Ban·FlameRampart·Shard`）；**22 万线全量扫线的最坏构造** = `Canon·RampartVerdant·Ember·Unmade` = 33（`s5_verify` e4 实测，780 条超旧上限 28）→ **v0.5 · DEF-06：`NAME_MAX_EN` 提至 34**。
+- `name.char.main.VOID`（妄 `Unmake`）**只在 `TECH_VOID`（虚主）与泛相代主为虚（`TECH_VOID` 500 代主，见 §8.2 Ex10）的名上出现**；任何**书写的名**都不含 `name.char.main.VOID` 的单字形式（虚主的整词是 `name.core.VOID_MAIN`）。
 
 ### 4.7 效果数值表（MVP 基准；**全部 `[占位·待 S14 标定]`**）
 
@@ -818,7 +818,7 @@ textKey := "form." <formId> "." ("name" | "desc")          # 条目名 / 条目�
 | 约束 | 值 | 说明 |
 |---|---|---|
 | 名 zh 上限 | 12 字（实见 ≤6） | `NAME_MAX_ZH`；含「势·」与后缀 |
-| 名 en 上限 | 28 字符（实见 ≤22，最坏 26） | `NAME_MAX_EN` |
+| 名 en 上限 | 34 字符（实见 ≤22，最坏 33） | `NAME_MAX_EN`；**v0.5 · DEF-06** 由 28 提至 34（22 万线扫线实测） |
 | 条目 desc zh / en | ≤28 字 / ≤72 字符 | `DESC_MAX_ZH / DESC_MAX_EN`；一句话 |
 | 判定说明单行 | zh ≤ 34 全角字 · en ≤ 68 字符 | 超出由 **S6** 断行（布局归 S6）；S5 **不在字符串里放换行** |
 | 判定说明总行数 | ≤ 9 key 展开后 ≤ 25 行（Ex 实测 ≤ 15） | 1280×800 面板预算；超限由 S6 折叠（S5 只登记） |
@@ -1086,7 +1086,7 @@ FormView {
 | Ex7 | `[火2][火2][水2][木2][金1][虚1]` | `TECH_FIRE`(500 代主) · `AFF_WATER`(400) · `TRACE_WOOD`(650) · `TRACE_METAL`(500) · `LAW_FIRE` · `GEN` 抽枝 | 禁·泛炎·妄 / Ban·AllFlame·Unmade | 泛相减半：aff 400、trace 650/500；逆法 1；无 `STAIN_`（虚 染不入候选） |
 | Ex8 | `[火2][火2][虚2][水2][木1][金1]` | `TECH_FIRE`(1000) · `TRACE_WATER`(1300) · `STAIN_WOOD`(500) · `LAW_FIRE` · `GEN` 抽枝 | 禁·炎·妄 / Ban·Flame·Unmade | 痕席 虚占槽 → 只有 水 1 条 trace；虚不入染候选 → 木 得微相（1.0 逆法 2 = 逆燃+凝滞） |
 | Ex9 | `[虚3][虚2][火2][水1][金1]` | `TECH_VOID`(1060) · `TRACE_FIRE`(1300) · `TRACE_WATER`(1000) · `LAW_FIRE`（**1.0 全量 3 条**：逆燃+凝滞+折锋） | 宗·虚妄 / Canon·Unwoven | 虚主：无 aff（NEXT 空）；名固定 4 字不含痕字；en 无 `·Unmade`（不重复） |
-| Ex10 | `[火3][火1][水2][木1][金1][土1][虚1]` | `TECH_FIRE`(500 代主) · `AFF_WATER`(400) · `TRACE_METAL`(500) · `TRACE_EARTH`(500) · `STAIN_WOOD`(500) · `LAW_FIRE` · `GEN` 抽枝 | 禁·泛炎·妄 / Ban·AllFlame·Unmade | **v0.3：虚不占染席 → 木 得微相**（`dropped=[]`）；trace 只有 金/土（虚被滤） |
+| Ex10 | `[木1][火1][土1][金2][水2][虚3]` | `TECH_VOID`(500 代主) · `AFF_METAL`(400) · `AFF_WATER`(400) · `TRACE_FIRE`(500) · `TRACE_EARTH`(500) · `STAIN_WOOD`(500) · `LAW_FIRE` · `GEN` 薪火/焦土/矿脉/凝露 | 禁·泛妄·妄 / Ban·AllUnmake·Unmade | **v0.5 · DEF-05：原线 `[火3][火1][水2][木1][金1][土1][虚1]` 有 7 爻，超 S1 §3.6 `MAX_ELEMENT_RUNES=6`（被 E-05 拒放），用例不成立；改 6 爻顶格线，被测意图不变 = 席位全满（代主1+次2+痕2+染1）+ 微相落木 + 虚显最强**；`dropped=[]` |
 | Ex11A | `[火3][火2][水2]` | `TECH_FIRE`(1100) · `AFF_WATER`(1000) | 宗·炎渊 / Canon·FlameAbyss | 次二 1000 |
 | Ex11B | `[火3][水3][水2]` | `TECH_WATER`(1120) · `AFF_FIRE`(900) | 宗·渊炎 / Canon·AbyssFlame | 次三 900 |
 | Ex12A | `[火2][水1][金1]` | `TECH_FIRE`(500 代主) · `AFF_WATER`(500) · `AFF_METAL`(450) | 法·泛炎 / Craft·AllFlame | 泛相：次二 500、次三 450；无 trace |
@@ -1134,6 +1134,7 @@ FormView {
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | **v0.1** | 2026-12-23 | **首版（下一波第 1 份，玩家可见层起点）**：① 题材口径「织法」（§2.4：咒线=丝线/经纬、五行=五色丝、虚=断线、法相=纹样；**建筑/地点专名不进任何键**）+ 禁用词表 `BANNED_TERMS`；② 语言 = **中英双语**（146 zh + 189 en 文本行；`arg.*` 43 词仅 en）；③ 可访问性 **Standard 起步**、最低规格 **Steam Deck 1280×800**（§4.9 只写文案约束）；④ **47 条 `FormEntry`**（术式 6 / 合体 10 / 附性 5 / 痕味 5 / 微相 5 / 逆法 6 / 对撞 5 / 生 tag 5；MVP 42 + V1 5），`formId` 文法与 `textKey` 键集（§3.2 / §3.6）；⑤ **4 个生 tag 新命名**：木→火 **薪火 Kindling**、土→金 **矿脉 Ore Vein**、金→水 **凝露 Dewfall**、水→木 **抽枝 Budding**（沿用 火→土 焦土；附录 D）；⑥ 效果数值表（§4.7，全部 `[占位·待 S14 标定]`：术式/合体/附性/痕味/微相/逆法/对撞/生 tag 的触发·数值·持续·作用域）；⑦ 展示文案（§4.8：`template.trace.*` 9 key 对照 S2 冻结 args、`template.trace.mainState` 7 行、`arg.*` 43 词、未发现态「未见之相」、`template.stain`「染 X」、8 个 `messageKey` 模板、`LEVEL_*` token）；⑧ 15 条断言（S5-A01..A15）+ 23 组冒烟用例（Ex1–Ex14 全 21 行 + W7 + STV）+ 6 条 CI 穷举断言（e1..e6）；⑨ **登记上游口径缺口 C-1..C-6**（只登记、不擅改）。**未改 CN-002 v2.2 / S1–S4 / ART-001**。 |
+| **v0.5** | 2026-12-30 | **用例与上限两处自洽修正（不新增条目、不改 47 条 formId / 文案 / 断言条数）**：① **DEF-05**：§8.2 **Ex10** 原线 `[火3][火1][水2][木1][金1][土1][虚1]` 有 **7 爻**，超 S1 §3.6 `MAX_ELEMENT_RUNES=6` —— 该线按 S1 §4.2 步 16 应被 `E-05 ELEMENT_OVER` **拒放**，作为 S2 用例不成立；改 6 爻顶格线 **`[木1][火1][土1][金2][水2][虚3]`**（W=10），被测意图不变 = **席位全满（代主1 + 次2 + 痕2 + 染1）+ 微相落木 + 虚显最强 + GEN 4 条全出**，期望值按 `code/rule_kernel/s2_resolve.py` 实跑重写（名 `禁·泛妄·妄` / `Ban·AllUnmake·Unmade`；`TECH_VOID` 500 代主 / `AFF_METAL` 400 / `AFF_WATER` 400 / `TRACE_FIRE` 500 / `TRACE_EARTH` 500 / `STAIN_WOOD` 500 / `LAW_FIRE`）。② **DEF-06**：`NAME_MAX_EN` **28 → 34**（§3.5 常量行 + §4.6 长度实测 + §8.4 验收表；`code/rule_kernel/s5_registry.py` 增 `NAME_MAX_ZH/EN` 常量）—— 22 万线全量扫线实测 **780 条（0.35%）** 超 28、最长 **33**（`Canon·RampartVerdant·Ember·Unmade`），28 是 UI 预算估计值而 §4.6 拼法在宗+主次+痕+虚显后缀时必然更长；`NAME_MAX_ZH 12` 不变。**暴露途径**：`s5_replay.py`（23 组回放）与 `s5_verify.py` e1/e4（22 万线扫线，S2 spine 落地后） |
 | **v0.4** | 2026-12-30 | **补 `form.<FORM>.desc` 47 条落值（唯一改动）**：① 新增 **§4.8.6** 落值表（47 行 × zh/en；zh ≤28 字 / en ≤72 字符）；② §4.8.3 行类型注指向 §4.8.6。**动机**：v0.3 只定义了 desc 的行类型（「一句话（≤28 字）」），**47 条实际文案从未落值** → `TEXT_ROW_ZH 146` 实测只有 99 行、`TEXT_ROW_EN 189` 实测 142 行，缺口恒 47 行，S5-A06 / 断言 e2 结构上不可能通过（2026-12-30 由 `code/rule_kernel/s5_verify.py` 首次机械暴露，登记为 DEF-03）。**未改**：47 条 `formId` / 名 / `name.*` 30 行 / 8 码模板 / `arg.*` 43 行 / `params` 落值 / 23 用例 / 断言 18 条 |
 | **v0.3** | 2026-12-23 | **AR-002 回修（R-01 高 1 / R-13 / R-24 / R-03 后半 / C2-7）+ S8 附录 C-1**：① **R-01**：新增 **§3.1.1 `params` 字段字典**（5 组必需键 + 可选白名单 + 枚举值域 + 单位 + 0 = 不适用 + 未知键 lint fail + MVP 条目不含 V1 键）+ **§4.7.7 47 条逐条落值**（`COMBINE_*` 10 与 `LAW_FULL_HEX` 例外为空对象）；`FormEntry.params` 行改指 §3.1.1；② **R-13 / S8 C-1**：全虚改对 **4 处**——§4.2 表行（`虚显 = true` + 仍发 `INFO_LAW_NOT_PRESENT` + `N` 出「—」）、§4.7.5 末注（「`虚显 == false`」→ **`虚显 == true`**，S2 为唯一判定源）、§6-#6（删「含全虚」）、§6-#10（补 `warns` 含 `INFO_LAW_NOT_PRESENT` 与 `args[2] = —`）；③ **R-24**：§4.7 读法 + §3.1.1 定「**念点 = 该线 `totalCost`（含修饰）**」；④ **R-03 后半**：`FormView.entries[].boundaryIdx`（边界条目 = S3 `boundaryIdx`、非边界 `−1`；§5.1 步 20/21 的 `withB`）；⑤ **C2-7 / C-4 关闭**：`TECH_VOID` 落 `hitBaseMilliSU 1000` · `appliesFamilyEffects false`（S7 `UNMAKE_HIT_MILLISU` 降 fallback）；⑥ 断言 **15 → 18**（新增 S5-A16 `params` schema / A17 同 kind 键集一致 / A18 `boundaryIdx`）。**未改**：47 条 `formId` / 146·189 文本 / 名 / 8 码模板 / 23 用例 |
 | **v0.2** | 2026-12-23 | **关闭 C-1 / C-2 / C-3（规则、键集、断言数、用例数均不变）**：① **C-1**：S2 v0.4 修 `CONC_STEP_PPM` `200 → 20`（`concPpm = 20×k`、`coeffPpm = 1000 + 20×k`）→ §3.5 单位提醒、§4.2 浓度 bullet 改写为「已关闭」；**§8.2 系数列 16 例复核**（Ex1 1240 / Ex3 1100 / Ex4b 1080 / Ex5 1060 / Ex6a 1200 / Ex6b-1 1160 / Ex6b-2 1180 / Ex9 1060 / Ex11A 1100 / Ex11B 1120 / Ex12B 1020 / Ex13A 1240 / Ex13B 1240 / Ex14 1200 / W7 1160 / STV 1160；Ex8 1000 与 500 系不变）+ §8.2 注 + S5-A04 注；② **C-2**：S2 v0.4 §4.12 冻结 `Warning.args` 8 码（与 §4.8.4 同序同长）+ `messageKey = "template.warn." + code` → §4.8.4 注、§6-#12 改「已关闭」；③ **C-3**：S3 v0.4 §3.3 / CN-002 v2.3 §6.2 已回写生 tag 5 名 → 附录 B / C / D 标已关闭，§8.2 Ex2a 的 `GEN` ×4 改「4 条全出」；④ 头部：上游 **CN-002 v2.3 / S2 v0.4 / S3 v0.4**，版本/状态/变更记录同步；**C-4 / C-5 / C-6 保留**（C-5「伐」撞名的处理方式不变） |

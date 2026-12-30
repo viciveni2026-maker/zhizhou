@@ -160,9 +160,9 @@ def e2_textlint(rep: Report) -> None:
                 hit.append(f"{k}:{w}")
     rep.add("e2", "无禁用词", "PASS" if not hit else "FAIL", f"命中={hit[:8]}")
 
-    # (5) 长度上限：名 zh ≤12 / en ≤28；模板单行 zh ≤34 / en ≤68
+    # (5) 长度上限：名 zh ≤12 / en ≤34（v0.5 · DEF-06）；模板单行 zh ≤34 / en ≤68
     bad_len = []
-    NAME_MAX_ZH, NAME_MAX_EN = 12, 28
+    NAME_MAX_ZH, NAME_MAX_EN = R.NAME_MAX_ZH, R.NAME_MAX_EN
     for k, (zh, en) in R.NAME_TABLE.items():
         if len(zh) > NAME_MAX_ZH or len(en) > NAME_MAX_EN:
             bad_len.append(f"{k} zh{len(zh)}/en{len(en)}")
@@ -415,13 +415,14 @@ def e4_name_rebuild(rep: Report) -> None:
         zh, en = reconstruct_name(scale, main, nxt, trace, vsfx, core)
         if zh != exp_zh or en != exp_en:
             bad.append(f"{case}: 得 {zh}/{en} 期望 {exp_zh}/{exp_en}")
-        if len(zh) > 12 or len(en) > 28:
+        if len(zh) > R.NAME_MAX_ZH or len(en) > R.NAME_MAX_EN:
             bad.append(f"{case}: 超长 zh{len(zh)}/en{len(en)}")
     rep.add("e4", f"23 组用例名重建（{len(CASES)} 例）", "PASS" if not bad else "FAIL",
             "; ".join(bad[:6]), {"failures": bad})
-    rep.add("e4", "最坏构造 Canon·VerdantRampart·Shard 长度 ≤ 28",
-            "PASS" if len("Canon·VerdantRampart·Shard") <= 28 else "FAIL",
-            f"len={len('Canon·VerdantRampart·Shard')}")
+    worst = "Canon·RampartVerdant·Ember·Unmade"
+    rep.add("e4", f"最坏构造 {worst} 长度 ≤ {R.NAME_MAX_EN}",
+            "PASS" if len(worst) <= R.NAME_MAX_EN else "FAIL",
+            f"len={len(worst)}")
 
 
 # ---------------------------------------------------------------- e1/e4 全量扫线（依赖 S2 spine）
@@ -496,14 +497,14 @@ def s2_sweep(rep: Report) -> None:
         if zh != rs["spellName"] or en != rs["spellNameEn"]:
             if len(name_bad) < 5:
                 name_bad.append(f"{segs}: 重拼 {zh}/{en} vs S2 {rs['spellName']}/{rs['spellNameEn']}")
-        if len(zh) > 12:
+        if len(zh) > R.NAME_MAX_ZH:
             if len(len_bad) < 5:
                 len_bad.append(f"{zh} ({len(zh)})")
-        if len(en) > 28:
+        counter["enMax"] = max(counter["enMax"], len(en))
+        if len(en) == counter["enMax"]:
+            counter["enWorst"] = en
+        if len(en) > R.NAME_MAX_EN:
             counter["enOver"] += 1
-            if len(en) > counter["enMax"]:
-                counter["enMax"] = len(en)
-                counter["enWorst"] = en
 
     for n in range(1, 5):
         for seq in itertools.product(attrs, repeat=n):
@@ -527,10 +528,10 @@ def s2_sweep(rep: Report) -> None:
             "PASS" if not name_bad else "FAIL", f"不一致={name_bad}")
     rep.add("e4", "运行时名 zh 长度 ≤12（全量扫线）",
             "PASS" if not len_bad else "FAIL", f"超长={len_bad}")
-    rep.add("e4", f"运行时名 en 长度 ≤28（全量扫线）— {counter['enOver']} 条超限，最长 {counter['enMax']}",
-            "PASS" if counter["enOver"] == 0 else "BLOCKED",
-            f"DEF-06：en 上限 28 与拼法冲突；最长样例 {counter['enWorst']}"
-            if counter["enOver"] else "",
+    rep.add("e4", f"运行时名 en 长度 ≤{R.NAME_MAX_EN}（全量扫线）—— 实测最长 {counter['enMax']}",
+            "PASS" if counter["enOver"] == 0 else "FAIL",
+            f"{counter['enOver']} 条超限；最长样例 {counter['enWorst']}"
+            if counter["enOver"] else f"最长样例 {counter['enWorst']}",
             {"enOver": counter["enOver"], "enMax": counter["enMax"],
              "enWorst": counter["enWorst"], "lines": lines_count})
 

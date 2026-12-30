@@ -133,8 +133,22 @@ jobs:
 
       - name: ADR-005 D6 并行度重测
         run: |
-          python code/ci/measure_d6.py --results production/spike_results/ci_perf --build release --json-out production/spike_results/ci_perf/d6.json
+          # 物理核数必须由本步骤实测后传进去：measure_d6 在 Python 侧取不到物理核，
+          # 只能退化成「逻辑核 // 2」估算，而估算值**不能**作 ADR 定稿依据（2026-12-30 首跑已验证）。
+          $phys = 0
+          if ($IsWindows) {
+            try { $phys = [int](Get-CimInstance Win32_Processor | Measure-Object -Property NumberOfCores -Sum).Sum } catch { $phys = 0 }
+          } else {
+            try { $phys = [int](nproc --all) } catch { $phys = 0 }
+          }
+          "physical_cores（实测）= $phys"
+          $a = @('--results','production/spike_results/ci_perf','--build','release',
+                 '--json-out','production/spike_results/ci_perf/d6.json',
+                 '--md-out','production/spike_results/ci_perf/d6.md')
+          if ($phys -gt 0) { $a += @('--physical-cores', "$phys") }
+          python code/ci/measure_d6.py @a
           if ($LASTEXITCODE -eq 1) { "D6_ADJUST=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8 }
+          if (Test-Path production/spike_results/ci_perf/d6.md) { Get-Content production/spike_results/ci_perf/d6.md | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8 }
           exit 0
 
       - name: 上传报告

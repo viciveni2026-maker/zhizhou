@@ -58,6 +58,19 @@ jobs:
       - name: S5 §8.2 用例回放（23 组）
         run: python code/rule_kernel/s5_replay.py
 
+      # S2 E1–E8 穷举断言（GDD-S2 §8.5）：S2 spine 实跑 22 万条线 + 10 万随机基线，约 28 s
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S2 E1–E8 穷举断言（22 万线 + 基线统计）
+        run: python code/rule_kernel/s2_verify.py --json production/s2_results/s2_verify.json
+
+      - name: 上传 S2 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s2-verify-report
+          path: production/s2_results/s2_verify.json
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

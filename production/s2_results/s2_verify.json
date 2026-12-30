@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "code/rule_kernel/s2_verify.py",
+  "lines": 220014,
+  "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "items": [
+    {
+      "case": "E1",
+      "check": "零空结果：220014 条线名非空 / mainState ∈ 7 值 / 6 属性 tier 有定义",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E2",
+      "check": "九档互斥完备：ΣA == T + tier 独立复算一致 + 9 档全部出现 + 各阈值两侧档位均被占",
+      "status": "PASS",
+      "detail": "违例=[] 未出现档=[]；逐线「少 1 e100 即掉档」实例：{5: 0, 10: 1220, 15: 2910, 20: 11685, 25: 5960, 30: 3025, 35: 1305, 40: 5075}（5% 档因 e100 粒度无实例，属规则固有）",
+      "data": {
+        "thresholdHits": {
+          "5": 0,
+          "10": 1220,
+          "15": 2910,
+          "20": 11685,
+          "25": 5960,
+          "30": 3025,
+          "35": 1305,
+          "40": 5075
+        },
+        "rankHits": {
+          "T_NONE": 550440,
+          "T_STAIN": 9575,
+          "T_TRACE2": 110040,
+          "T_TRACE1": 191485,
+          "T_NEXT4": 82500,
+          "T_NEXT3": 62490,
+          "T_NEXT2": 98930,
+          "T_NEXT1": 67455,
+          "T_MAIN": 147169
+        }
+      }
+    },
+    {
+      "case": "E3",
+      "check": "席位上限：main ≤1（并主 ==2 且两名 T_MAIN）/ next ≤2（并主 1）/ trace ≤2 / stain ≤1 且非虚 / comp ≤5",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E4",
+      "check": "无冗余锁死：PERFECT 席位全空 / PURE_PAN 无 technique / VOID_ONLY 无 inverseLaws",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E5",
+      "check": "逆法界（MVP）：inverseLaws ⊆ {LAW_FIRE}；虚显无逆法 ⇔ INFO_LAW_NOT_PRESENT；lawN 独立复算",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E6a",
+      "check": "警告同源：仅 8 码 / 码-级别固定 / messageKey = template.warn.* / args 长度",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E6b",
+      "check": "变异邻域（3000 线 × 单步删/加/改权重，逐属性对齐）：rank 未降不出红、升档不出黄",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E7",
+      "check": "句法：§4.8 文法 + 字表 + 虚主/泛相/圆满不拼次痕字 + `·妄` 条件 + 痕字前不加分隔符",
+      "status": "PASS",
+      "detail": "违例=[]",
+      "data": null
+    },
+    {
+      "case": "E8",
+      "check": "基线统计（seed 20261231；6 属性域 100000 条 / 5 属性子域 57094 条）",
+      "status": "PASS",
+      "detail": "6 属性：单主 0.604 并主 0.077 泛相 0.154 圆满 0.000 虚显率 0.429 平均熵 5.15｜5 属性：单主 0.787 并主 0.128 泛相 0.084",
+      "data": {
+        "seed": 20261231,
+        "sets": {
+          "5": {
+            "n": 57094,
+            "dist": {
+              "SINGLE_MAIN": 0.786965,
+              "DUAL_MAIN": 0.128472,
+              "VOID_ONLY": 0.0,
+              "VOID_MAIN": 0.0,
+              "PAN": 0.084352,
+              "PERFECT": 0.00021,
+              "PURE_PAN": 0.0
+            },
+            "visVoidRate": 0.0,
+            "meanEntropy": 0.0,
+            "meanSumEOverW": null
+          },
+          "6": {
+            "n": 100000,
+            "dist": {
+              "SINGLE_MAIN": 0.6037,
+              "DUAL_MAIN": 0.07737,
+              "VOID_ONLY": 0.03576,
+              "VOID_MAIN": 0.12896,
+              "PAN": 0.15409,
+              "PERFECT": 0.00012,
+              "PURE_PAN": 0.0
+            },
+            "visVoidRate": 0.42906,
+            "meanEntropy": 5.14792,
+            "meanSumEOverW": null
+          }
+        }
+      }
+    }
+  ]
+}

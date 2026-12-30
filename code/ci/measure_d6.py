@@ -89,6 +89,13 @@ def plateau_workers(series: list[tuple[int, float]], best_s: float) -> int:
 
 
 def main() -> int:
+    # Windows runner 控制台是 cp936，输出中文表格会 UnicodeEncodeError → 强制 UTF-8
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
     ap = argparse.ArgumentParser(description="ADR-005 D6 并行度 CI 重测")
     ap.add_argument("--results", default="production/spike_results")
     ap.add_argument("--build", default="release", choices=["release", "editor"])

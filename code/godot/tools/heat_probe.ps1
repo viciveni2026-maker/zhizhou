@@ -31,6 +31,11 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 if ([string]::IsNullOrWhiteSpace($OutDir)) { $OutDir = Join-Path $repoRoot "production\spike_results" }
+# 相对路径必须先绝对化：引擎的 --out-dir 收到相对路径时不会按当前目录解析，
+# 报告会静默落到 %APPDATA%\Godot\app_userdata\<项目名>\ 里，调用方只看到「探针未产出 JSON」。
+# 2026-12-30 CI 首次实跑就踩了这个坑（跑批器已修，探针这条没修）。
+if (-not [System.IO.Path]::IsPathRooted($OutDir)) { $OutDir = Join-Path $repoRoot $OutDir }
+$OutDir = [System.IO.Path]::GetFullPath($OutDir)
 if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force -Path $OutDir | Out-Null }
 
 $proj = Join-Path $repoRoot "code\godot"

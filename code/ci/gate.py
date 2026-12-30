@@ -330,6 +330,15 @@ def render_md(level: str, build: str, results: str, state: str, ratio: float | N
 
 
 def main(argv: Iterable[str] | None = None) -> int:
+    # Windows runner 的控制台默认是 cp936(GBK)，本判定输出含 ✅/⚠️ 等符号与中文，
+    # 直接 print 会 UnicodeEncodeError 把整个判定崩掉（2026-12-30 首次 L3 实跑就栽在这）。
+    # 显式改成 UTF-8，坏字符退化成替换符而不是抛异常。
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
     ap = argparse.ArgumentParser(description="《织咒》CI 门判定（L1/L2/L3）")
     ap.add_argument("--level", required=True, choices=["L1", "L2", "L3"])
     ap.add_argument("--results", default="production/spike_results", help="spike_results 根目录")

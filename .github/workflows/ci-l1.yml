@@ -85,6 +85,20 @@ jobs:
           path: production/s3_results/s3_verify_fast.json
           if-no-files-found: warn
 
+      # S8 五条穷举断言（GDD-S8 §8.4 X1–X5）：X1 22 万线取 S2 的 entropyDelta/chargeModPct、
+      # X2 10 万步状态机、X3 12 万点因子、X4 虚性种子、X5 逆法组合；约 40 s
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S8 五条穷举断言（X1–X5，虚混沌）
+        run: python code/rule_kernel/s8_verify.py --json production/s8_results/s8_verify.json
+
+      - name: 上传 S8 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s8-verify-report
+          path: production/s8_results/s8_verify.json
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

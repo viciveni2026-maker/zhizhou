@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "code/rule_kernel/s8_verify.py",
+  "counts": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "items": [
+    {
+      "case": "X1",
+      "check": "全部合法线（220,014 条，S2 实跑）→ `entropyDelta ∈ [0,30]`、`delta>0 ⇔ chargeModPct==−30`、`delta == ceil(30·A虚/T)`（只读 S2）",
+      "status": "PASS",
+      "detail": "区间越界 0｜⇔ 失配 0｜公式不符 0｜样例 []",
+      "data": {
+        "lines": 220014,
+        "violations": {
+          "range": 0,
+          "iff": 0,
+          "formula": 0
+        }
+      }
+    },
+    {
+      "case": "X5a",
+      "check": "1.0 可达域（220,014 条真实线）：`lawCount == 5 ⇒ fullHex`、`fullHex ⇒ lawCount == 5`、`lawCount ≤ min(N, 同显数)`、无重复、栈序保序、`picked==[] && visVoid → lawNotPresent`",
+      "status": "PASS",
+      "detail": "违反：{'lawCount5NoFullHex': 0, 'fullHexNot5': 0, 'over': 0, 'dup': 0, 'notSub': 0, 'notPresent': 0}｜样例 []",
+      "data": {
+        "lines": 220014,
+        "violations": {
+          "lawCount5NoFullHex": 0,
+          "fullHexNot5": 0,
+          "over": 0,
+          "dup": 0,
+          "notSub": 0,
+          "notPresent": 0
+        }
+      }
+    },
+    {
+      "case": "X2",
+      "check": "随机 100,000 步混合事件（ADD/RC/LS/OVERLOAD/DISTORT_END，delta ∈ {0,3,5,6,15,17,30}，含重复 castId）：熵界 / 100→1 次失真归 0 / distortCount 单调 / seq +1 / 幂等 / replay byte-equal",
+      "status": "PASS",
+      "detail": "违反 {'entropy': 0, 'distortCount': 0, 'seq': 0, 'idempotent': 0, 'zeroOnDistort': 0}｜终态熵 15、失真 95 次、seq 92560、overload 7103 次、entropyLog 256 行｜replay equal=True",
+      "data": {
+        "violations": {
+          "entropy": 0,
+          "distortCount": 0,
+          "seq": 0,
+          "idempotent": 0,
+          "zeroOnDistort": 0
+        },
+        "entropy": 15,
+        "distortCount": 95,
+        "seq": 92560,
+        "replayEqual": true
+      }
+    },
+    {
+      "case": "X3",
+      "check": "120,000 点（seed 1..20000 × seg 0..5）：因子 ∈ [600,1400]、均值 1000.10（±5）、端点 600 / 1400 可达（144 / 132 次 ±4σ=48.9）",
+      "status": "PASS",
+      "detail": "均值 1000.10｜min 600 / max 1400｜600 出现 144 次、1400 出现 132 次｜越界 0",
+      "data": {
+        "mean": 1000.1,
+        "min": 600,
+        "max": 1400,
+        "cnt600": 144,
+        "cnt1400": 132,
+        "outOfRange": 0
+      }
+    },
+    {
+      "case": "X4",
+      "check": "`virtualSeedFor`：0→0；非 0 → A、B 均 ≠ 0 且 A ≠ B；同 seed 复现；12 段前缀无常数段；夹具逐值（seed 1 / 2287170060 / 4038475290 / 1029 / 1165 + runSeed 20261223 两线）",
+      "status": "PASS",
+      "detail": "违反 {'zero': 0, 'nzA': 0, 'nzB': 0, 'same': 0, 'repro': 0, 'flat': 0}｜夹具不符 []｜runSeed 20261223 → A 2287170060 / B 4038475290（期望 2287170060 / 4038475290，OK）｜常数段样例 []",
+      "data": {
+        "violations": {
+          "zero": 0,
+          "nzA": 0,
+          "nzB": 0,
+          "same": 0,
+          "repro": 0,
+          "flat": 0
+        },
+        "fxBad": [],
+        "seedFixOk": true
+      }
+    },
+    {
+      "case": "X5b",
+      "check": "1.0 逆法组合穷举（picked 1..5 × fullHex × 同显数 0..5 × N ∈ {0,1,2,3,5,11}：可达 457 组、跳过不可达 1,775 组）：`lawCount ≤ min(N,同显)`、无重复、栈序保序、`fullHex ⇔ lawCount==5`、`picked==[] && visVoid → lawNotPresent`",
+      "status": "PASS",
+      "detail": "违反 {'over': 0, 'dup': 0, 'notSub': 0, 'fullHexNot5': 0, 'notPresent': 0}｜注：`⇔` 只在可达组合上成立（fullHex 的前提是同显=5 且 N≥5），取 S8 §4.2.3 的栈序实现（§5.8 伪代码在 fullHex 时会把 picked 排到栈序前面，见 DEF-S8-02）",
+      "data": {
+        "violations": {
+          "over": 0,
+          "dup": 0,
+          "notSub": 0,
+          "fullHexNot5": 0,
+          "notPresent": 0
+        },
+        "combos": 457,
+        "skipped": 1775
+      }
+    }
+  ]
+}

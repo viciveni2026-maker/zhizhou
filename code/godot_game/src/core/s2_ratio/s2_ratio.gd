@@ -7,7 +7,7 @@ extends RefCounted
 const VOID := 5
 const ATTR_COUNT := 6
 
-# 档索引（= ThresholdTable 的 rank，0 未成 … 8 主）
+# 档索引（= ThresholdTable 的 rank，0..8；档名一律从 .tres 读，源码不留字面量）
 const T_NONE := 0
 const T_STAIN := 1
 const T_TRACE2 := 2
@@ -27,7 +27,7 @@ const LAW_OF_ATTR := {
 	1: "LAW_FIRE", 4: "LAW_WATER", 3: "LAW_METAL", 0: "LAW_WOOD", 2: "LAW_EARTH",
 }
 
-# 档 → 系数表下标（GDD-S2 §3.4：次一/次二/次三/次四 = 1100/1000/900/800；痕一/痕二 = 1300/1000）
+# 档 → 系数表下标（GDD-S2 §3.4 的四档 1100/1000/900/800 与两档 1300/1000；值只在 .tres）
 const AFFINITY_SLOT := {7: 0, 6: 1, 5: 2, 4: 3}
 const TRACE_SLOT := {3: 0, 2: 1}
 
@@ -57,7 +57,7 @@ func tier_of(a: int, t: int) -> int:
 	return T_NONE
 
 
-## 档下界（%）：未成 0，其余取该档阈值
+## 档下界（%）：rank 0 恒 0，其余取该档阈值（阈值只在 .tres）
 func tier_lb(idx: int) -> int:
 	return 0 if idx == T_NONE else _th.thresholds[idx - 1]
 

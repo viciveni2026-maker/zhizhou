@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""M0-01 验收：游戏工程分层目录与架构 §5 逐条对应。
+
+用法：
+    python -X utf8 code/godot_game/tools/check_layout.py
+    python -X utf8 code/godot_game/tools/check_layout.py --json out.json
+
+判据（M0-PLAN-001 M0-01）：
+  L1 目录树齐全（src/{core,combat,run,meta,platform,ui,tools} + data/* + scenes/* + assets/*）
+  L2 src/core/** 内无 `extends Node`（core 层必须纯 RefCounted）
+  L3 主场景 = res://scenes/boot.tscn，且文件存在
+  L4 渲染基线 = gl_compatibility（M0 决策 ①）
+  L5 scripts-only 铁律：src/tools/** 不 extends Node（S14 横切必须是纯 RefCounted）
+退出码：0 PASS / 1 FAIL
+"""
+import io
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+REQUIRED_DIRS = [
+    "src/core/s1_weight", "src/core/s3_adjacency", "src/core/s2_ratio",
+    "src/core/s5_form", "src/core/s6_preview",
+    "src/combat", "src/run", "src/meta", "src/platform",
+    "src/ui/loom", "src/ui/hud", "src/ui/codex", "src/tools/balance",
+    "data/catalogs", "data/config", "data/forms", "data/enemies",
+    "data/run", "data/codex", "data/balance", "data/locale", "data/platform",
+    "scenes", "scenes/hud", "scenes/m0", "scenes/c_layer",
+    "assets/ui/form", "assets/c_layer",
+    "tools", "tests/unit", "tests/m0",
+]
+
+REQUIRED_FILES = [
+    "project.godot",
+    "scenes/boot.tscn",
+    "src/boot.gd",
+    "src/core/const.gd",
+]
+
+EXTENDS_NODE = re.compile(r"^\s*extends\s+(Node|Node2D|Node3D|Control|CanvasLayer)\b", re.M)
+
+
+def scan_gd(rel_dir: str):
+    """返回 [(相对路径, 是否 extends Node*)]"""
+    out = []
+    base = os.path.join(ROOT, rel_dir)
+    if not os.path.isdir(base):
+        return out
+    for dirpath, _dirnames, filenames in os.walk(base):
+        for fn in filenames:
+            if not fn.endswith(".gd"):
+                continue
+            p = os.path.join(dirpath, fn)
+            rel = os.path.relpath(p, ROOT).replace("\\", "/")
+            with io.open(p, encoding="utf-8") as f:
+                src = f.read()
+            out.append((rel, bool(EXTENDS_NODE.search(src))))
+    return out
+
+
+def main() -> int:
+    checks = []
+
+    missing_dirs = [d for d in REQUIRED_DIRS if not os.path.isdir(os.path.join(ROOT, d))]
+    missing_files = [f for f in REQUIRED_FILES if not os.path.isfile(os.path.join(ROOT, f))]
+    checks.append({
+        "id": "L1",
+        "name": "目录树齐全（架构 §5）",
+        "pass": not missing_dirs and not missing_files,
+        "missing_dirs": missing_dirs,
+        "missing_files": missing_files,
+    })
+
+    core_violations = [rel for rel, is_node in scan_gd("src/core") if is_node]
+    checks.append({
+        "id": "L2",
+        "name": "src/core/** 无 extends Node（纯 RefCounted）",
+        "pass": not core_violations,
+        "violations": core_violations,
+        "scanned": len(scan_gd("src/core")),
+    })
+
+    proj = os.path.join(ROOT, "project.godot")
+    main_scene = ""
+    renderer = ""
+    if os.path.isfile(proj):
+        with io.open(proj, encoding="utf-8") as f:
+            txt = f.read()
+        m = re.search(r'^run/main_scene="([^"]+)"', txt, re.M)
+        main_scene = m.group(1) if m else ""
+        m2 = re.search(r'^renderer/rendering_method="([^"]+)"', txt, re.M)
+        renderer = m2.group(1) if m2 else ""
+    scene_ok = main_scene == "res://scenes/boot.tscn" and os.path.isfile(
+        os.path.join(ROOT, "scenes", "boot.tscn"))
+    checks.append({
+        "id": "L3",
+        "name": "主场景 = res://scenes/boot.tscn",
+        "pass": scene_ok,
+        "main_scene": main_scene,
+    })
+    checks.append({
+        "id": "L4",
+        "name": "渲染基线 = gl_compatibility（M0 决策 ①）",
+        "pass": renderer == "gl_compatibility",
+        "renderer": renderer,
+    })
+
+    tools_violations = [rel for rel, is_node in scan_gd("src/tools") if is_node]
+    checks.append({
+        "id": "L5",
+        "name": "src/tools/** 不 extends Node（S14 横切纯 RefCounted）",
+        "pass": not tools_violations,
+        "violations": tools_violations,
+    })
+
+    failed = [c for c in checks if not c["pass"]]
+    for c in checks:
+        print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")
+        for key in ("missing_dirs", "missing_files", "violations"):
+            if c.get(key):
+                print(f"      {key}: {c[key]}")
+        if c["id"] in ("L3", "L4"):
+            print(f"      {c.get('main_scene', c.get('renderer', ''))}")
+    print("-" * 72)
+    print(f"PASS {len(checks) - len(failed)} / FAIL {len(failed)}")
+
+    argv = sys.argv[1:]
+    if "--json" in argv:
+        out = argv[argv.index("--json") + 1] if len(argv) > argv.index("--json") + 1 else None
+        payload = {
+            "checker": "m0_layout",
+            "root": ROOT,
+            "total": len(checks),
+            "failed": len(failed),
+            "verdict": "PASS" if not failed else "FAIL",
+            "checks": checks,
+        }
+        if out:
+            os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+            with io.open(out, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            print(f"json -> {out}")
+        else:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+
+    return 0 if not failed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

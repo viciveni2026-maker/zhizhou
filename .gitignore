@@ -13,6 +13,9 @@ code/build_release/
 code/godot/.godot/
 code/godot/android/
 code/godot/export_presets.cfg.bak
+code/godot_game/.godot/
+code/godot_game/android/
+code/godot_game/export_presets.cfg.bak
 
 # ---------- 本地探针/冒烟产物 ----------
 production/spike_results/_ci_smoke*/

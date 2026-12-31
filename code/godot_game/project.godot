@@ -1,0 +1,31 @@
+; 《织咒》正式游戏工程（Phase 4 · M0 起）
+; 与 code/godot/（Spike 夹具工程）严格分离：本工程承载 src/ + data/ + scenes/ 运行资产。
+; 引擎版本钉定：Godot 4.7.2-stable（ADR-001 D1；GodotSteam v4.24 提供 g472 模板）
+; 渲染基线：gl_compatibility（M0 决策 ①，见 M0-PLAN-001 §2.1；Forward+ 差异留作 R-b 单独实验）
+
+config_version=5
+
+[application]
+
+config/name="织咒 Zhizhou"
+config/description="Phase 4 正式游戏工程（M0 可读性灰盒起）"
+run/main_scene="res://scenes/boot.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+
+[debug]
+
+settings/stdout/print_fps=false
+settings/stdout/verbose_stdout=false

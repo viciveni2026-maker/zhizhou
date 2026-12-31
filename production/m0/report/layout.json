@@ -1,0 +1,41 @@
+{
+  "checker": "m0_layout",
+  "root": "C:\\Users\\13654\\Desktop\\织咒_项目成果_2026-12-25\\code\\godot_game",
+  "total": 5,
+  "failed": 0,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "id": "L1",
+      "name": "目录树齐全（架构 §5）",
+      "pass": true,
+      "missing_dirs": [],
+      "missing_files": []
+    },
+    {
+      "id": "L2",
+      "name": "src/core/** 无 extends Node（纯 RefCounted）",
+      "pass": true,
+      "violations": [],
+      "scanned": 1
+    },
+    {
+      "id": "L3",
+      "name": "主场景 = res://scenes/boot.tscn",
+      "pass": true,
+      "main_scene": "res://scenes/boot.tscn"
+    },
+    {
+      "id": "L4",
+      "name": "渲染基线 = gl_compatibility（M0 决策 ①）",
+      "pass": true,
+      "renderer": "gl_compatibility"
+    },
+    {
+      "id": "L5",
+      "name": "src/tools/** 不 extends Node（S14 横切纯 RefCounted）",
+      "pass": true,
+      "violations": []
+    }
+  ]
+}

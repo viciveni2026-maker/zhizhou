@@ -290,6 +290,37 @@ def parse_attribute_weight(root):
     if not m:
         raise GddParseError("S1 §5.3 取不到过载硬直")
     out["overload_stun_ms"] = int(m.group(1))
+
+    # §3.7 势表：| ≤ 3 | 一阶「术」 | SHU | 术· | ×1.00（= 100%） |
+    rules = []
+    for line in text.split("\n"):
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cols = [c.strip() for c in s.strip("|").split("|")]
+        if len(cols) < 5:
+            continue
+        mcode = re.fullmatch(r"`(SHU|FA|ZONG|JIN)`", cols[2])
+        if not mcode:
+            continue
+        mult_m = re.search(r"×([0-9.]+)", cols[4])
+        if not mult_m:
+            raise GddParseError(f"S1 §3.7 取不到倍率：{cols[4]!r}")
+        mult_ppm = int(round(float(mult_m.group(1)) * 1000))
+        cap_cell = cols[0]
+        cap_m = re.findall(r"\d+", cap_cell)
+        if not cap_m:
+            raise GddParseError(f"S1 §3.7 取不到势上限：{cap_cell!r}")
+        caps = [int(x) for x in cap_m]
+        cap = caps[-1] if "≥" not in cap_cell else out["cost_cap"]
+        rules.append({"cap": cap, "code": mcode.group(1), "mult_ppm": mult_ppm})
+    if len(rules) != 4:
+        raise GddParseError(f"S1 §3.7 应 4 阶，实得 {len(rules)}")
+    if [r["cap"] for r in rules] != sorted(r["cap"] for r in rules):
+        raise GddParseError(f"S1 §3.7 势上限不递增：{[r['cap'] for r in rules]}")
+    out["scale_caps"] = [r["cap"] for r in rules]
+    out["scale_codes"] = [r["code"] for r in rules]
+    out["scale_mults_ppm"] = [r["mult_ppm"] for r in rules]
     out["src"] = {"attribute_weight": p}
     return out
 

@@ -1,4 +1,4 @@
-# 施法常量表（只读）· 数值真源 = S1 §4.1/§4.2/§5.3 + S2 §3.4
+# 施法常量表（只读）· 数值真源 = S1 §3.6/§3.7/§4.2/§5.3 + S3 §3.2 + S2 §3.4
 class_name CastingConstTable
 extends Resource
 
@@ -12,3 +12,6 @@ extends Resource
 @export var void_charge_mod_pct: int = 0       # 虚显 充能修正（%）
 @export var overload_cooldown_mod_pct: int = 0 # 过载 冷却修正（%）
 @export var entropy_k: int = 0                 # entropyDelta = ceil(p虚 × K)
+@export var scale_caps: PackedInt32Array = PackedInt32Array()    # 势上限（W ≤ cap），4 阶
+@export var scale_codes: PackedStringArray = PackedStringArray() # SHU/FA/ZONG/JIN
+@export var scale_mults_ppm: PackedInt32Array = PackedInt32Array() # 1000/1250/1500/1800

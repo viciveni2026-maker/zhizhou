@@ -144,6 +144,33 @@ def main() -> int:
         "violations": [f"{a}: {b}" for a, b in bad_tables],
     })
 
+    # M0-03 · L7：S1/S3/S2 内核 + 唯一入口 + 基线 + 重放测试就位，且内核仍是纯 RefCounted
+    want_core = [
+        "src/core/s1_weight/s1_weight.gd",
+        "src/core/s3_adjacency/s3_adjacency.gd",
+        "src/core/s2_ratio/s2_ratio.gd",
+        "src/core/resolve_facade.gd",
+    ]
+    want_evid = ["tests/golden/s2_vectors.json", "tests/unit/test_s2_vectors.gd",
+                 "tools/gen_s2_baseline.py"]
+    bad_core = []
+    for rel in want_core + want_evid:
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_core.append(rel + "：缺文件")
+    for rel in want_core[:3]:
+        p = os.path.join(ROOT, rel.replace("/", os.sep))
+        if os.path.isfile(p):
+            with io.open(p, encoding="utf-8") as f:
+                txt = f.read()
+            if "extends Node" in txt or "extends RefCounted" not in txt:
+                bad_core.append(rel + "：不是纯 RefCounted（extends Node 或未继承 RefCounted）")
+    checks.append({
+        "id": "L7",
+        "name": "S1/S3/S2 内核 + ResolveFacade + 基线/测试就位（M0-03）",
+        "pass": not bad_core,
+        "violations": bad_core,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

@@ -72,6 +72,15 @@ def cross_check(data):
     # kernel 的 tier_of 用 THRESHOLDS 升序 + TIER_NAMES；确认两表同长
     if len(s2["thresholds"]) + 1 != len(s2["tiers_asc"]):
         errs.append("九档数 != 阈值数 + 1（S2 §3.1 结构约定被破坏）")
+    # S1 §3.7 势表：4 阶、上限递增、末阶上限 == 念费上限
+    caps = s1["scale_caps"]
+    if len(caps) != 4 or caps != sorted(caps) or caps[-1] != s1["cost_cap"]:
+        errs.append(f"势表上限非法：{caps}（末阶须 == COST_CAP {s1['cost_cap']}）")
+    mults = s1["scale_mults_ppm"]
+    if mults != sorted(mults) or any(x <= 0 for x in mults):
+        errs.append(f"势表倍率非法：{mults}")
+    if s1["scale_codes"] != ["SHU", "FA", "ZONG", "JIN"]:
+        errs.append(f"势表代码序非法：{s1['scale_codes']}")
     return errs
 
 
@@ -107,7 +116,10 @@ def build_tres(data):
         "c_clamp_hi = %d\n" % s3["c_clamp_hi"] +
         "void_charge_mod_pct = %d\n" % s2["void_charge_mod_pct"] +
         "overload_cooldown_mod_pct = %d\n" % s2["overload_cooldown_mod_pct"] +
-        "entropy_k = %d\n" % s2["entropy_k"])
+        "entropy_k = %d\n" % s2["entropy_k"] +
+        "scale_caps = %s\n" % _pia(s1["scale_caps"]) +
+        "scale_codes = %s\n" % _psa(s1["scale_codes"]) +
+        "scale_mults_ppm = %s\n" % _pia(s1["scale_mults_ppm"]))
 
     contrib_table = _tres("src/core/data/contrib_table.gd",
         "relation_ids = %s\n" % _psa([r["code"] for r in s3["relations"]]) +

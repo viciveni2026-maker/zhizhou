@@ -2,7 +2,7 @@
   "task": "M0-02",
   "checker": "m0_check_tables.py",
   "verdict": "PASS",
-  "value_compared": 126,
+  "value_compared": 138,
   "diff_count": 0,
   "invariants": {
     "total": 6,

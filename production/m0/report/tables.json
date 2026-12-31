@@ -18,7 +18,25 @@
     "scale": 100,
     "cooldown_ms_per_cost": 250,
     "overload_cost": 10,
-    "overload_stun_ms": 1200
+    "overload_stun_ms": 1200,
+    "scale_caps": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "scale_codes": [
+      "SHU",
+      "FA",
+      "ZONG",
+      "JIN"
+    ],
+    "scale_mults_ppm": [
+      1000,
+      1250,
+      1500,
+      1800
+    ]
   },
   "S2_thresholds": [
     5,

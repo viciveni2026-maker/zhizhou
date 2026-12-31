@@ -14,3 +14,6 @@ c_clamp_hi = 25
 void_charge_mod_pct = -30
 overload_cooldown_mod_pct = 20
 entropy_k = 30
+scale_caps = PackedInt32Array(3, 6, 9, 12)
+scale_codes = PackedStringArray("SHU", "FA", "ZONG", "JIN")
+scale_mults_ppm = PackedInt32Array(1000, 1250, 1500, 1800)

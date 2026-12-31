@@ -20,12 +20,19 @@
 ## 常用命令
 
 ```powershell
-# 布局与分层验收（M0-01，L1–L6）
+# 布局与分层验收（M0-01/02/03，L1–L7）
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\check_layout.py
 
 # 数值表生成 + 反向校验（M0-02）：GDD 表格 → data/config/*.tres
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\gen_config_tres.py
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\m0_check_tables.py
+
+# M0-03 基线生成（GDD §8.2 Ex 向量 + golden S1/S2 + 500 随机样本 → tests/golden/s2_vectors.json）
+& 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\gen_s2_baseline.py
+
+# M0-03 向量重放（GDScript 内核 vs 基线，逐字段；headless）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' 
+  --headless --path code\godot_game --script res://tests/unit/test_s2_vectors.gd
 
 # 数据表运行时加载自检（M0-02，headless）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `

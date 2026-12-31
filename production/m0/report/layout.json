@@ -1,7 +1,7 @@
 {
   "checker": "m0_layout",
   "root": "C:\\Users\\13654\\Desktop\\织咒_项目成果_2026-12-25\\code\\godot_game",
-  "total": 6,
+  "total": 7,
   "failed": 0,
   "verdict": "PASS",
   "checks": [
@@ -17,7 +17,7 @@
       "name": "src/core/** 无 extends Node（纯 RefCounted）",
       "pass": true,
       "violations": [],
-      "scanned": 6
+      "scanned": 10
     },
     {
       "id": "L3",
@@ -40,6 +40,12 @@
     {
       "id": "L6",
       "name": "data/config 5 张数值表就位且脚本可解析（M0-02）",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "L7",
+      "name": "S1/S3/S2 内核 + ResolveFacade + 基线/测试就位（M0-03）",
       "pass": true,
       "violations": []
     }

@@ -104,6 +104,9 @@ def expect_map(data):
             "void_charge_mod_pct": s2["void_charge_mod_pct"],
             "overload_cooldown_mod_pct": s2["overload_cooldown_mod_pct"],
             "entropy_k": s2["entropy_k"],
+            "scale_caps": s1["scale_caps"],
+            "scale_codes": s1["scale_codes"],
+            "scale_mults_ppm": s1["scale_mults_ppm"],
         },
         "contrib_table": {
             "relation_ids": [r["code"] for r in s3["relations"]],

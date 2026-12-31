@@ -162,6 +162,22 @@
 | **度量口径** | wall-clock（s）、峰值 RSS（MB）、`enumDigest` 与报告 JSON 的 byte-equal、断言 `failed` 数、`partial` 标志、`CI_BUDGET_MS` 命中；缓存删后重建 digest 一致性。 |
 | **通过阈值** | `ENUM_MVP_11` **≤60 s**（8 核）、`5ATTR ≤4 min`、`V1W2 ≤6 min`、`6ATTR ≤12 min`、`sim ≤5 min`；内存 **≤512 MB**；1 vs 8 worker / 正反遍历序 `enumDigest` + 报告 JSON **byte-equal**（S14-A01/A11）；`failed == 0`；超 1.2× → 软门 S4 `CONCERNS`、超硬上限 → B-05 `FAIL(TIMEOUT)` 且 `partial = true`。**不达标时的处置顺序**：流式/手写插入排序 → 减断言矩阵投影 → C#/GDExtension 下沉内环 → 最后才考虑抽样（需用户批准，因抽样会削弱 H1 硬门）。 |
 
+### 6.4 回填结果（2026-12-31 · 实测）
+
+> 本节只把**实测结果**登记回本评审，阈值与处置顺序**一字未改**（阈值仍在 §6.1–§6.3 原文，决策记录在 `adr/ADR-004.md` §5.1，本评审 v1.2）。
+
+**判定口径**：只用 **release** 构建；尾延迟门按「**单套静置 + 3 轮多数**」，批量连跑批的数字不采信（`release_3r` 里 `spike2` 0/3 已查明为紧跟 spike4 满 CPU 连跑所致）。数据源：`production/spike_results/_p4_spike1`、`_p4_spike2`、`release_3r`。
+
+| Spike | 通过阈值（§6.1–6.3 原文） | 实测（release 中位） | 判定 |
+|---|---|---|---|
+| **① 池化 / UI / 事件预算 / 池上限 / S8 常驻** | 三条代理全 0；稳态内存 ≤1 MB/10 min；`S7.tick` ≤1.0 ms；控件树重建 0、数据层 ≤2 ms P95；G12 两项口径需 M0 截图确认 | `tick` p99 **0.272 / 0.356 / 0.599 ms**（3/3 PASS）；三条代理 **0/0/0**；内存外推 **0.0 MB/10 min**；`ui_tree_builds 1`、`ui_child_adds_after_build 0`、`ui_edit_p95` **0.001 ms**；**新增实测**：单 cast `fx 76 ≤96` / `sfx 34 ≤48` / 事件环 128 overflow 0、`acquire 180 == release 180 == shotsSpawned 180`、池满 4 成/4 拒、S9 三类上限 `spawnDeniedCount 3`、S8 常驻 **1792 B 声明**（editor 追踪 3354 B/run） | **过门**（G12 两项**未测**：需 M0 实机截图，仍挂在 T34 B-1） |
+| **② `world.query`（含引擎/渲染/Steam）** | 单次 p99 ≤0.2 ms、每帧 ≤18 次（≤3.6 ms）；升序 + alive-only 100%；Deck ≥60 fps；≤3 材质 / ≤1 全屏 pass；Steam 两特性 Win+Deck 各 1 次 | 受控复测 **3/3 PASS**：单次 p99 **CELLS 57 / CIRCLE 55 / GROUND_RING 111 / RAY 111 / RECT 71 µs**；18 次/帧 p99 **1.078 ms**；`order_violations 0`、`dead_leaks 0`；引擎钉 **4.7.2-stable** 已验 | **`query` 与引擎语义过门**；**渲染管线 / Deck / Steam 未测**（无环境，挂 B-4） |
+| **③ S14 穷举 60 s** | ≤60 s（8 核）、≤512 MB、1 vs 8 worker 与正反序 byte-equal、`failed == 0` | 真实枚举 **3/3 PASS**：4 套规模精确复现（`1,224,561 / 7,544,865 / 11,102,666 / 22,132,782`）、`digest e3ee3ff…8766` 与 Python 逐位同；8 worker **1.058 s** + 46 条保守可加 **9.6 s**（门 60 s）；峰值 RSS **71.4 MB**；1 vs 8 **43/43 PASS** | **过门** |
+
+**回填时新登记的口径缺口（C-20）**：§6.1「事件预算」按 GDD-S7 §3.6 的 `sfxEvent ≤ 48` 占位执行时发现与「每次命中都配音」的 3-hit 口径算不平——严格界 = `cast.start/finish/stun/cooldown.end`（4）+ 12 `spawn` + 36 命中 + 相激 6 = **58 > 48**。本轮按表内**可达模板 34** 过门，严格界单独记 `sfx_events_strict_bound`，已登记到 GDD-S7 附录 C 与 `s7_verify` GAPS，**待 design 裁定**（① 上界改 64；② 给 `sfx.shot.hit` 加 200 ms 合并闸）。
+
+**结论**：三项 Spike 的**实现侧阈值全部过门**，ADR-004 升 v1.2、V1–V6 全 `CLOSED`，阻塞项 **B-6 关闭**。剩余未测项都属外部依赖（M0 截图 / 渲染管线 / Steam / Deck），不属实现缺陷。
+
 ---
 
 ## 7. 需用户 / 主理人拍板事项

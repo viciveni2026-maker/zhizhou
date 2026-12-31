@@ -4,7 +4,7 @@
   "assertions": "X1–X6",
   "pass": 6,
   "fail": 0,
-  "elapsedSec": 43.4,
+  "elapsedSec": 31.1,
   "results": [
     {
       "id": "X1",
@@ -215,7 +215,7 @@
         "declaredOrder": 10,
         "codaBeforeChain": 11
       },
-      "elapsedSec": 41.4,
+      "elapsedSec": 29.0,
       "failures": []
     },
     {
@@ -322,8 +322,10 @@
     {
       "id": "C-15",
       "where": "GDD-S7 §4.3 逐值表 Ex10 行",
-      "issue": "该行为 7 段线，超 S1 `MAX_ELEMENT_RUNES=6`；DEF-05 后 Ex10 已改 6 爻线，S7 表未同步",
-      "handling": "验证用 6 爻线复算（期望 99/123/123/247/247/712），未改上游文档"
+      "issue": "该行为 7 段线，超 S1 `MAX_ELEMENT_RUNES=6`；DEF-05 后 S1 上限 6，该行不可构造",
+      "handling": "验证用 6 爻线 `木1 火1 土1 金2 水2 虚3` 复算（期望 99/123/123/247/247/712）",
+      "status": "closed-2026-12-31",
+      "closedIn": "GDD-S7 v0.3 §4.3（Ex10 行已换 6 爻线并写全中间量）"
     },
     {
       "id": "C-16",
@@ -336,7 +338,15 @@
       "where": "GDD-S7 §4.6.1–4.6.5 家族效果",
       "issue": "BURN/SLOW/WARD/BLIND/KNOCKBACK/域 tick 的具体落地与 `applyHit` debuff 未在参考实现内",
       "handling": "参考实现只落「通道骨架 + 命中计数 + 逆燃池」，X1–X6 判据不依赖这些数值；交 S14 锚点表"
+    },
+    {
+      "id": "C-19",
+      "where": "GDD-S7 §4.4 修饰链",
+      "issue": "字面 `3^k` / `400^k` 与 `SPLIT_STACK_MAX_SHOTS 9` 的截断不自洽（k ≥ 3 时链与发数不同步）",
+      "handling": "实现取 `kEff = min(kSplit, 2)` 后再叠乘 → `chainPpm ∈ {1000,400,160}`、`shotsTotal ∈ {1,3,9}`",
+      "status": "closed-2026-12-31",
+      "closedIn": "GDD-S7 v0.3 §3.9（新增 `SPLIT_STACK_MAX_COUNT=2`）+ §4.4（`kEff` 两段式）"
     }
   ],
-  "timestamp": "2026-12-31T12:36:56"
+  "timestamp": "2026-12-31T12:53:12"
 }

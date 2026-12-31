@@ -1,0 +1,190 @@
+{
+  "system": "S14",
+  "assertion": "A12 只读护栏",
+  "pass": 5,
+  "fail": 0,
+  "timestamp": "2026-12-31T12:49:00",
+  "results": [
+    {
+      "id": "L1",
+      "name": "upstreamHash 运行前后不变",
+      "pass": true,
+      "s14Vectors": 40,
+      "s7CastRuns": 4,
+      "changed": [],
+      "hash": {
+        "s1_validate.py": "4b2641d284fd508e77cb75054b626e4d1e05f1ec1184f3c81137542724cf28ab",
+        "s2_resolve.py": "2a8a93d2e14aad4441fa4d10742ebb4231b03fff450dd23ecb68c173df889709",
+        "s4_segments.py": "eb1f200426a1de6104427934240dd8bd363eab4b3815f4e7df402472c76c4db4",
+        "s5_registry.py": "2b8f5a2a43a576ba4ce51ff20a26cede6aedfa2991e2430ac939c5ff92aaaa7f",
+        "s5_formview.py": "c7cbb7661b851541a07f47774858994eb96b00a514ffae63e5331b080d78aa90",
+        "s6_editor.py": "63cf9a7041b6a7bc944d51b539db01dd9f85af625dfa4ac45d7af19c585af652",
+        "s7_cast.py": "f238784ec26b975365478619ec1b3b3850fee2005b4fc37acf0edeafe14e788c",
+        "s8_verify.py": "6535685ac6a5daac8ed5ad466a4912c89d54f7dbb8dfcb7b0ecf5ac3d3336c95"
+      },
+      "digest": "9e66b617301e7d79825fcc01cb0076278124ad41f862ed1ca704f9b73ae4315a"
+    },
+    {
+      "id": "L2",
+      "name": "调用白名单（判定层只 import façade 纯函数模块）",
+      "pass": true,
+      "imports": {
+        "s1_validate": [
+          "__future__",
+          "pathlib",
+          "s2_resolve",
+          "sys"
+        ],
+        "s2_resolve": [
+          "__future__",
+          "pathlib",
+          "s5_registry",
+          "sys"
+        ],
+        "s4_segments": [
+          "__future__",
+          "pathlib",
+          "s1_validate",
+          "s2_resolve",
+          "s5_registry",
+          "sys"
+        ],
+        "s5_registry": [
+          "__future__",
+          "collections"
+        ],
+        "s5_formview": [
+          "__future__",
+          "pathlib",
+          "s2_resolve",
+          "s5_registry",
+          "sys"
+        ],
+        "s6_editor": [
+          "__future__",
+          "copy",
+          "pathlib",
+          "s1_validate",
+          "s2_resolve",
+          "s5_formview",
+          "s8_verify",
+          "sys"
+        ],
+        "s7_cast": [
+          "__future__",
+          "pathlib",
+          "s2_resolve",
+          "s4_segments",
+          "s5_registry",
+          "s8_verify",
+          "sys"
+        ],
+        "s8_verify": [
+          "__future__",
+          "argparse",
+          "itertools",
+          "json",
+          "math",
+          "pathlib",
+          "random",
+          "s2_resolve",
+          "sys"
+        ],
+        "s14_judge": [
+          "__future__"
+        ]
+      },
+      "violations": []
+    },
+    {
+      "id": "L3",
+      "name": "写句柄白名单（判定函数体 0 个；报告只由 main 落盘；校验器路径白名单）",
+      "pass": true,
+      "judgeBadWriteCalls": [],
+      "judgeReportWrites": [
+        {
+          "module": "s8_verify",
+          "func": "main",
+          "call": "write_text",
+          "line": 596
+        }
+      ],
+      "verifyViolations": [],
+      "verifyScan": [
+        {
+          "file": "s2_verify.py",
+          "line": 401,
+          "args": [],
+          "isWrite": false,
+          "status": "dynamic"
+        },
+        {
+          "file": "s3_verify.py",
+          "line": 270,
+          "args": [],
+          "isWrite": false,
+          "status": "dynamic"
+        },
+        {
+          "file": "s5_verify.py",
+          "line": 709,
+          "args": [],
+          "isWrite": false,
+          "status": "dynamic"
+        },
+        {
+          "file": "s6_verify.py",
+          "line": 414,
+          "args": [],
+          "isWrite": false,
+          "status": "dynamic"
+        },
+        {
+          "file": "s7_verify.py",
+          "line": 604,
+          "args": [
+            "w"
+          ],
+          "isWrite": true,
+          "status": "dynamic"
+        },
+        {
+          "file": "s8_verify.py",
+          "line": 596,
+          "args": [],
+          "isWrite": false,
+          "status": "dynamic"
+        },
+        {
+          "file": "a12_lint.py",
+          "line": 244,
+          "args": [
+            "w"
+          ],
+          "isWrite": true,
+          "status": "dynamic"
+        }
+      ],
+      "seenCount": 1
+    },
+    {
+      "id": "L4",
+      "name": "notes[] 三条锚点注在且文本未被改写（I12）",
+      "pass": true,
+      "ids": [
+        "anchor.purepan",
+        "anchor.cn7nine",
+        "anchor.fullvoidcd"
+      ],
+      "empty": [],
+      "factsPreserved": true
+    },
+    {
+      "id": "L5",
+      "name": "S14 源码无裸阈值字面量 + S6/S7 不引用禁用符号（I11）",
+      "pass": true,
+      "forbiddenTokenRefs": [],
+      "rawCompareConstants": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "system": "S14",
+  "assertion": "A11 确定性",
+  "pass": 4,
+  "fail": 0,
+  "elapsedSec": 1.8,
+  "timestamp": "2026-12-31T12:49:43",
+  "results": [
+    {
+      "id": "S1",
+      "name": "两次完整运行 byte-equal（assertSig / anchors / 报告 JSON）",
+      "pass": true,
+      "sig": "c40b0d9cbbeb4ab4aa0b1fc06e840d58f59d076230de106597b3dccb22b2d612",
+      "n": 1500,
+      "vectors": [
+        40,
+        0
+      ],
+      "byteEqual": true
+    },
+    {
+      "id": "S2",
+      "name": "worker 1 vs 8（8 线程）聚合 digest 相等",
+      "pass": true,
+      "n": 300,
+      "serialDigest": "72e81550ab5928435c5dcf6b2ae9d7193013c6a7489aa0605b7e43e2c9675fe7",
+      "parallelDigest": "72e81550ab5928435c5dcf6b2ae9d7193013c6a7489aa0605b7e43e2c9675fe7"
+    },
+    {
+      "id": "S3",
+      "name": "属性遍历正序 vs 反序（顺序无关聚合）相等",
+      "pass": true,
+      "n": 400,
+      "forwardDigest": "0efa0363329cc1e1947043a0fb45f0fdbc3d1c7aaf1cd7a1952780d3b3d189c5",
+      "backwardDigest": "0efa0363329cc1e1947043a0fb45f0fdbc3d1c7aaf1cd7a1952780d3b3d189c5"
+    },
+    {
+      "id": "S4",
+      "name": "采样种子变 → 仅基线指标变，结论不变量不变",
+      "pass": true,
+      "seed1": {
+        "empty": 0,
+        "eTotalSum": 453590,
+        "states": [
+          "DUAL_MAIN",
+          "PAN",
+          "SINGLE_MAIN",
+          "VOID_MAIN",
+          "VOID_ONLY"
+        ]
+      },
+      "seed2": {
+        "empty": 0,
+        "eTotalSum": 465230,
+        "states": [
+          "DUAL_MAIN",
+          "PAN",
+          "SINGLE_MAIN",
+          "VOID_MAIN",
+          "VOID_ONLY"
+        ]
+      },
+      "metricsDiffer": true,
+      "invariantsSame": true
+    }
+  ]
+}

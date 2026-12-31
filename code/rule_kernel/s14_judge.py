@@ -36,6 +36,42 @@ FAMILIES = [                             # (family, familyPpm)  6 行（[初始�
 JUDGMENT_MAIN_STATES = {"SINGLE_MAIN", "DUAL_MAIN", "VOID_MAIN", "PAN"}
 NON_INCLUDED_MAIN_STATES = {"PURE_PAN", "PERFECT", "VOID_ONLY"}
 
+# ── §3.4 ③ 三条固定锚点注（notes[]，逐条落盘，I12 / S14-A12 文本校验） ──
+# 文本**只读自 GDD-S14 §3.4**，S14 不产数值、不改 CN-002 读表注。
+REPORT_NOTES = [
+    {
+        "id": "anchor.purepan",
+        "text": ("PURE_PAN（纯泛）锚点行：MVP 集 0 命中（1,224,561 条）；"
+                 "1.0 权重 2 集 990 例（11,102,666 条）。S6 保留实现 + 夹具 S6-A18；"
+                 "S14 不改 CN-002 读表注；本表记 1 行（回归行，不入判定）"),
+        "landing": "quant.exceptionRows[PURE_PAN] + 本注",
+    },
+    {
+        "id": "anchor.cn7nine",
+        "text": ("CN-002 §7 的 14 组示例，MVP 编辑器只能逐字复现 9 组；"
+                 "S14 读例只读这 9 组；规则层以 S2 §8.2 全 21 行为准"),
+        "landing": "notes[] + §4.2 注",
+    },
+    {
+        "id": "anchor.fullvoidcd",
+        "text": ("全虚冷却随 totalCost 变、不固定：[虚3][虚3][虚2][虚1]（totalCost 9）→ 1575；"
+                 "[虚3]×4（totalCost 12）→ 2700（finalCooldownMs 属 S2，S14 只读，不产冷却）"),
+        "landing": "notes[] + §3.2 例外行",
+    },
+]
+NOTE_IDS = tuple(n["id"] for n in REPORT_NOTES)
+
+
+def report_scaffold() -> dict:
+    """报告骨架：notes[] 三条固定注 + 锚点表 + 空覆盖（S14 只写覆盖与报告）。"""
+    return {
+        "schemaVersion": 1,
+        "notes": [dict(n) for n in REPORT_NOTES],
+        "anchors": build_anchor_table(),
+        "overrides": {},
+        "assertions": [],
+    }
+
 
 def tdiv(a: int, b: int) -> int:
     """截断除法（对齐 GDScript `int / int`：-7/2 == -3）。"""
@@ -343,6 +379,13 @@ def run_vectors() -> tuple[int, int]:
 
     # V10 · int64 界（B-10）：最大锚 × 最大 denSum 不溢出
     check("V10 A×denSum 上界", 14_400_000 * 12 * 1_000_000 <= 2**63 - 1, True)
+
+    # V11 · notes[] 三条固定锚点注在（I12 / S14-A12）
+    scaffold = report_scaffold()
+    check("V11 notes 三条", [n["id"] for n in scaffold["notes"]],
+          ["anchor.purepan", "anchor.cn7nine", "anchor.fullvoidcd"])
+    check("V11 notes 无空串", all(n["text"].strip() for n in scaffold["notes"]), True)
+    check("V11 notes 落点非空", all(n["landing"].strip() for n in scaffold["notes"]), True)
 
     for ok, name, actual, expected in results:
         mark = "PASS" if ok else "FAIL"

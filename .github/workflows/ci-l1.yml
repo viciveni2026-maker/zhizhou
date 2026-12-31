@@ -39,7 +39,7 @@ jobs:
       - name: 规则内核 86/86 GDD 夹具
         run: python code/rule_kernel/run_golden.py
 
-      - name: S14 判定核心 37 向量
+      - name: S14 判定核心 40 向量
         run: python code/rule_kernel/s14_judge.py
 
       # 全量枚举：4 套规模 + MVP 全量 digest（单线程约 6–11 s）
@@ -126,6 +126,33 @@ jobs:
         with:
           name: s7-verify-report
           path: production/s7_results/s7_verify.json
+          if-no-files-found: warn
+
+      # A12 只读静态 lint：L1 upstreamHash 不变 / L2 调用白名单 / L3 写句柄 /
+      # L4 notes[] 三条锚点注（I12）/ L5 S14 无裸阈值 + S6·S7 不引用定义处符号（I11）
+      # 约 4 s；有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S14-A12 只读静态 lint（L1–L5）
+        run: python code/rule_kernel/a12_lint.py --json production/s14_results/a12_lint.json
+
+      - name: 上传 A12 lint 报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a12-lint-report
+          path: production/s14_results/a12_lint.json
+          if-no-files-found: warn
+
+      # A11 确定性：两次完整运行 byte-equal / worker 1v8 / 正反遍历 / 采样种子隔离
+      # 约 2 s；有 FAIL 则 exit 1
+      - name: S14-A11 确定性 byte-equal（4 项）
+        run: python code/rule_kernel/a11_determinism.py --json production/s14_results/a11_determinism.json
+
+      - name: 上传 A11 确定性报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11-determinism-report
+          path: production/s14_results/a11_determinism.json
           if-no-files-found: warn
 
       - name: 上传 S5 判定报告

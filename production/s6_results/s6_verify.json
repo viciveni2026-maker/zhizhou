@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "code/rule_kernel/s6_verify.py",
+  "counts": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "items": [
+    {
+      "case": "X1",
+      "check": "1,000 步随机合法 / 非法 op → I5（被拒不改 tokens 且 S2 +0）/ I6（tokenSig ⇔ tokens 双射）/ I8（UNDO 回 tokenSigBefore）/ undo ≤ 32",
+      "status": "PASS",
+      "detail": "违反 {'I5': 0, 'I5_s2': 0, 'I6': 0, 'I8': 0, 'undoDepth': 0, 'sigPair': 0}｜样例 []｜sig 空间 255",
+      "data": {
+        "violations": {
+          "I5": 0,
+          "I5_s2": 0,
+          "I6": 0,
+          "I8": 0,
+          "undoDepth": 0,
+          "sigPair": 0
+        },
+        "sigs": 255
+      }
+    },
+    {
+      "case": "X2",
+      "check": "缓存无脏读：40 个 READY 态快照 vs 「同参新 state 重放同一 op 序列」（从零重建，含 `before` 链）逐字段相等（排除 `fromCache` / `ms`）",
+      "status": "PASS",
+      "detail": "不等 0 例：[]",
+      "data": {
+        "checked": 40,
+        "mismatch": 0
+      }
+    },
+    {
+      "case": "X3",
+      "check": "800 步调用计数：被拒 op → `adjacencyOf/compileSegments/resolveRatio/resolveFormView` 各 +0；被接受 op → 每步各 ≤1 次、`validateLine` 恰 1 次；缓存命中 → S2 +0（合法）",
+      "status": "PASS",
+      "detail": "违反 0 例｜接受链不齐 0｜>1 次 0｜S1 次数异常 0｜缓存命中（S2 +0）22 次｜样例 []",
+      "data": {
+        "violations": {
+          "rejectedOthers": 0,
+          "acceptedMissing": 0,
+          "multiCall": 0,
+          "cacheS2": 22,
+          "nonEditS1": 0,
+          "dropped": 29
+        }
+      }
+    },
+    {
+      "case": "X4",
+      "check": "`placeWarnings` 分区完整性：8 码任意子集 × 属性组合（48,361 组）→ `banner ∪ ringMarks ∪ rowTags ∪ overflow ∪ info` 覆盖全量；`|banner| ≤ 1`、`|ringMarks| ≤ 2`、每属性 `rowTags ≤ 1`",
+      "status": "PASS",
+      "detail": "违反 {'cover': 0, 'banner': 0, 'ring': 0, 'row': 0, 'order': 0}",
+      "data": {
+        "violations": {
+          "cover": 0,
+          "banner": 0,
+          "ring": 0,
+          "row": 0,
+          "order": 0
+        },
+        "combos": 48361
+      }
+    },
+    {
+      "case": "X5",
+      "check": "100,000 次随机 op 的 `PreviewView` 重建：P50 ≤ 16 ms / P99 ≤ 33 ms（数据层目标 ≤ 2 ms）",
+      "status": "PASS",
+      "detail": "P50 0.048 ms｜P99 0.423 ms｜max 1.212 ms｜数据层 ≤2 ms：是｜最慢单 op 1.2 ms（#57289 UNDO，6 token）",
+      "data": {
+        "p50": 0.0481,
+        "p99": 0.4232,
+        "max": 1.2118,
+        "slowest": {
+          "ms": 1.212,
+          "idx": 57289,
+          "op": "UNDO",
+          "tokens": 6
+        }
+      }
+    },
+    {
+      "case": "X6",
+      "check": "14 键 × 2 locale × args 域（`gap 0..99`、`n 0..30`、`cap 12`、`totalCost 0..12` × `元素 0..12` × `修饰 0..3`）→ 无残留 `{}`、无超长（zh ≤ 22 / en ≤ 52）、无空串、无禁用词",
+      "status": "PASS",
+      "detail": "违反 {'residual': 0, 'lenZh': 0, 'lenEn': 0, 'empty': 0, 'banned': 0, 'argc': 0, 'count': 0}｜样例 []",
+      "data": {
+        "violations": {
+          "residual": 0,
+          "lenZh": 0,
+          "lenEn": 0,
+          "empty": 0,
+          "banned": 0,
+          "argc": 0,
+          "count": 0
+        }
+      }
+    }
+  ]
+}

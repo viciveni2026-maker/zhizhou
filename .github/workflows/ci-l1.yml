@@ -99,6 +99,20 @@ jobs:
           path: production/s8_results/s8_verify.json
           if-no-files-found: warn
 
+      # S6 六条穷举断言（GDD-S6 §8.4 X1–X6）：X1 1000 步随机 op 不变量、X2 缓存无脏读（重放口径）、
+      # X3 调用计数、X4 placeWarnings 48,361 组、X5 10 万次 perf、X6 14 键 × 2 locale 文本 lint；约 20 s
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S6 六条穷举断言（X1–X6，织台编辑器）
+        run: python code/rule_kernel/s6_verify.py --json production/s6_results/s6_verify.json
+
+      - name: 上传 S6 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s6-verify-report
+          path: production/s6_results/s6_verify.json
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

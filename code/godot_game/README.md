@@ -15,6 +15,7 @@
 - 主场景：`res://scenes/boot.tscn`
 - `src/core/**` 与 `src/tools/**`：**必须纯 `RefCounted`**，禁 `extends Node*`（`tools/check_layout.py` 会卡）
 - 阈值 / 系数只许出现在 `data/config/*.tres` 与 `src/core/const.gd`；UI / combat 层禁裸字面量
+- **空目录必须放 `.gitkeep`**：`check_layout.py` 的 L1 按目录树判 PASS，而 git 不追踪空目录 —— 本地看着齐、CI checkout 后缺目录就红（2026-12-31 已在 CI 上踩过一次）
 
 ## 常用命令
 

@@ -896,8 +896,9 @@ onLayerStart(S):
  7  if scope == MVP:
  8      R.expandedLaws = R.picked                                    # 0 或 [LAW_FIRE]
  9  else:
-10      R.expandedLaws = [l for l in LAW_STACK_ORDER if l in R.picked] + (R.fullHex ? LAW_STACK_ORDER : [])
-11      R.expandedLaws = dedup(R.expandedLaws)                      # 全逆 与 picked 同时出现时只留一份
+10      R.expandedLaws = R.fullHex ? LAW_STACK_ORDER : [l for l in LAW_STACK_ORDER if l in R.picked]
+11      # 单一分支（2026-12-31 修 C-9）：fullHex → 全 5 条；否则 → picked 的**保序子序列**。
+12      # 两分支互斥，**不再拼接 + dedup**（原写法会得到 [picked…, ORDER…]，违反 §4.2.3「保序」）
 12  R.lawCount = len(R.expandedLaws)
 13  R.N = readTraceVoidArg2(resolved)                                # 只读 S5 trace.void.args[2]；无则 null
 14  R.sameAttrCount = null                                           # 仅测试夹具注入（S8 不自己算）
@@ -907,7 +908,8 @@ onLayerStart(S):
 18  return R
 ```
 
-- **第 10 行**：`FULL_HEX`（`picked == [FULL_HEX]`）→ `expandedLaws = LAW_STACK_ORDER`（5 条）；若 1.0 里 `picked` 同时含 `FULL_HEX` 与别的 → `dedup` 后仍 5 条。
+- **第 10 行（C-9 已修）**：`FULL_HEX` → `expandedLaws = LAW_STACK_ORDER`（全 5 条）；否则 → `picked` 在 `LAW_STACK_ORDER` 中的**保序子序列**（与 §4.2.3 逐字一致）。`fullHex` 与「非空 picked」在语义上互斥（`picked == [FULL_HEX]` 时保序筛选会得空集，故必须分两支而非拼接）。
+- **原写法（拼接 + `dedup`）废止**：`picked` 非空且 `fullHex` 时会得到 `[picked…, ORDER…]`，实测 52 组组合违反 X5 的「保序」判据（`s8_verify.py` 参考实现一直取 §4.2.3）。
 - **第 13 行**：`N` 来自 S5 的 `trace.void` args（**不重算**）；没有该行（非虚显）→ `null`。
 - **`sameAttrCount`**：S2 不导出「同显基础数」→ S8 **不自己算**（S8-A01）；断言时由 S14/测试夹具注入（`null` 时跳过第 16 行）。
 
@@ -1201,6 +1203,7 @@ snapshot = {
 |---|---|---|
 | **v0.2** | 2026-12-24 | **用户 2026-12-24 九项裁定的口径回写（不改规则 / 数值 / 断言 / 用例）**：① **关闭附录 C 的 C-2 / C-6 / C-7** —— C-2 → S14 v0.2 §3.4 锚点注 ③ `anchor.fullvoidcd` 已落（全虚 `finalCooldownMs` 随 `totalCost`：9 念 1575 / 12 念 2700）；C-6 → S9 v0.1 定 `DISTORT_SELF_DMG_BASIS = MAX_HP_PCT` + `DISTORT_SELF_DMG_LETHAL = false` + 护体先吸收，CN-002 v2.5 §4.4 已回写；C-7 → CN-002 v2.5 §4.4 已写「Boss 房清空也 −12」+「`RUN_END` 后无 `LAYER_START`」，且局结构按读法 A（3 层 ×〔4 房 + 独立 Boss 房〕）；② §4.4 失真执行表 `SELF_HURT` 行、§4.4.7 1.0 失真表 `SELF_HURT` 行、§8.3 第 11 项三处「基数未定」→ **已定**；③ 上游版本对齐 **CN-002 v2.5 / S9 v0.1 / S14 v0.2 / ART-001 v0.9**，并把 §4.4 的「玩家生命回复（清房 5% / 层起 20%）与 熵泄（−12 / −20）分开写清」按 CN-002 v2.5 标为两套独立通道；④ `S8_KEY_SET` 4 键、16 断言、18 用例、11 占位、5 穷举均不变 |
 | **v0.3** | 2026-12-31 | **只登记不改规则 / 数值 / 断言 / 用例**：`code/rule_kernel/s8_verify.py` 把 §8.4 X1–X5 全部落成可跑的真断言（X1 22 万线取 S2 的 `entropyDelta`/`chargeModPct`；X2 10 万步混合事件状态机；X3 12 万点因子统计；X4 `virtualSeedFor` + 夹具逐值；X5 可达组合 459 组 + 22 万线反向核对），副产物登记两条口径缺口：**C-9**（§5.8 伪代码 `picked + ORDER` 写法会破坏 §4.2.3 的保序，实现取 §4.2.3）、**C-10**（X5 的 `fullHex ⇔ lawCount==5` 只在可达域成立）；§8.4 X5 后加口径注 |
+| **v0.3.1** | 2026-12-31 | **D4① 授权回修（只改文字/伪代码，不动规则 / 数值 / 断言 / 用例）**：① **关闭附录 C 的 C-9** —— §5.8 第 10–11 行 `expandedLaws` 由「`[l for l in ORDER if l in picked]` + `(fullHex ? ORDER : [])` 再 `dedup`」改为**单一分支** `fullHex ? LAW_STACK_ORDER : [l for l in LAW_STACK_ORDER if l in picked]`，与 §4.2.3（保序子序列 / `fullHex → ORDER`）逐字一致；原写法在 `picked` 非空且 `fullHex` 时得 `[picked…, ORDER…]`，实测 52 组组合违反 X5 保序判据（`s8_verify.py` 参考实现一直取 §4.2.3）；② §5.8 后的两条说明同步改写（原「第 10 行 / `dedup` 后仍 5 条」表述作废，新增「拼接 + `dedup` 废止」条）；③ 不改任何常量、断言与用例 |
 | **v0.1.1** | 2026-12-23 | **跟随 T25 回修（不改规则 / 数值 / 用例）**：① **S8-A12** 的 VO 例改为「内部复算 `N = 11` 成立，但按 S2 v0.5 R-14 的 `trace.void.args[2] == "—"` 断言」；§3 上游对齐表的 `N` 行与 §4.1 夹具表 VO 行同步加注；② **附录 C 关闭 4 条**：C-1（S5 v0.3 改 4 处并关 S5 C-4）、C-3（S2 v0.5 新增 `V1_AVAILABLE_LAWS`）、C-5（S4 v0.3 `MOD_QUENCH.params = {entropyRelief: 20}` + `QUENCH_STACK_CAP = 3`）、C-8（S2 v0.5 `ext.virtualSeed` 注改 per-line / 0 = 中性）；C-7 标「已登记到 CN-002 v2.4 §4.4」；③ 附录 D 注：S6 v0.2 的 `formatSec` 已改为同式（与 S7 `formatSec7` 同串）→ 两侧 `{0}` 可互换；④ 上游版本对齐（CN-002 v2.4 / S2 v0.5 / S4 v0.3 / S5 v0.3 / S6 v0.2 / S7 v0.2） |
 | **v0.1** | 2026-12-23 | **首版**（T24）：§1 职责边界与入参三对（R1–R3）· §2 目标与体验映射（P1–P6 / 6 目标 / MVP·1.0 分层 / 口径与禁用词）· §3 数据契约（`RunState` / `EntropyState` / `DistortState` / `VoidLawRuntime` / `VoidEvent` / 上游对齐表 / `fxEvent`·`sfxEvent` / 枚举 / 常量表）· §4 规则（虚显与 N 只读 §4.1 · 逆法栈（1.0）与叠加 §4.2 · 熵累计·泄熵·归零 §4.3 · 失真 §4.4 · `distortInRuns` §4.5 · 虚性种子算法 §4.6 · 镇 §4.7 · 事件与反馈 §4.8 · 状态机 §4.9 · 可访问性 §4.10）· §5 算法（`beginRun`·`virtualSeedFor`·`mix32`·`virtualFactorPpm`·`onEntropyAdd`·`distort`·`distortInRuns`·`onRoomClear`/`onLayerStart`·`buildLawRuntime`·`onOverload`/`replay`·`serializeRun`）· §6 边界 B-01..B-19 · §7 接口（输入/输出/不变量 I1–I12/性能/与上游下游接口/调用时序）· §8 验收（**16 断言** + **18 用例** + **11 占位** + **5 穷举** + 文本 lint）· 附录 B（CN-002 对照 15 行 + D-1..D-9）· 附录 C 缺口 C-1..C-8 · 附录 D `S8_KEY_SET` 4 键 |
 
@@ -1254,7 +1257,7 @@ snapshot = {
 | **C-6** | **失真 自伤的「基数」与吸收**：CN-002 §4.4「自伤 15%」/§13.1「自伤 8%」未说基数（最大生命 vs 当前生命），也没说 护体 / 无敌帧 是否吸收 | CN-002 §4.4 / §13.1；GDD-S7 §4.10（`overloadStunMs` 的硬直，与自伤无关） | 8% 的绝对点数差数倍；能不能被护体吃掉决定「崩解」的强度 | **〔v0.2：S9 v0.1 定 `DISTORT_SELF_DMG_BASIS = MAX_HP_PCT` / `DISTORT_SELF_DMG_LETHAL = false` / 护体先吸收（`want = max(1, hpMax × amountPct div 100)`、`newHp = max(1, hp − want)`），CN-002 v2.5 §4.4 已回写「基数 = 最大生命、不致死、护体先吸收、结算归 S9」→ 关闭〕** S8 **只传百分比**（`DISTORT_TRIGGER.amount = 8 / 15`，`ms 0`），**不传点数**；`IFRAME_MS = 0`、无恢复道具（CN-002 v2.5 / S9 v0.1），故无敌帧不参与吸收 | 已关闭（S9 v0.1 + CN-002 v2.5）；S8 不碰 HP |
 | **C-7** | **Boss 房 / 层末房 的泄熵归属**：CN-002 §4.4「每清 1 间房 −12」未说 Boss 房算不算；也未说「层 3 Boss 结束后是否还有 `LAYER_START`」 | CN-002 §4.4 / §3.2（每层 3–4 房 · 末房 Boss） | 每局差 12–36 点熵（≈ 1 次自伤的 1/3） | **〔v0.2：CN-002 v2.5 §4.4 已写「Boss 房清空也按 −12」+「`RUN_END` 后不再有 `LAYER_START`」，§3.2 / §16.1 已定局结构读法 A（3 层 ×〔4 普通房 + 独立 Boss 房〕、层 6.0 min、整局 ≈ 18 min）→ 关闭〕** S8 定：**Boss 房清空 也按 −12**（统一；S10 调 `onRoomClear`）；**`RUN_END` 后不再 `LAYER_START`**（`RUN_END` 冻结，§4.9） | 已关闭（CN-002 v2.5 + S10 读法 A）；非阻塞 |
 | **C-8** | **`virtualSeed` 的 0 语义与派生归属未写**：S2 §3.6 只注「由 run seed 派生（S12/S8 给；无则 0）」；`0` 在 S7 是「中性」（S7 §4.7.4），但「谁能派生」「派生值能不能为 0」「每线几支」没写 | GDD-S2 §3.6；GDD-S7 §4.7.4；CN-002 §9.5 | 若 S12 自己派生一套 → 与 S8 的不同 → 篆码与实战不一致（玩家分享的线 打出不同伤害） | **〔v0.1.1：S2 v0.5 已改 §3.6 `ext.virtualSeed` 注（per-line；派生 = GDD-S8 §4.6.1；0 = 中性）→ 关闭〕** S8 定：**S8 是唯一派生源**；**每线一支**（A/B 两盐）；**派生值不落 0**（`v == 0 → 1`）；**`0` 只表示中性**（`runSeed == 0` 的夹具模式）；`seed` 与 `segIdx` 的因子算法 = §4.6.2 | 建议 **S2 §3.6 注** 改 1 句「per-line；派生 = GDD-S8 §4.6.1（S8 唯一）；0 = 中性」；**S12** 只编码不派生 |
-| **C-9** | **§5.8 伪代码的 `expandedLaws` 写法与 §4.2.3 冲突**：§4.2.3 要求 `expandedLaws` = `[l in LAW_STACK_ORDER : l ∈ picked]`（保序子序列）、`FULL_HEX` 展开为全 5 条；§5.8 第 10–11 行写 `[l for l in ORDER if l in picked] + (fullHex ? ORDER : [])` 再 `dedup` → `picked` 非空且 `fullHex` 时得到 `[picked…, ORDER…]`，**不是保序子序列**（实测 52 组组合违反 X5 的「保序」判据） | GDD-S8 §4.2.3 vs §5.8 第 10–11 行 | 若照伪代码实现，`expandedLaws` 顺序会与 §3.4 `VoidLawRuntime` / §4.2.4 的叠加表相反 → S7 帧内执行序错 | **待裁定**：`s8_verify.py` 的参考实现取 **§4.2.3**（`fullHex → ORDER`；否则保序筛选），X5 判据按保序核；建议 §5.8 伪代码改写为单一分支 | **S8 §5.8 伪代码回修改写**（作者自持） |
+| **C-9** | **§5.8 伪代码的 `expandedLaws` 写法与 §4.2.3 冲突**：§4.2.3 要求 `expandedLaws` = `[l in LAW_STACK_ORDER : l ∈ picked]`（保序子序列）、`FULL_HEX` 展开为全 5 条；§5.8 第 10–11 行写 `[l for l in ORDER if l in picked] + (fullHex ? ORDER : [])` 再 `dedup` → `picked` 非空且 `fullHex` 时得到 `[picked…, ORDER…]`，**不是保序子序列**（实测 52 组组合违反 X5 的「保序」判据） | GDD-S8 §4.2.3 vs §5.8 第 10–11 行 | 若照伪代码实现，`expandedLaws` 顺序会与 §3.4 `VoidLawRuntime` / §4.2.4 的叠加表相反 → S7 帧内执行序错 | **已修（2026-12-31，D4① 授权）**：`s8_verify.py` 的参考实现取 **§4.2.3**（`fullHex → ORDER`；否则保序筛选），X5 判据按保序核；§5.8 伪代码已改写为单一分支 | **`CLOSED`（S8 §5.8 已回修）** |
 | **C-10** | **X5 的 `fullHex ⇔ lawCount == 5` 在纯组合域不成立**：组合域含「`picked` 5 条 × `fullHex == false`」的构造，按 X5 自身判据必失败；但这些构造在可达域（`n≤6`、`W≤12` 的 220,014 条真实线）**实测 0 例** | GDD-S8 §8.4 X5 | 若把 `⇔` 当成无条件断言，等价的组合穷举必然红（1775 组不可达组合里有 2 组触发） | 已在 §8.4 X5 后加口径注；`s8_verify.py` 的 X5b 只跑**可达组合**（459 组），另用 X5a 在 22 万真实线上跑反向 `lawCount == 5 ⇒ fullHex`（0 反例） | **不改断言，只加注**（可达域内 `⇔` 仍成立） |
 
 ---

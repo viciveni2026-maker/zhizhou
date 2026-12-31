@@ -566,7 +566,7 @@ def x5_combinations(rep: Report):
                    f"栈序保序、`fullHex ⇔ lawCount==5`、`picked==[] && visVoid → lawNotPresent`",
             "PASS" if ok else "FAIL",
             f"违反 {viol}｜注：`⇔` 只在可达组合上成立（fullHex 的前提是同显=5 且 N≥5），"
-            f"取 S8 §4.2.3 的栈序实现（§5.8 伪代码在 fullHex 时会把 picked 排到栈序前面，见 DEF-S8-02）",
+            f"取 S8 §4.2.3 的栈序实现（§5.8 伪代码已于 2026-12-31 改为单一分支，与 §4.2.3 逐字一致；此前版本在 fullHex 时会把 picked 排到栈序前面，见 C-9 / DEF-S8-02）",
             {"violations": viol, "combos": combos, "skipped": skipped})
 
 

@@ -203,7 +203,8 @@ included(cast) ⇔ modifierCost == 0 && mainState ∉ {PURE_PAN, PERFECT, VOID_O
 deviation ⇔ 5 × abs(numSum − A × denSum) > A × denSum       // 用 int64；相等（恰 20.0%）属带内 → 通过
 ```
 
-  `deviationPpm` 仅用于**显示**：`((numSum × 1000 div denSum) − A) × 1000 div A`（`denSum > 0` 守卫，B-09）。`ANCHOR_TOL_PPM = 200`（±20%，**规则字面，不是占位**）。
+  `deviationPpm` 仅用于**显示**：先 `mean = numSum div denSum`（单位 µSU/点，与 `A = familyAnchorMicroSU` 同量纲），再 `(mean − A) × 1000 div A`（`denSum > 0` 守卫，B-09）。`ANCHOR_TOL_PPM = 200`（±20%，**规则字面，不是占位**）。
+  **〔2026-12-31 修正 DEF-01〕** 原写法 `((numSum × 1000 div denSum) − A) × 1000 div A` 多乘了一次 `1000`（`numSum` 已是 µSU = mSU×1000），与 `numSum` / `A` 的量纲不自洽；**只改显示式，判定式 `5·abs(numSum − A·denSum)` 一字未动**（实现自 2026-12-30 起即取 `(mean − A)×1000 div A`）。
 
 - `QuantAnchor` 字段 schema：
 
@@ -682,7 +683,7 @@ fn checkAnchor(rows) -> AnchorRow[]:
     A = row.anchorMicroSU
     dev = 5 * abs(numSum - A*denSum) > A*denSum          # int64 交叉乘
     row.withinTol = not dev
-    row.deviationPpm = ((numSum*1000 div denSum) - A) * 1000 div A    # 仅显示
+    row.deviationPpm = ((numSum div denSum) - A) * 1000 div A          # 仅显示；mean 与 A 同为 µSU（DEF-01 修正）
     row.informationalOnly = not row.判定行
 ```
 
@@ -927,6 +928,7 @@ fn judge(report, mode) -> verdict:
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| **v0.2.1** | 2026-12-31 | **D4① 授权回修 · DEF-01 显示式量纲（不动判定式 / 锚点 / 档位 / 用例 / 断言）**：§3.2 与 §5.5 伪代码的 `deviationPpm`（**仅显示**）由 `((numSum × 1000 div denSum) − A) × 1000 div A` 改为 **先 `mean = numSum div denSum`（µSU/点，与 `A = familyAnchorMicroSU` 同量纲）再 `(mean − A) × 1000 div A`**；两处均加〔2026-12-31 修正 DEF-01〕注。**判定式 `5·abs(numSum − A·denSum) > A·denSum` 一字未动**；`NUM` / `A` / 4 势字面锚 / 6 家族 `familyPpm` / 34 条外部断言 / 16 用例均不变 |
 | **v0.2** | 2026-12-24 | **用户 2026-12-24 确认的回写（规则 / 断言 / 用例不变）**：① 4 势字面锚与 6 家族 `familyPpm` 提案标 **`[INITIAL 基线·用户确认]`**，`calibrationState = INITIAL`（仍 non-FROZEN、试玩可调）；② **`--release` 门确认** = 硬门 H5 `state == FROZEN && placeholderCount == 0 && pendingFamilies == []`，`dev` 破门记 `SOFT`；③ **关闭附录 C 的 C-1 / C-2 / C-10**（C-1 → CN-002 v2.5 §8.2 已回写量锚定义；C-2 → S9 v0.1 定 `MAX_HP_PCT` / `LETHAL = false` / 护体先吸收；C-10 → S9 v0.1 `TTK_PROXY_HP_MILLISU = 80000` 已回填、S14 不改结构）；④ §3.5 / §4.8 ③ 与附录 C 状态同步；⑤ 上游版本串对齐 **CN-002 v2.5 / S8 v0.2 / 索引 v1.3 / ART-001 v0.9**、附录 B 标题改 v2.5（AR-003 R-07）；⑥ §4.8 ③ 第 11 项注改为「已由 S9 回填、不再进 `pendingFamilies`」（AR-003 R-11）。**未改** S1–S8 / CN-002 / ART-001 原文 |
 | **v0.1** | 2026-12-23 | **首版（横切管线；T27）**：① 职责边界（只读 S1–S8、只写 `data/balance/` 覆盖 + 报告；MVP P0 最小 / 1.0 P1 全）；② `AnchorTable` 三层锚：**量锚** `perPointExpectation`（定义 + 单位 µSU/念 + 4 势字面锚 `8,000,000 / 10,000,000 / 12,000,000 / 14,400,000` + 6 家族 `familyPpm` 提案 + 4 例外回归行 + 整数 ±20% 判定式）、**形锚**（11 字段）、**效果预算**（10 项 100% 份额提案 + 单效果上限 + 修饰 4 维 + 3 条固定锚点注）；③ **4 套枚举集**与按线长拆分（**1,224,561 / 7,544,865 / 11,102,666 / 22,132,782**，回算锁定）+ 断言矩阵；④ **34 条外部断言**（S2 E1–E8 / S3 紧界 3 / S5 e1..e6 / S6 X1–X6 / S7 X1–X6 / S8 X1–X5）+ 运行模式 4 套；⑤ 规范化字节流（`u16 attrIdx / u8 weight / u8 modCount / u8[] mods / 0xFF`）+ sha256 digest 体系（枚举 / 断言 / 锚点 / 覆盖 / 上游）；⑥ 失败定位六元组 + `replay`；⑦ `CalibrationState` 四态单向推进 + `.tres` 只读 + `reopen` 需理由；⑧ `HealthReport` schema + **硬门 H1–H6 / 软门 S1–S6** + 三态判定；⑨ `Simulation`（3 种构筑分布 / 桩世界 / 10 项指标 / 样本量门 / 零数值字面量）；⑩ **标定顺序 47 → 9 → 11**（`UNMAKE_HIT_MILLISU` 仅 fallback 不单独标定；`DISTORT_SELF_DMG_BASIS` 交 S9）+ S4 `MOD_QUENCH.cost` 1 项 + S7-A18 单源；⑪ `S14-A01..A12` + 16 用例 + B-01..B-16；⑫ 附录 C 12 条缺口登记；`S14_KEY_SET = ∅`。**未改 CN-002 v2.4 / S1–S8 / ART-001 / 本索引 v1.0** |
 

@@ -632,7 +632,7 @@ checkRunInvariants(state) → violations[]:
 |---|---|---|---|
 | **S10-A01** | **房图读法 A**：`scope=V1 → nodes.length == 15`、`layerIdx == seq div 5`、`roomIdx == seq mod 5`、`(roomIdx==4) ⇔ BOSS`；`scope=MVP → 5` | CI 穷举 | 15 / 5，Boss seq = 4 / 9 / 14（V1）、4（MVP） |
 | **S10-A02** | **节奏目标**：`LAYER_TARGET_MS == 360000`、`LAYER_COUNT×LAYER_TARGET_MS == 1080000 ∈ [900000,1200000]`；`runElapsedMs > 1200000` 只出 1 条 `RUN_OVER_WINDOW` | 运行期 | 18.0 min，不打断 |
-| **S10-A03** | **调用序**：整局 `onLayerStart` 恰 3 次、`beginLayer` 恰 3 次、`onRoomClear` 恰 15 次、`beginRoom` 恰 15 次、`rollDrop` 恰 15 次、`onRunEnd` 恰 1 次；层起先 S8 后 S9、清房先 S8 后 heal 后 roll | 运行期（事件计数 + 序） | 计数与序全等 |
+| **S10-A03** | **调用序**：整局 `onLayerStart` 恰 3 次、`beginLayer` 恰 3 次、`onRoomClear` 恰 15 次、`beginRoom` 恰 15 次、`rollDrop` 恰 15 次、`onRunEnd` 恰 1 次；层起先 S8 后 S9；**清房序 = `healPlayer` 与 `S8.onRoomClear` 同刻发起 → 再 `rollDrop`**（照 §4.2 硬序；**v0.2 修 N-3**：原措辞「先 S8 后 heal 后 roll」与实际时序矛盾） | 运行期（事件计数 + 序） | 计数与序全等 |
 | **S10-A04** | **Boss 房也泄熵**：seq 4 / 9 / 14 的 `ROOM_CLEARED` 均触发 `S8.onRoomClear`（−12）；`Settlement.entropyEnd` 与逐步模拟相等 | 运行期 | 15 次 −12（含 3 次 Boss） |
 | **S10-A05** | **`RUN_END` 冻结**：`VICTORY` / `DEFEAT` 后无 `LAYER_START` / `beginRoom` / `beginLayer`；后续 `ROOM_CLEARED` no-op + `ILLEGAL_TRANSITION` | 运行期 | 0 次 |
 | **S10-A06** | **回复/熵泄分流**：清房 `healPlayer(5%)` 与 `onRoomClear(−12)` 各自独立；层起 `healPlayer(20%)` 与 `onLayerStart(−20)` 各自独立；`hp` 与 `entropy` 不互相抵消 | 运行期 | 两通道逐值 |
@@ -657,7 +657,7 @@ checkRunInvariants(state) → violations[]:
 | **P05** | 普通房 seq 0 | `beginRoom(roomIdx=0, WAVE_MVP_TRASH, false, bounds)`；`waveBudget(0,0,false)=600000` ≥ 模板 435000 ✓ |
 | **P06** | 普通房 seq 3 | `waveBudget(0,3,false)=780000`；`WAVE_MVP_ELITE_MIX 288000` ✓；`roomIdx` 传 3（非全局 3） |
 | **P07** | Boss 房 seq 4 | `beginRoom(4, WAVE_MVP_BOSS, true, bounds)`；`waveBudget(0,4,true)=1260000` ≥ 900000 ✓；清空后**仍调 `onRoomClear`**（−12） |
-| **P08** | 清房三步 | 熵 30 → `onRoomClear` → 18；`healPlayer(5%)`：hp 80000 → 85000；`rollDrop(DT_TRASH_A, dropSeed, 4, ...)` → 1–2 抽 |
+| **P08** | 清房三步 | 熵 30 → `onRoomClear` → 18；`healPlayer(5%)`：hp 80000 → 85000；`rollDrop(DT_TRASH_A, dropSeed, node.roomIdx, ...)` → 1–2 抽（**v0.2 修 N-4**：第三参是层内 `node.roomIdx`（0..4），**不是全局 `seq`**；本例 seq 4 的 `roomIdx` 恰也是 4，故数值不变、语义纠正） |
 | **P09** | 保底 | 连续 seq 0/1/2 无 `MODIFIER`（`roomsSinceModifier=3`）→ seq 3 `pityTriggered == true`、`pity == true`、归 0 |
 | **P10** | 层切换 | seq 4 清完 → `seq=5`，`5 % 5 == 0` 且 `5 < 15` → `layersCleared=1`、`enterLayer(1)`；`S8.onLayerStart(1)` 第 2 次 |
 | **P11** | 层 2 Boss 后 | seq 14 清完 → `seq=15 == nodes.length` → `endRun(VICTORY)`；`layersCleared=3`、`roomsCleared=15`；**无第 4 次 `onLayerStart`** |
@@ -690,6 +690,7 @@ checkRunInvariants(state) → violations[]:
 
 | 版本 | 日期 | 内容 |
 |---|---|---|
+| **v0.2** | 2026-12-31 | **D4① 授权回修 · N-3 / N-4 / D1① 落纸（不动规则数值 / 断言编号 / 用例期望值）**：① **N-3**：§8.1 **S10-A03** 清房序措辞由「先 S8 后 heal 后 roll」改为「**`healPlayer` 与 `S8.onRoomClear` 同刻发起 → 再 `rollDrop`**」（照 §4.2 硬序），加「v0.2 修 N-3」标；② **N-4**：§8.2 **P08** 第三参由字面 `4` 改为 **`node.roomIdx`** 并注明「本例 seq 4 的 `roomIdx` 恰也是 4，故数值不变、语义纠正」；③ **D1①**：Boss 房预算口径由用户拍板定 `roomIdx=4 → ×1.4` 沿用现状（P07 `waveBudget(0,4,true)=1260000` 不变），B-3 → `CLOSED`；④ 15 条断言 / 16 用例 / 12 不变量 / `S10_KEY_SET` 均不变 |
 | **v0.1** | 2026-12-24 | **首版（T30）**：§1 职责边界（拥有 9 项 / 不拥有 10 项 / 入参 R1–R3 / 三句分工）· §2 目标与体验（P1–P6 / G1–G8 / MVP·1.0·愿景 / 口径与禁用词）· §3 数据契约（`RunStructureState` / 相位与枚举 / `RoomNode` / 常量表 / `S10Evt` 12 类 / `DropRecord`·`FirstSeenRow` / **`Settlement`**）· §4 规则（房间图谱与模板选择 / **调用序唯一权威** / 节奏目标读法 A / 种子派生 / 掉落排布与拾取 / 整理期 / 失败·重开·局末）· §5 算法（`tickRun` / `endRun` / `eligible` / `checkRunInvariants` / 文件落点）· §6 边界 B-01..B-22 · §7 接口（输入 / 输出 / I1–I12 / 性能与确定性）· §8 验收（**15 断言 S10-A01..A15 + 16 用例 P01–P16 + 8 占位 + 覆盖自查**）· 附录 B（CN-002 对照 + 决策 D-1..D-10）· 附录 C 缺口 C-1..C-8 · 附录 D `S10_KEY_SET` 12 键。**落版注**：T30 原派 design-strategist，执行中该成员遇 429 频率限制失败；**本文件由主理人按既定任务卡与上游落盘版本代笔完成**，未虚构成员评审结论。**AR-003 回修（同回合）**：R-01 删清房重复 `healPlayer`、R-02 `rollDrop` 改传 `node.roomIdx`、R-03 Boss 预算登记（C-9）、R-04 事件 `S10_` 前缀注、R-09 结算伤害槽位注、R-10 depthRange 登记（C-10）；**规则 / 断言编号 / 用例期望值未改** |
 
 ---

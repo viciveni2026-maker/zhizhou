@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/char_tables.gd" id="1_tbl"]
+
+[resource]
+script = ExtResource("1_tbl")
+main_chars = PackedStringArray("苍", "炎", "垒", "锋", "渊", "妄")
+combine_keys = PackedStringArray("木火", "木土", "木水", "火土", "火金", "火水", "土金", "土水", "金水", "金木")
+combine_chars = PackedStringArray("炽", "芽", "滋", "焦", "熔", "沸", "矿", "泥", "淬", "伐")
+trace_chars = PackedStringArray("缠", "烈", "厚", "锐", "润")
+pan_prefix = "泛"
+perfect_name = "圆满"
+void_only_name = "无相"
+void_suffix = "·妄"

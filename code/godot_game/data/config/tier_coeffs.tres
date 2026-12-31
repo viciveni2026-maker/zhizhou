@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/tier_coeffs.gd" id="1_tbl"]
+
+[resource]
+script = ExtResource("1_tbl")
+affinity_coeff = PackedInt32Array(1100, 1000, 900, 800)
+trace_coeff = PackedInt32Array(1300, 1000)
+stain_coeff = 500
+pan_half_pct = 50
+pan_balance_ppm = 100
+conc_step_ppm = 20

@@ -155,6 +155,21 @@ jobs:
           path: production/s14_results/a11_determinism.json
           if-no-files-found: warn
 
+      # M0-02（Phase 4）：游戏工程分层 + 数值表「.tres == GDD 表格」反向校验
+      # 约 1 s；不改 GDD 数值，只证明投影一致；有差异则 exit 1
+      - name: M0-01/02 分层与数值表校验
+        run: |
+          python -X utf8 code/godot_game/tools/check_layout.py --json production/m0/report/layout.json
+          python -X utf8 code/godot_game/tools/m0_check_tables.py --json production/m0/report/tables_check.json
+
+      - name: 上传 M0 校验报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-tables-report
+          path: production/m0/report/
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

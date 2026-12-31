@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/contrib_table.gd" id="1_tbl"]
+
+[resource]
+script = ExtResource("1_tbl")
+relation_ids = PackedStringArray("STACK", "GENERATE", "RECEIVE", "OPPRESS", "CLASH", "CHAOS")
+relation_names = PackedStringArray("叠", "生", "承", "役", "激", "乱")
+c_prev = PackedInt32Array(0, 0, 0, -25, -25, 0)
+c_next = PackedInt32Array(25, 25, 10, 25, -25, 0)

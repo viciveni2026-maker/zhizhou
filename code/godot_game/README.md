@@ -19,8 +19,16 @@
 ## 常用命令
 
 ```powershell
-# 布局与分层验收（M0-01）
+# 布局与分层验收（M0-01，L1–L6）
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\check_layout.py
+
+# 数值表生成 + 反向校验（M0-02）：GDD 表格 → data/config/*.tres
+& 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\gen_config_tres.py
+& 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\m0_check_tables.py
+
+# 数据表运行时加载自检（M0-02，headless）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --headless --path code\godot_game --script res://tests/unit/test_tables.gd
 
 # 启动自检（headless，不弹窗）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
@@ -29,6 +37,13 @@
 # 数据表同步（单向）
 & 'C:\Users\13654\pwsh\7.7.1\pwsh.exe' -NoProfile -File code\godot_game\tools\sync_data.ps1 -DryRun
 ```
+
+## 数据表口径（M0-02 起生效）
+
+- **数值真源 = `design/gdd/**` 的表格**；`data/config/*.tres` 是它的**投影**，不是第二真源。
+- 生成器 `tools/gen_config_tres.py` **不写任何数值字面量**，靠 `tools/gdd_tables.py` 解析 GDD 表格；解析不到直接报错，不补默认值。
+- 改数值的正确姿势：**改 GDD → 重跑生成器 → 跑校验器**。直接改 `.tres` 会被 `m0_check_tables.py` 判 FAIL（多字段/值不符都算）。
+- `.tres` 的关系顺序按代码枚举序（叠/生/承/役/激/乱），与 GDD §3.1 表格行序（叠/生/承/激/役/乱）不同；一律显式带 `relation_ids` 枚举名。
 
 ## 纪律
 

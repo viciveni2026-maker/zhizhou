@@ -1,0 +1,137 @@
+{
+  "task": "M0-02",
+  "generated_from": [
+    "design/gdd/systems/ratio-resolver.md §3.1/§3.4",
+    "design/gdd/systems/adjacency-effective-weight.md §3.1",
+    "design/gdd/systems/attribute-weight-model.md §3.6/§5.3"
+  ],
+  "cross_check_kernel": "OK",
+  "files": [
+    "casting_consts.tres",
+    "char_tables.tres",
+    "contrib_table.tres",
+    "thresholds.tres",
+    "tier_coeffs.tres"
+  ],
+  "S1": {
+    "cost_cap": 12,
+    "scale": 100,
+    "cooldown_ms_per_cost": 250,
+    "overload_cost": 10,
+    "overload_stun_ms": 1200
+  },
+  "S2_thresholds": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+  ],
+  "S2_tiers_asc": [
+    {
+      "name_zh": "未成",
+      "threshold": 5,
+      "rank": 0,
+      "seat_kind": "NONE",
+      "seat_cap": 0
+    },
+    {
+      "name_zh": "染",
+      "threshold": 5,
+      "rank": 1,
+      "seat_kind": "STAIN",
+      "seat_cap": 1
+    },
+    {
+      "name_zh": "痕二",
+      "threshold": 10,
+      "rank": 2,
+      "seat_kind": "TRACE",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "痕一",
+      "threshold": 15,
+      "rank": 3,
+      "seat_kind": "TRACE",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "次四",
+      "threshold": 20,
+      "rank": 4,
+      "seat_kind": "NEXT",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "次三",
+      "threshold": 25,
+      "rank": 5,
+      "seat_kind": "NEXT",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "次二",
+      "threshold": 30,
+      "rank": 6,
+      "seat_kind": "NEXT",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "次一",
+      "threshold": 35,
+      "rank": 7,
+      "seat_kind": "NEXT",
+      "seat_cap": 2
+    },
+    {
+      "name_zh": "主",
+      "threshold": 40,
+      "rank": 8,
+      "seat_kind": "MAIN",
+      "seat_cap": 1
+    }
+  ],
+  "S3_relations": [
+    {
+      "code": "STACK",
+      "name_zh": "叠",
+      "c_prev": 0,
+      "c_next": 25
+    },
+    {
+      "code": "GENERATE",
+      "name_zh": "生",
+      "c_prev": 0,
+      "c_next": 25
+    },
+    {
+      "code": "RECEIVE",
+      "name_zh": "承",
+      "c_prev": 0,
+      "c_next": 10
+    },
+    {
+      "code": "OPPRESS",
+      "name_zh": "役",
+      "c_prev": -25,
+      "c_next": 25
+    },
+    {
+      "code": "CLASH",
+      "name_zh": "激",
+      "c_prev": -25,
+      "c_next": -25
+    },
+    {
+      "code": "CHAOS",
+      "name_zh": "乱",
+      "c_prev": 0,
+      "c_next": 0
+    }
+  ],
+  "note": "S3 §3.1 表格行序为 叠/生/承/激/役/乱；.tres 按代码枚举序 叠/生/承/役/激/乱 输出"
+}

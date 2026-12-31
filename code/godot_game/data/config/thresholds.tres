@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/thresholds.gd" id="1_tbl"]
+
+[resource]
+script = ExtResource("1_tbl")
+thresholds = PackedInt32Array(5, 10, 15, 20, 25, 30, 35, 40)
+tier_names = PackedStringArray("未成", "染", "痕二", "痕一", "次四", "次三", "次二", "次一", "主")
+tier_ranks = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8)
+seat_kinds = PackedStringArray("NONE", "STAIN", "TRACE", "TRACE", "NEXT", "NEXT", "NEXT", "NEXT", "MAIN")
+seat_caps = PackedInt32Array(0, 1, 2, 2, 2, 2, 2, 2, 1)
+void_visible_pct = 5
+void_law_step_pct = 10
+yellow_margin_tenths = 20

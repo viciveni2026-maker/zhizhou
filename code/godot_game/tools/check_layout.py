@@ -117,6 +117,33 @@ def main() -> int:
         "violations": tools_violations,
     })
 
+    # M0-02 · L6：data/config 数值表就位，且 .tres 挂的脚本真实存在
+    want_tables = ["thresholds", "tier_coeffs", "casting_consts", "contrib_table", "char_tables"]
+    cfg = os.path.join(ROOT, "data", "config")
+    bad_tables = []
+    for t in want_tables:
+        p = os.path.join(cfg, t + ".tres")
+        if not os.path.isfile(p):
+            bad_tables.append((t + ".tres", "缺文件"))
+            continue
+        with io.open(p, encoding="utf-8") as f:
+            txt = f.read()
+        m = re.search(r'\[ext_resource type="Script" path="res://([^"]+)"', txt)
+        if not m:
+            bad_tables.append((t + ".tres", "无 ext_resource Script"))
+            continue
+        script_rel = m.group(1)
+        if not os.path.isfile(os.path.join(ROOT, script_rel.replace("/", os.sep))):
+            bad_tables.append((t + ".tres", "脚本不存在：" + script_rel))
+        if "script = ExtResource(" not in txt:
+            bad_tables.append((t + ".tres", "缺 script 赋值"))
+    checks.append({
+        "id": "L6",
+        "name": "data/config 5 张数值表就位且脚本可解析（M0-02）",
+        "pass": not bad_tables,
+        "violations": [f"{a}: {b}" for a, b in bad_tables],
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

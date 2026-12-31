@@ -30,6 +30,7 @@ ELEM_EN = {0: "Wood", 1: "Fire", 2: "Earth", 3: "Metal", 4: "Water", 5: "Void"}
 SCALE = 100                     # §3.6 SCALE
 W_MIN, W_MAX = 1, 3             # §3.6
 COST_CAP = 12                   # §3.6
+MAX_ELEMENT_RUNES = 6           # §3.6（S1 唯一定义处，S3/S14 读这里）
 COOL_MS_PER_COST = 250          # §4.2
 OVERLOAD_COST = 10              # §4.2
 OVERLOAD_STUN_MS = 1200         # §4.2
@@ -546,8 +547,8 @@ def _signed(x: int) -> str:
 def resolve(segments, modifier_cost: int = 0,
             available_laws=MVP_AVAILABLE_LAWS, before: dict | None = None) -> dict:
     """segments: [(attrIdx, w), ...]（线序）。返回 ResolvedSpell 子集（S2 侧全字段）。"""
-    if len(segments) > 6:
-        raise ValueError("元素爻数上限 6（S1 MAX_ELEMENT_RUNES）")
+    if len(segments) > MAX_ELEMENT_RUNES:
+        raise ValueError(f"元素爻数上限 {MAX_ELEMENT_RUNES}（S1 MAX_ELEMENT_RUNES）")
     w_sum = sum(w for _a, w in segments)
     total_cost = w_sum + modifier_cost
     if total_cost > COST_CAP:

@@ -71,6 +71,20 @@ jobs:
           path: production/s2_results/s2_verify.json
           if-no-files-found: warn
 
+      # S3 三条断言（GDD-S3 §8.1 A06/A07/A08 + A08b 口径核对）：--fast 只跑 5 属性域全量
+      # （7,544,865 条）+ n≤5 子域，约 90 s；6 属性域（22,132,782 条）留给本地/夜间全量
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S3 三条断言（A06 定理界 / A07 紧界 / A08 排列差，5 属性域全量）
+        run: python code/rule_kernel/s3_verify.py --fast --json production/s3_results/s3_verify_fast.json
+
+      - name: 上传 S3 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s3-verify-report
+          path: production/s3_results/s3_verify_fast.json
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

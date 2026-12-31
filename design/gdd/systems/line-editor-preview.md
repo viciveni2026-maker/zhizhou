@@ -4,7 +4,7 @@
 |---|---|
 | 文档编号 | **GDD-S6** |
 | 系统编号 | **S6**（照 CN-002 §16.1） |
-| 版本 | **v0.2**（下一波第 2 份；Phase 2 · **玩家可见层：织台（编辑器）+ 实时预览**；只读消费 S1–S5 + S8 纯函数，**0 重算**；**v0.2 = AR-002 回修**（R-06 `scope` 进缓存键 / R-07 UNDO·REDO 走 `previewFor` / R-08 `CastRequest.tokens` / R-09 P08 冷却 / R-10 `formatSec` 位值 + 21 处示例串 / R-16 `EditOp` 19 与 `ACT_CLEAR` / R-17 两处正文清理 / R-22 S5 键数措辞 / R-23 数据层 2 ms + UI diff）+ **S8 C-3 接入**（`entropy.runs` ← `distortInRuns`）+ **R-03 消费**（`entries[].boundaryIdx`）） |
+| 版本 | **v0.4**（下一波第 2 份；Phase 2 · **玩家可见层：织台（编辑器）+ 实时预览**；只读消费 S1–S5 + S8 纯函数，**0 重算**；**v0.2 = AR-002 回修**（R-06 `scope` 进缓存键 / R-07 UNDO·REDO 走 `previewFor` / R-08 `CastRequest.tokens` / R-09 P08 冷却 / R-10 `formatSec` 位值 + 21 处示例串 / R-16 `EditOp` 19 与 `ACT_CLEAR` / R-17 两处正文清理 / R-22 S5 键数措辞 / R-23 数据层 2 ms + UI diff）+ **S8 C-3 接入**（`entropy.runs` ← `distortInRuns`）+ **R-03 消费**（`entries[].boundaryIdx`）） |
 | 变更记录 | 见 **附录 A**（**v0.2：AR-002 回修 10 条 + S8 C-3 接入**；v0.1 首版） |
 | 上游 | **CN-002 v2.4**（§2 支柱 P1–P6 / §4.3 修饰注 / §5.3 Step 0–8 / §6.6 冷却叠加 / §9.3 预览 7 条 / §13.1 MVP「织台 = 列表型 UI」/ §14 风险）；**GDD-S1 v0.3**（§3.3 `RuneDef` 11 爻符 / §3.4 `Line`、`Token` / §3.6 常量 / §4.3 `LineErrorCode` E-01..E-09 + `LineErrorClass` / §5.1 `validateLine` / §7.2 `LineVerdict`）；**GDD-S2 v0.5**（§3.6 `ResolvedSpell` / §3.7 `Warning` / §4.9 `casting` / §4.10 `nextTierGap` + `diffWarnings` / §4.11 `verdictTrace` 9 key / §4.12 `Warning.args` 8 码 / §7.2）；**GDD-S3 v0.4**（§3.3 相激名 5 + 生 tag 5 / §3.4 `AdjacencyResult`）；**GDD-S4 v0.3**（§3.1 `ModifierId` / §3.3 修饰表（裂 2 / 延 1 / 穿 1 = MVP 3 个）/ §3.4 `Segment`、`SegmentList` / §4.1 附着 / §7.2）；**GDD-S5 v0.3**（§3.6 `textKey` / §4.8.1 `template.trace.*` 9 key / §4.8.4 `template.warn.*` 8 码 / §4.8.5 杂项 / §4.9 文案约束 / §7.2 `FormView`）；**GDD-S8 v0.1**（§4.5 `distortInRuns`（`entropy.runs` 唯一来源）/ §4.3 熵 / §4.6.1 `virtualSeedFor` / §7.5 D-2）；**ART-001 v0.7**（§5.1 视觉语汇 + 双语 ×1.35 + 1280×800 字号 20/16/14px / §5.2 织台 / §5.3 比例环 9 档 8 阈值 + 染点 / §2.5 色觉冗余 / §4.2 G12 配额）〔v0.8 对齐 CN-002 v2.3；v2.4 只补「硬直起算 / 泄熵边界」2 句对齐 GDD，画法不变〕 |
 | 依赖 | S1（`validateLine` / `LineVerdict`）、S2（`resolveRatio` / `ResolvedSpell` / `warnings` / `nextTierGap` / `verdictTrace`）、S3（`adjacencyOf`）、S4（`compileSegments`）、S5（`resolveFormView` / `FormView`）、**S8（`distortInRuns` / `virtualSeedFor` 纯函数）**；**全部只读** |
@@ -559,12 +559,13 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 5  return join(parts, "/")                                # 空线 → ""
 ---
 6  key2 = lineId + "#" + sig                              # 只含 lineId + 签名（locale / scope 无关）
-7  key3 = key2 + "#" + scope                             # resolved 缓存键（v0.2 · R-06：availableLaws 随 scope 变）
-8  key5 = key3 + "#" + locale                            # FormView 缓存键（scope 已在 key3 内）
+7  key3 = key2 + "#" + scope + "#b" + beforeSig          # resolved 缓存键（v0.2 · R-06 scope；v0.4 · C-12 beforeSig）
+8  key5 = key3 + "#" + locale                            # FormView 缓存键（scope / beforeSig 已在 key3 内）
+   # beforeSig = tokenSig(上一份成功 resolved 的 tokens)；无线史 → "-"
 ```
 
 - **同串判别**：`tokenSig` 与 `tokens` **一一对应**（放序敏感、同属性不同权重不同串、修饰与元素不撞名：`RUNE_*` vs `MOD_*`）。
-- 缓存双层：`cache.resolved[key3]`（S2 产物，**随 scope 变**、locale 无关）、`cache.formView[key5]`（S5 产物，locale / scope 相关）。**v0.2 · R-06**：`key2` 不含 scope → `resolveRatio` 的 `ctx.availableLaws`（R4）随 scope 变，缓存键必须带 `scope`（`key3`）。
+- 缓存双层：`cache.resolved[key3]`（S2 产物，**随 scope / beforeSig 变**、locale 无关）、`cache.formView[key5]`（S5 产物，locale / scope / beforeSig 相关）。**v0.2 · R-06**：`key2` 不含 scope → `resolveRatio` 的 `ctx.availableLaws`（R4）随 scope 变，缓存键必须带 `scope`（`key3`）。**v0.4 · C-12**：R3 的 `ctx.before` 让 S2 `diffWarnings` 的四条差分警告（`WARN_CLIFF_DROP` / `WARN_NEAR_UP` / `WARN_NEAR_DOWN` / `WARN_VOID_LOST`）随**上一版**变——`ResolvedSpell.warnings` 不是 `sig` 的纯函数，故键必须带 `beforeSig`（上一份成功 `resolved` 的 `tokenSig`；无线史记 `-`）。**不加会脏读**：`A→B→A` 回退命中 A 的旧值，而 R3 要求以 B 为 `before`（实测差 2 条）。
 
 ### 5.2 `reduce(state, op) → EditorState`（主状态转移）
 
@@ -615,12 +616,14 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 ```
 1  line = state.lines[state.activeLine]; sig = tokenSig(line.tokens)
 2  if sig == "" → return emptyPreview(line.lineId, state)          # EMPTY（不调 S1–S5）
-3  k3 = line.lineId + "#" + sig + "#" + state.scope     # v0.2 · R-06：scope 进键
+3  beforeSig = tokenSig(state.prevResolved[line.lineId]?.tokens) ?? "-"        # v0.4 · C-12
+   k3 = line.lineId + "#" + sig + "#" + state.scope + "#b" + beforeSig   # v0.2 · R-06 scope；v0.4 · C-12
 4  if cache.resolved[k3] 命中: resolved = cache.resolved[k3]; hit2 = true
 5  else:
 6      verdict = validateLine(line.tokens, …);  若 !ok → return blockedPreview(state)   # 由 §5.2 已处理
-7      adjacency / segments / resolveRatio → resolved; cache.resolved[k3] = resolved（LRU ≤ 2/线）;
-8      state.prevResolved[line.lineId] = resolved       # ctx.before 链（R3）
+7      adjacency / segments / resolveRatio(before = prevResolved[lineId]) → resolved; cache.resolved[k3] = resolved（LRU ≤ 2/线）;
+8      if sig != state.prevSig[lineId]:                  # **只在 sig 变化时前移**（v0.4 · C-12）
+           state.prevResolved[lineId] = resolved; state.prevSig[lineId] = sig   # ctx.before 链（R3）
 9  k5 = k3 + "#" + locale
 10 if cache.formView[k5] 命中: formView = 命中
 11 else: formView = resolveFormView(resolved, state.locale, state.scope); cache.formView[k5] = formView
@@ -630,7 +633,8 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 - **切 locale 不重跑 S2**（`key3` 不含 locale）→ S2 +0、S5 +1（S6-A14）。
 - **失焦恢复 / 切线返回**：`sig` 未变 → 直接命中（`k3`；S2 +0）。
 - **切 `scope`（v0.2 · R-06）**：`k3` 变 → `resolved` 重建（**S2 +1**）+ `k5` 变 → `FormView` 重建（S5 +1）。
-- **`UNDO` / `REDO`（v0.2 · R-07）**：恢复 tokens 后走本函数 → `k3` 命中则 S2 +0（P22 / S6-A13）。
+- **`UNDO` / `REDO`（v0.2 · R-07）**：恢复 tokens 后走本函数 → `k3` 命中则 S2 +0（P22 / S6-A13）。**v0.4 · C-12 前提**：回退目标的 `beforeSig` 必须与当时一致才命中——`A→B→A` 的 `before` 是 B（按 R3 本就该重算），故 **S2 +1**。
+- **`prevResolved` 前移规则（v0.4 · C-12）**：「上一个**不同** sig 的成功结果」，同 sig 重入**不改写** `prevResolved` / `prevSig`。否则重复预览会把 `before` 变成自己，`previewFor` 的结果将依赖调用次数（非幂等）。
 
 ### 5.4 `projectPreview(resolved, formView, verdict)`
 
@@ -823,7 +827,7 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 | **S6-A10** | **文本闭合**：`PreviewView` 的每个串 ∈ `FormView` 的串 ∪ S6 14 键渲染结果；`formView.miss == []`；`textLint()`（§8.5）通过；`S6_KEY_SET ∩ S5_KEY_SET == ∅` | lint |
 | **S6-A11** | **错误拦截**：`E-02/E-03/E-04/E-05/E-08` → tokens 不变、`error.key` 正确、`args` 正确（`COST_OVER → ["3"]`）；无新 `ResolvedSpell`；`E-06/E-07/E-09` → 不构造 `EditorErrorView` | 用例 |
 | **S6-A12** | **手柄可达**：仅 `GAMEPAD` 事件完成「空线 → 4×火3 → `Menu` 保存 → 十字到 `RELEASE_BTN` → `A`」；键盘 / 鼠标事件 0 次；结果 = P03 + P23 + P24 | 交互脚本 |
-| **S6-A13** | **撤销 / 重做**：任一 op 后 `UNDO` → `tokenSig` 与 `PreviewView` 逐值回前任；`REDO` 同；`undo.length ≤ 32`；新 op 清 `redo`；**UNDO / REDO 走 `previewFor` → `k3` 命中时 S2 调用 +0**（P22；v0.2 · R-07） | 用例 |
+| **S6-A13** | **撤销 / 重做**：任一 op 后 `UNDO` → `tokenSig` 与 `PreviewView` 逐值回前任；`REDO` 同；`undo.length ≤ 32`；新 op 清 `redo`；**UNDO / REDO 走 `previewFor` → `k3` 命中时 S2 调用 +0**（P22；v0.2 · R-07）；**v0.4 · C-12 前提**：命中的条件是回退目标的 `beforeSig` 与当时一致（`A→B→A` 时 `before` = B，按 R3 重算 → **S2 +1**，非缺陷） | 用例 |
 | **S6-A14** | **缓存一致**：同 `tokenSig` + 同 scope + 同 locale 重入 → `resolved` 同引用且 S2 调用 +0；仅 locale 变 → S2 +0、S5 +1；`tokenSig` 变 → 全链重建；**切 `scope` → `k3` 变 → `resolved` 重建（S2 +1）**（v0.2 · R-06）；**UNDO / REDO 命中 → S2 +0**（§5.2；R-07） | 计数桩 |
 | **S6-A15** | **性能**：P50 ≤ 16 ms / P99 ≤ 33 ms（参考机，**含 UI 的帧内整 op**）；**数据层 ≤ 2 ms**（GDScript 实测目标）；UI 只做 diff（Control 子树重建 0 次）；热路径 0 堆分配（目标项，非断言项）；缓存命中 ≤ 1 ms | 基准 |
 | **S6-A16** | **交接**：`CastRequest.resolved === preview.resolved`；`segments === resolved.segments`；**`tokens === line.tokens` 且 `tokenSig(request.tokens) == request.tokenSig`**（v0.2 · R-08）；`canCast == false` 时不产 `CastRequest`；S6 不调用 S7 执行接口 | 用例 |
@@ -900,7 +904,7 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 | # | 断言 | 说明 |
 |---|---|---|
 | **X1** | **随机漫游不变量**：1000 步随机合法 / 非法 op → I5（被拒不改）、I6（sig 双射）、I8（undo 还原）恒成立 | 穷举 |
-| **X2** | **缓存无脏读**：任一 READY 状态的 `PreviewView` 与「清缓存后从零重建」逐字段相等 | 穷举 |
+| **X2** | **缓存无脏读**：任一 READY 状态的 `PreviewView` 与「**同参新 `EditorState` 重放同一 op 序列**」逐字段相等（排除 `fromCache` / `ms`）。**v0.4 · C-12 口径**：`before` 是历史函数（R3），只清缓存而留着 `before` 链时两边**本就应当**不同（非脏读）；重放连 `before` 链一起从零长出来，`(sig, beforeSig)` 序列一致，逐字段相等才是严格判据 | 穷举 |
 | **X3** | **调用计数**：∀ 被接受 op → 各 1 次；∀ 被拒 op → S2 调用 +0 | 穷举（桩） |
 | **X4** | **分区完整性**：对任意 `warnings` 集合（含 0..8 条任意组合），`placeWarnings` 覆盖全量且不超额 | 穷举小集合 |
 | **X5** | **性能回归**：10 万次随机 op 的 `PreviewView` 重建设 P50 / P99 不超基线（基线数值由工程录） | 回归 |
@@ -924,6 +928,7 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| **v0.4** | 2026-12-31 | **V4b · S6 六条跑绿后的口径回修（用户裁定）**：① **C-12 关闭**——§5.1 `key3` 增补 `#b<beforeSig>`（R3 的 `before` 让四条差分警告随上一版变，键必须带 `beforeSig`）；§5.3 伪代码同步 + 新增「`prevResolved` 只在 sig 变化时前移」纪律（保 `previewFor` 幂等）；S6-A13 加「`beforeSig` 一致」前提；§8.4 X2 定稿为「同参新 `EditorState` 重放同一 op 序列」；② **C-13 关闭**——附录 D `template.hud.cost` zh 串去 3 处填充空格（最坏 23 → **20 字**，键名 / args / 语义不变）。**未改**：14 键键名与 en 串、`S6_KEY_SET=14`、G12 配额、`formatSec`、20 条断言编号、25 用例数值、`PreviewView` / `EditOp` 字段 |
 | **v0.3** | 2026-12-31 | **V4b · S6 六条穷举断言落地**（只登记缺口，**不改任何规则 / 数值 / 用例**）：附录 C 新增 **C-12**（`key3` 不含 `ctx.before`，缓存脏读；参考实现 `key3` 增补 `#b<beforeSig>`、X2 改「重放同一 op 序列」口径、S6-A13 加前提）、**C-13**（附录 D `template.hud.cost` zh 串最坏 23 字破 §8.5 的 22 上限；参考实现去 3 处填充空格 → 20 字）。**未改**：14 键键名与 args、G12 配额、`formatSec`、20 条断言编号、25 用例数值 |
 | **v0.2** | 2026-12-23 | **AR-002 回修（T25）+ S8 v0.1 附录 C 的 C-3 接入**（表格 / 接口字段小改；**数值与 25 用例逐值不变**，仅秒串与 P08 冷却按 R-09 / R-10 更正）：① **R-06** 缓存键加 `scope`（`key3 = key2 + "#" + scope`，`cache.resolved[key3]`；`key5 = key3 + "#" + locale`；§5.1 / §5.3 / B-14 同步；S6-A14 增项）；② **R-07** `UNDO` / `REDO` 恢复 tokens 后走 `previewFor(state)`（`k3` 命中 → 只 `projectPreview`，S2 +0）；§5.2 第 7–8 行改写 + §4.2 表行 + B-12；S6-A13 增项；P22 一致；③ **R-08** `CastRequest` 加只读同引用 `tokens`（§3.6 / §5.7 / §7.2 / §7.5）；S6-A16 增项 + I14；④ **R-09** P08 冷却改 **3000 ms（基准 2500 ms）** + §8.2 加「冷却 ms 一律 `totalCost × 250`」注；⑤ **R-10 / C-11** `formatSec` 改正 `(ms div 1000) + "." + ((ms mod 1000) div 100)`（floor；750 → 0.7；与 S7 `formatSec7` 同串）+ **18 行 / 21 处**示例串同步（§4.3 4 例 / §4.7 2 例 / §8.2 15 处：P02 0.7 · P03 3.6 · P07 2.2 · P08 3.0 · P09 3.6 · P11 3.0 · P12 2.4 · P13 2.2 · P14 1.0 · P15 1.0 · P16 1.7 · P17 1.7 · P18 1.2 · P19 1.0 · P20 0.5 · P25 3.6）+ 新增 **S6-A19**；⑥ **R-16** `EditOp` 写「**12 编辑 + 7 UI-only = 19**」、`ActionId` **15**（补 `ACT_CLEAR`）+ §4.11 映射与「不可重绑」清单；⑦ **R-17** §4.10 `EditorAction` 定稿一句（签名比较 / 数组为准）+ §4.8 乱码「đỉnh」→「散点」；⑧ **R-22** §4.6 写明「22 = 模板数，键集不相交按全键比对（146 + 14），组前缀不是契约」；⑨ **R-23** §5.8 / §7.4 加「**数据层 ≤ 2 ms** + **UI 只做 diff**」，16/33 ms 改为「帧内整 op 上限（含 UI）」；⑩ **R-03 消费**：`tagText` 按 `entries[].boundaryIdx` 取（S5 v0.3）+ §7.1 输入表；⑪ **S8 C-3 关闭**：`entropy.runs = S8.distortInRuns(runState, delta)`（`null → "—"`）→ §3.4 / §4.3 ⑥ / §5.4 / §7.1 / I13 / B-21 / B-22 / 新增 **S6-A20**；`virtualSeed` 走 `S8.virtualSeedFor(runSeed, lineId)`（per-line；附录 C-8 对齐）；⑫ §8.2 加 **`Ex → 用例` 覆盖表**；附录 C 的 C-2 / C-3 / C-4 / C-6 标关闭（C2-5 / S8 v0.1 / C2-11 / C2-10）。**未改**：18 → 20 条断言之外的既有断言数值、`S6_KEY_SET` 14 键、G12 配额、输入映射默认键、25 用例的 `T / p / tier / seats / warnings` 数值 |
 | **v0.1** | 2026-12-23 | 首版（下一波第 2 份）：八节 + 附录 A–D；`EditorState` / `LineState` / `EditOp`（14 值）/ `PreviewView` / `EditorErrorView` / `CastRequest` 六契约；只读管道（0 重算，R1–R7）；实时预览 8 块投影；G12 警告配额（`placeWarnings`）；`UI_BLOCK` 六类拦截 + `DATA`/`BUILD` 不进 UI；**`template.err.*` 等 14 键 S6 自持**（附录 C-1）；键鼠 + 手柄双套映射 + 可重绑动作集；可访问性 Standard 12 项；状态机（IDLE/EDITING/RELEASING）+ 撤销重做 + 交接（`CastRequest`）；**18 条断言（S6-A01..A18）+ 25 组用例（P01–P25）+ 6 条穷举（X1–X6）**；上游缺口 C-1..C-6 登记（未改 CN-002 v2.3 / S1–S5 / ART-001） |
@@ -949,6 +954,8 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 
 ## 附录 C · 口径缺口 / 发现登记（**只登记，不擅改上游**）
 
+> **v0.4**：`C-12` / `C-13` 两条经**用户裁定取 ①** 已落正文（`C-12` → §5.1 / §5.3 / S6-A13 / §8.4 X2；`C-13` → 附录 D），表中标「已关闭」；其余条目仍为登记态。
+
 | # | 发现 | 位置（上游） | 影响 | S6 v0.1 的处置 | 建议归属 |
 |---|---|---|---|---|---|
 | **C-1** | **文案层双源**：S5 收了法相 / 警告 / 判定说明 / 杂项 5 键，但**没**收编辑器类文案（错误、念费条、冷却提示、熵外推）；`E-xx` 的玩家文案在 S1 只是「示例」 | S5 §3.6（键集）；S1 §4.3「玩家文案 key（示例）」 | 若无 owner → UI 手写串、双语缺漏 | **S6 自持 14 键**（附录 D，键文法同 S5；en 复用 `arg.*` 词表）；`S6_KEY_SET ∩ S5_KEY_SET = ∅`；S6 自跑 §8.5 lint；**不改 S5** | **S6（现 owner）**；若后续要单一文案层 → S5 v0.3 原样搬入 14 行（键名不变），S6 只改取键处 |
@@ -957,8 +964,8 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 | **C-4** | **`PURE_PAN`（纯泛）在 MVP 11 爻符下疑似不可达**：本轮 2–6 爻穷举（5 属性 × {1,3} + `虚2`，≤6 元素爻）0 命中 `st=纯泛`；`五行圆满` 可达（`[木1][火1][土1][金1][水1]`，P18）；`虚主` 可达（`[火1][虚2]`，P20） | CN-002 §13.1（MVP 集）；S2 §3.3（7 主态） | `WARN_PURE_PAN` / 「无术式（纯泛）」分支在 MVP 可能永不触发 | **〔v0.2：C2-11 已定向 — 保留实现 + 夹具；MVP 0 命中（1,224,561 条）/ 1.0 990 例；S14 锚点表记 1 行；不要求 CN-002 加读表注〕** S6 **仍实现**其渲染（`ENTRY_LINE` + info，不占红 / 黄配额）；§8.1 S6-A18 用**构造夹具**（直喂 `warnings`）锁定；不声称可达 | 建议 **S14 穷举确认**；若确不可达 → MVP 可标「死分支（保留）」或转 V1 用例 |
 | **C-5** | **CN-002 §7 示例与 MVP 爻符集不匹配**：14 组 Ex 中多数用 `RUNE_*_2`（权重 2）或 `虚1/虚3`，属 1.0 集（S1 §3.3：MVP = 权重 {1,3} + `虚2`）→ **MVP 编辑器能逐字复现的只有 9 组**：Ex1（≡ Ex13B 同串）、Ex4a、Ex4b、Ex6b-1、Ex6b-2、Ex12B、Ex13A、W7（+ Ex13B，共 9 行）；Ex3 含 `土2`、Ex6a/Ex14 含 `火2`、Ex2a/2b/Ex5/Ex7/Ex8/Ex9/Ex10/Ex11A/Ex11B/Ex12A 同理 | CN-002 §7；S1 §3.3 | 读例者以为 MVP 织台能摆出全部 14 组 | S6 §8.2 **只用 9 组 MVP 可复现 + MVP 自造线**（P09–P20）；规则层仍以 S2 §8.2 全 21 行为准（S6 不改 S2） | 建议在 **CN-002 §7** 加 1 行「本表爻符含 1.0 权重 2；MVP 编辑器可复现集见 GDD-S6 §8.2」；不改示例数值 |
 | **C-6** | **G12「同级取掉档幅度大 / 距阈值近者」需排序 `量`**，但 S2 `warnings[]` 只按 `a` 升序（同级不按幅度） | ART-001 §4.2 G12；S2 §4.10 | 同级多条时「更严重者优先」无现成序 | **〔v0.2：已关闭 — 主理人 C2-10 裁定「不改 S2」；同级按属性序（S2 `a` 升序）〕** S6 v0.1 **不重算**：`placeWarnings` 只做**级别**优先（红 > 黄），**同级保持 S2 输出序**；断言以 P15 锁定（红 > 黄在序列逆序时仍生效） | 若需要真「更严重优先」→ 建议 **S2** 在 `diffWarnings` 输出时排序（S6 只按数组序取）；或用户裁定接受「同级按属性序」 |
-| **C-12** | **`key3` 不含 `ctx.before`，缓存会脏**：R3 让 `before` 参与 S2 `diffWarnings`（`WARN_CLIFF_DROP` / `WARN_NEAR_UP` / `WARN_NEAR_DOWN` / `WARN_VOID_LOST` 四类是**相对上一版**的差分），`ResolvedSpell.warnings` 因此**不是 `tokenSig` 的纯函数**；而 §5.1 `key3 = lineId#sig#scope` 只含 sig。实测 `A→B→A` 回退时命中 A 的旧 `resolved`，但按 R3 应以 B 为 `before`（warnings 差 2 条） | §5.1 `key3`；§5.3；§4.1 R3；S2 §4.10 | 缓存脏读：`PreviewView.warnings` 与「按 R3 重建」不等（X2 直接命中） | **不改上游规则（`before` 是真语义）**；参考实现把 `before` 的签名并入键：`key3 = lineId#sig#scope#b<beforeSig>`（`beforeSig` 为空记 `-`），并令 `prevResolved` 只在 sig 变化时前移（= 上一个**不同** sig 的成功结果）；X2 的「从零重建」取**同参新 `EditorState` 重放同一 op 序列**（连 `before` 链一起从零长出）。副作用：S6-A13「`UNDO`/`REDO` 命中 → S2 +0」仅在「回退目标的 `beforeSig` 与当时相同」时成立（`A→B→A` 为 S2 +1） | **建议 S6 v0.3 正文**：`key3` 增补 `#b<beforeSig>`、S6-A13 加此前提；或由作者裁定「`before` 差分四类不列入 `PreviewView`」（则 `key3` 原样可用，但红/黄教学提示丢失）——**需拍板** |
-| **C-13** | **附录 D `template.hud.cost` 的 zh 串在最坏 args 下 23 字，破自身 22 上限**：`总念费 {0}/{3}（元素 {1} + 修饰 {2}）` 填 `12/12/12/3` → `总念费 12/12（元素 12 + 修饰 3）` = **23 字符** > §8.5「zh ≤ 22」 | 附录 D；§8.5 | X6 长度 lint 恒 fail（36 例） | **参考实现把 3 处填充空格去掉**：`总念费 {0}/{3}（元素{1}+修饰{2}）` → 最坏 **20 字符**（键名、args 序、语义均不变）；en 串 `Total cost {0}/{3} (runes {1} + mods {2})` 填 `100/100/100/3` 实测 ≤ 52 不动 | **建议 S6 v0.3 正文**按去空格版改附录 D（或抬 zh 上限到 24）；二者择一——**需拍板** |
+| **C-12** | **`key3` 不含 `ctx.before`，缓存会脏**：R3 让 `before` 参与 S2 `diffWarnings`（`WARN_CLIFF_DROP` / `WARN_NEAR_UP` / `WARN_NEAR_DOWN` / `WARN_VOID_LOST` 四类是**相对上一版**的差分），`ResolvedSpell.warnings` 因此**不是 `tokenSig` 的纯函数**；而 §5.1 `key3` 只含 sig。实测 `A→B→A` 回退命中 A 的旧 `resolved`，按 R3 应以 B 为 `before`（warnings 差 2 条） | §5.1 `key3`；§5.3；§4.1 R3；S2 §4.10 | 缓存脏读：`PreviewView.warnings` 与「按 R3 重建」不等（X2 直接命中） | **〔v0.4：已关闭 — 用户裁定取 ①，正文已落〕** ① `key3 = lineId#sig#scope#b<beforeSig>`（无线史记 `-`）；② `prevResolved` / `prevSig` 只在 sig 变化时前移（= 上一个**不同** sig 的成功结果，同 sig 重入不改写 → `previewFor` 幂等）；③ X2 的「从零重建」定稿为**同参新 `EditorState` 重放同一 op 序列**（连 `before` 链一起从零长出）；④ S6-A13 加前提：`A→B→A` 的 `before` 是 B，按 R3 重算 → **S2 +1**（非缺陷）。L1 CI 已按此跑绿 | **S6（现 owner）**；`EditOp` / `PreviewView` 字段不变，无跨系统影响 |
+| **C-13** | **附录 D `template.hud.cost` 的 zh 串在最坏 args 下 23 字，破自身 22 上限**：`总念费 {0}/{3}（元素 {1} + 修饰 {2}）` 填 `12/12/12/3` → `总念费 12/12（元素 12 + 修饰 3）` = **23 字符** > §8.5「zh ≤ 22」 | 附录 D；§8.5 | X6 长度 lint 恒 fail（36 例） | **〔v0.4：已关闭 — 用户裁定取 ①，正文已落〕** 附录 D 去掉 3 处填充空格：`总念费 {0}/{3}（元素{1}+修饰{2}）` → 最坏 **20 字符**；键名 / args 序 / 语义不变，en 串不动（实测 ≤ 52） | **S6（现 owner）** |
 
 ## 附录 D · S6 自持文本键（`S6_KEY_SET`，14 键 × zh / en）
 
@@ -974,9 +981,10 @@ rows.state    = (overload.text ?? "—") + " · " + formView.hud.entropy + " · 
 | `template.err.UNKNOWN_MODIFIER` | — | 未知修饰（数据错误） | Unknown modifier (data) | E-07（**仅日志**） |
 | `template.err.LOCKED_RUNE` | — | 尚未悟得此爻 | This rune is not yet unlocked | E-08（红 / 库项置灰） |
 | `template.err.MODIFIER_NOT_IN_SCOPE` | — | 该修饰不在当前范围（构建错误） | Modifier out of scope (build) | E-09（**仅日志**） |
-| `template.hud.cost` | 0 `totalCost` · 1 `elementCost` · 2 `modifierCost` · 3 `cap` | 总念费 {0}/{3}（元素 {1} + 修饰 {2}） | Total cost {0}/{3} (runes {1} + mods {2}) | 三行数字 行 1 / 念费条 |
+| `template.hud.cost` | 0 `totalCost` · 1 `elementCost` · 2 `modifierCost` · 3 `cap` | 总念费 {0}/{3}（元素{1}+修饰{2}） | Total cost {0}/{3} (runes {1} + mods {2}) | 三行数字 行 1 / 念费条 |
 | `template.hud.distort` | 0 `nRuns` | 再 {0} 次失真 | Distorts in {0} casts | 三行数字 行 3（`runs` = S8 `distortInRuns`，v0.2；`null` → 不渲，显 `—`） |
 | `template.hint.cooling` | — | 冷却中 · 尚不可释放 | Cooling · cannot cast yet | `RELEASE` 被 gate 拒（`KB_MOUSE`/手柄伺） |
 | `template.hint.unsaved` | — | 再按一次退出 · 未保存改动将丢弃 | Press again to exit · unsaved changes lost | `Esc` 首次于 `EDITING` |
 
 > 键名文法与 S5 一致（`template.<组>.<码>`）；en 侧换词复用 S5 `arg.*` 43 词表；长度上限 zh ≤ 22 字 / en ≤ 52 字符（§8.5）。
+> **v0.4 · C-13**：`template.hud.cost` 的 zh 串原为 `总念费 {0}/{3}（元素 {1} + 修饰 {2}）`，填满 `12/12/12/3` 时 **23 字**破 22 上限 → 去掉 3 处填充空格（**20 字**）；键名 / args 序 / 语义不变，en 侧不动。

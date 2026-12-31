@@ -113,6 +113,21 @@ jobs:
           path: production/s6_results/s6_verify.json
           if-no-files-found: warn
 
+      # S7 六条穷举断言（GDD-S7 §8.4 X1–X6）：X1 18.6 万线 / 104 万段的段强度合成式（逐值 + 双实现 + 上界 +
+      # 乘序）、X2 7 主态 → §4.6 六分支互斥完备、X3 修饰组合 48 组、X4 36 有序属性对相激标记、
+      # X5 逆燃池守恒 400 线、X6 10 万步状态机；约 45 s
+      # 有 FAIL 则 exit 1（不要加 `|| true`）
+      - name: S7 六条穷举断言（X1–X6，施法战斗）
+        run: python code/rule_kernel/s7_verify.py --json production/s7_results/s7_verify.json
+
+      - name: 上传 S7 判定报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: s7-verify-report
+          path: production/s7_results/s7_verify.json
+          if-no-files-found: warn
+
       - name: 上传 S5 判定报告
         if: always()
         uses: actions/upload-artifact@v4

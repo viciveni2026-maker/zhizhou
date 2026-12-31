@@ -1,0 +1,342 @@
+{
+  "system": "S7",
+  "gdd": "design/gdd/systems/cast-combat.md",
+  "assertions": "X1–X6",
+  "pass": 6,
+  "fail": 0,
+  "elapsedSec": 43.4,
+  "results": [
+    {
+      "id": "X1",
+      "name": "段强度合成式逐值/上界/双实现/乘序",
+      "pass": true,
+      "fixtures": [
+        {
+          "case": "Ex1",
+          "got": [
+            669,
+            837,
+            837,
+            1004
+          ],
+          "exp": [
+            669,
+            837,
+            837,
+            1004
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex13A",
+          "got": [
+            223,
+            696,
+            277
+          ],
+          "exp": [
+            223,
+            696,
+            277
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex4a",
+          "got": [
+            270,
+            270,
+            337,
+            405
+          ],
+          "exp": [
+            270,
+            270,
+            337,
+            405
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex4b",
+          "got": [
+            437,
+            583,
+            349,
+            874
+          ],
+          "exp": [
+            437,
+            583,
+            349,
+            874
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex7",
+          "got": [
+            198,
+            198,
+            247,
+            198,
+            123,
+            237
+          ],
+          "exp": [
+            198,
+            198,
+            247,
+            198,
+            123,
+            237
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex8",
+          "got": [
+            360,
+            450,
+            360,
+            360,
+            180,
+            270
+          ],
+          "exp": [
+            360,
+            450,
+            360,
+            360,
+            180,
+            270
+          ],
+          "ok": true
+        },
+        {
+          "case": "W7",
+          "got": [
+            626,
+            783,
+            783,
+            432
+          ],
+          "exp": [
+            626,
+            783,
+            783,
+            432
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex14",
+          "got": [
+            648,
+            810,
+            810,
+            540,
+            216
+          ],
+          "exp": [
+            648,
+            810,
+            810,
+            540,
+            216
+          ],
+          "ok": true
+        },
+        {
+          "case": "PERFECT",
+          "got": [
+            137,
+            171,
+            171,
+            171,
+            205
+          ],
+          "exp": [
+            137,
+            171,
+            171,
+            171,
+            205
+          ],
+          "ok": true
+        },
+        {
+          "case": "ALL_VOID",
+          "got": [
+            450,
+            450,
+            300,
+            180
+          ],
+          "exp": [
+            450,
+            450,
+            300,
+            180
+          ],
+          "ok": true
+        },
+        {
+          "case": "Ex10_6",
+          "got": [
+            99,
+            123,
+            123,
+            247,
+            247,
+            712
+          ],
+          "exp": [
+            99,
+            123,
+            123,
+            247,
+            247,
+            712
+          ],
+          "ok": true
+        }
+      ],
+      "lines": 185916,
+      "segments": 1044876,
+      "dualImplMismatch": 0,
+      "upperViolations": 0,
+      "orderSensitiveCases": 47,
+      "orderCaseTotal": 144,
+      "firstOrderCase": {
+        "e100": 60,
+        "mulPpm": 1000,
+        "chainPpm": 160,
+        "declaredOrder": 10,
+        "codaBeforeChain": 11
+      },
+      "elapsedSec": 41.4,
+      "failures": []
+    },
+    {
+      "id": "X2",
+      "name": "7 主态 → §4.6 六分支一一对应（互斥/完备）",
+      "pass": true,
+      "branchCounts": {
+        "4.6.1_TECH": 476185,
+        "4.6.6_VOID": 174146,
+        "4.6.2_COMBINE": 24945,
+        "4.6.3_PAN": 366375,
+        "4.6.4_PERFECT": 1925,
+        "4.6.5_PURE_PAN": 1300
+      },
+      "stateCounts": {
+        "SINGLE_MAIN": 85790,
+        "DUAL_MAIN": 5040,
+        "VOID_MAIN": 18280,
+        "PAN": 76175,
+        "PERFECT": 335,
+        "PURE_PAN": 260,
+        "VOID_ONLY": 36
+      },
+      "craftedStates": {
+        "PERFECT": {
+          "mainState": "PERFECT",
+          "technique": false,
+          "branches": [
+            "4.6.4_PERFECT"
+          ]
+        },
+        "PURE_PAN": {
+          "mainState": "PURE_PAN",
+          "technique": false,
+          "branches": [
+            "4.6.5_PURE_PAN",
+            "4.6.6_VOID"
+          ]
+        }
+      },
+      "unreachableStates": [],
+      "dupViolations": 0,
+      "missingViolations": 0,
+      "failures": []
+    },
+    {
+      "id": "X3",
+      "name": "修饰组合 → chainPpm/shotsTotal/plannedAt",
+      "pass": true,
+      "rows": 48,
+      "failures": []
+    },
+    {
+      "id": "X4",
+      "name": "36 有序属性对 → 5 激/5 生边界恰 1 条 mark",
+      "pass": true,
+      "rows": 72,
+      "clashTags": [
+        "伐",
+        "截流",
+        "熔断",
+        "破土",
+        "蒸爆"
+      ],
+      "genTags": [
+        "凝露",
+        "抽枝",
+        "焦土",
+        "矿脉",
+        "薪火"
+      ],
+      "failures": []
+    },
+    {
+      "id": "X5",
+      "name": "逆燃池守恒（pool=ΣHIT / BURST 恰 1 / pool=0 → 0 次）",
+      "pass": true,
+      "lines": 400,
+      "poolZeroLines": 0,
+      "maxPoolMilliSU": 1798,
+      "poolConservationChecks": 400,
+      "failures": []
+    },
+    {
+      "id": "X6",
+      "name": "状态机：canRelease 互斥 / ACK / 统计非负 / 拒绝无副作用",
+      "pass": true,
+      "steps": 100000,
+      "stats": {
+        "release": 29981,
+        "accepted": 3136,
+        "rejected": 12128,
+        "done": 3136,
+        "busy": 0,
+        "cooling": 13622,
+        "stunned": 2432,
+        "dead": 10791,
+        "incon": 12128
+      },
+      "failures": []
+    }
+  ],
+  "gaps": [
+    {
+      "id": "C-15",
+      "where": "GDD-S7 §4.3 逐值表 Ex10 行",
+      "issue": "该行为 7 段线，超 S1 `MAX_ELEMENT_RUNES=6`；DEF-05 后 Ex10 已改 6 爻线，S7 表未同步",
+      "handling": "验证用 6 爻线复算（期望 99/123/123/247/247/712），未改上游文档"
+    },
+    {
+      "id": "C-16",
+      "where": "GDD-S7 §4.7.4 `virtualFactorPpm`",
+      "issue": "S2 `ext` 只给 `virtualSeed`，未给「虚显」标志位；S7 无法区分「种子为 0」与「未虚显」",
+      "handling": "实现按 `virtualSeed==0 → 1000` 兜底并保留 `virtualSeedVisible` 键探测；待 S2/S8 定口径"
+    },
+    {
+      "id": "C-17",
+      "where": "GDD-S7 §4.6.1–4.6.5 家族效果",
+      "issue": "BURN/SLOW/WARD/BLIND/KNOCKBACK/域 tick 的具体落地与 `applyHit` debuff 未在参考实现内",
+      "handling": "参考实现只落「通道骨架 + 命中计数 + 逆燃池」，X1–X6 判据不依赖这些数值；交 S14 锚点表"
+    }
+  ],
+  "timestamp": "2026-12-31T12:36:56"
+}

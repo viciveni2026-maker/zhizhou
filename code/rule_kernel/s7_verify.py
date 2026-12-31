@@ -572,6 +572,9 @@ GAPS = [
      "issue": "字面 `3^k` / `400^k` 与 `SPLIT_STACK_MAX_SHOTS 9` 的截断不自洽（k ≥ 3 时链与发数不同步）",
      "handling": "实现取 `kEff = min(kSplit, 2)` 后再叠乘 → `chainPpm ∈ {1000,400,160}`、`shotsTotal ∈ {1,3,9}`",
      "status": "closed-2026-12-31", "closedIn": "GDD-S7 v0.3 §3.9（新增 `SPLIT_STACK_MAX_COUNT=2`）+ §4.4（`kEff` 两段式）"},
+    {"id": "C-20", "where": "GDD-S7 §3.6 数量上界注",
+     "issue": "`sfxEvent ≤ 48` 占位与「每次命中都配音」的 3-hit 口径不自洽：同口径最坏 = 4 + 12 + 36 + 6 = 58 > 48",
+     "handling": "spike1 实测：表内可达模板 34 ≤ 48 过门；严格界 58 记 `sfx_events_strict_bound`，待 design 裁定（改上界 64 或给命中音加 200 ms 合并闸）"},
 ]
 
 

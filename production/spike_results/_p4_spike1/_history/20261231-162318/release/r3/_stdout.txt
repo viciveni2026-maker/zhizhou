@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[harness] build=release engine=4.7.2-stable (official) suite=spike1
+[harness] cores=12 cpu=Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz
+[spike1] engine 4.7.2-stable (official)
+======================================================================
+spike1_pool   PASS
+用例 19/19 通过，用时 84 ms
+--- 度量 ---
+  active_shots_at_end                18
+  alloc_objects_steady               0
+  container_grow                     0
+  event_buffer_cap                   128
+  event_buffer_overflow              0
+  event_buffer_written               76
+  frames_measured                    600
+  fx_events_per_cast                 76
+  mem_delta_bytes_total              0
+  mem_delta_mb_per_10min_extrapolated 0.0
+  pool_acquire_count                 180
+  pool_release_count                 180
+  s8_resident_bytes_per_run          0.0
+  s8_resident_cap_bytes              4096
+  s8_runs_measured                   200
+  sfx_events_per_cast                34
+  sfx_events_strict_bound            58
+  shots_spawned                      180
+  spawn_denied_count                 3
+  spawn_deny_reasons                 ["BULLET_CAP", "ALIVE_CAP", "POOL_FULL"]
+  string_concat                      0
+  tick_avg_us                        124.1
+  tick_p99_ms                        0.338
+  tick_p99_us                        338
+  tiny_pool_denied                   4
+  tiny_pool_spawned                  4
+  ui_child_adds_after_build          0
+  ui_child_frees                     0
+  ui_edit_p95_ms                     0.001
+  ui_edit_p95_us                     1
+  ui_tree_builds                     1
+======================================================================

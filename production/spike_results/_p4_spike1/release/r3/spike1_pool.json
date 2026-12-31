@@ -1,0 +1,227 @@
+{
+  "cases_failed": 0,
+  "cases_passed": 19,
+  "cases_total": 19,
+  "checks": [
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "pool",
+      "name": "新建对象代理 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "pool",
+      "name": "容器扩容代理 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "pool",
+      "name": "string 拼接代理 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 18,
+      "expected": 18,
+      "group": "pool",
+      "name": "池容量稳态不变",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 180,
+      "expected": 180,
+      "group": "pool",
+      "name": "acquire 次数 == shotsSpawned",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 180,
+      "expected": 180,
+      "group": "pool",
+      "name": "release 次数 == shotsSpawned",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        4,
+        4
+      ],
+      "expected": [
+        4,
+        4
+      ],
+      "group": "pool",
+      "name": "池满请求被拒且不静默（4 成 / 4 拒）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "group": "limit",
+      "name": "spawnDeniedCount == 3（三类上限各 +1 次）",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        "BULLET_CAP",
+        "ALIVE_CAP",
+        "POOL_FULL"
+      ],
+      "expected": [
+        "BULLET_CAP",
+        "ALIVE_CAP",
+        "POOL_FULL"
+      ],
+      "group": "limit",
+      "name": "拒绝理由顺序 = BULLET_CAP / ALIVE_CAP / POOL_FULL",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "events",
+      "name": "单次施法 fxEvent ≤ 96",
+      "note": "fx=76 / cap=96",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "events",
+      "name": "单次施法 sfxEvent ≤ 48",
+      "note": "sfx=34 / cap=48",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "events",
+      "name": "事件环形缓冲 128 未溢出",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "s8mem",
+      "name": "S8 结构声明字节 ≤ 4 KB/run",
+      "note": "declared=1792 B/run（256+64+128 元素 × 4 B）",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "tick",
+      "name": "S7.tick 等价负载 p99 ≤ 1.0 ms",
+      "note": "p99=0.272 ms",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "ui",
+      "name": "控件树重建次数 = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "ui",
+      "name": "稳态期 add_child = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "group": "ui",
+      "name": "稳态期 queue_free = 0",
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "ui",
+      "name": "数据层 P95 ≤ 2 ms",
+      "note": "p95=0.001 ms",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "group": "mem",
+      "name": "稳态内存增量外推 ≤ 1 MB/10min",
+      "note": "实测 0 B / 600 帧",
+      "pass": true
+    }
+  ],
+  "engine": "4.7.2-stable (official) (build ed1daf0bf001b61586d9930840f2f1394092c079)",
+  "extra": {
+    "harness": "main_scene",
+    "note": "8s→10min 为线性外推，非 10 分钟实测；事件预算段喂的是 GDD-S7 §3.6 形式最坏模板（12 发），非随机生成；S8 常驻为 200 次取样均值"
+  },
+  "metrics": {
+    "active_shots_at_end": 18,
+    "alloc_objects_steady": 0,
+    "container_grow": 0,
+    "event_buffer_cap": 128,
+    "event_buffer_overflow": 0,
+    "event_buffer_written": 76,
+    "frames_measured": 600,
+    "fx_events_per_cast": 76,
+    "mem_delta_bytes_total": 0,
+    "mem_delta_mb_per_10min_extrapolated": 0.0,
+    "pool_acquire_count": 180,
+    "pool_release_count": 180,
+    "s8_resident_bytes_declared": 1792,
+    "s8_resident_bytes_per_run": 0.0,
+    "s8_resident_cap_bytes": 4096,
+    "s8_resident_method": "declared_only（release 下 static_mem 不敏感）",
+    "s8_runs_measured": 200,
+    "sfx_events_per_cast": 34,
+    "sfx_events_strict_bound": 58,
+    "shots_spawned": 180,
+    "spawn_denied_count": 3,
+    "spawn_deny_reasons": [
+      "BULLET_CAP",
+      "ALIVE_CAP",
+      "POOL_FULL"
+    ],
+    "string_concat": 0,
+    "tick_avg_us": 119.4,
+    "tick_p99_ms": 0.272,
+    "tick_p99_us": 272,
+    "tiny_pool_denied": 4,
+    "tiny_pool_spawned": 4,
+    "ui_child_adds_after_build": 0,
+    "ui_child_frees": 0,
+    "ui_edit_p95_ms": 0.001,
+    "ui_edit_p95_us": 1,
+    "ui_tree_builds": 1
+  },
+  "report": "spike1_pool",
+  "runtime": {
+    "build": "release",
+    "cpu": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+    "cpu_cores": 12,
+    "elapsed_ms": 90,
+    "is_debug_build": false,
+    "static_mem_bytes": 0
+  },
+  "verdict": "PASS"
+}

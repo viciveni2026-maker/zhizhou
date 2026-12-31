@@ -6,7 +6,7 @@ extends Node
 ##   是**判定**：`checkAnchor` 的 ±20% 整数式、`judge` 的三态、`topViolations` 的全序、
 ##   H5/S5 标定占位门。这些都是 S14 **自有**逻辑，不依赖 S1–S8 语义 → 现在就能做成真的。
 ##
-## 与 Python 参考实现 code/rule_kernel/s14_judge.py **逐项对照**（同一个向量表，37 项）。
+## 与 Python 参考实现 code/rule_kernel/s14_judge.py **逐项对照**（同一个向量表，40 项）。
 ##
 ## 跑法（editor）：
 ##   Godot_v4.7.2-stable_win64_console.exe --headless --path code\godot -- --suite spike6 --out-dir production\spike_results
@@ -23,6 +23,27 @@ const KIND_ORDER := [
 	"SAMPLE_INSUFFICIENT", "PERF_BUDGET", "DIV0_GUARD",
 ]
 const MAX_TOP := 20
+
+# ---------------------------------------------------------------- notes[] 三条固定锚点注
+# 与 Python 侧 REPORT_NOTES **逐字相同**（GDD-S14 §3.4 ③ / 不变量 I12 / 断言 A12-L4）。
+# 文本不得改写：改一个字就是 I12 违规，两侧必须同步。
+const REPORT_NOTES := [
+	{
+		"id": "anchor.purepan",
+		"text": "PURE_PAN（纯泛）锚点行：MVP 集 0 命中（1,224,561 条）；1.0 权重 2 集 990 例（11,102,666 条）。S6 保留实现 + 夹具 S6-A18；S14 不改 CN-002 读表注；本表记 1 行（回归行，不入判定）",
+		"landing": "quant.exceptionRows[PURE_PAN] + 本注",
+	},
+	{
+		"id": "anchor.cn7nine",
+		"text": "CN-002 §7 的 14 组示例，MVP 编辑器只能逐字复现 9 组；S14 读例只读这 9 组；规则层以 S2 §8.2 全 21 行为准",
+		"landing": "notes[] + §4.2 注",
+	},
+	{
+		"id": "anchor.fullvoidcd",
+		"text": "全虚冷却随 totalCost 变、不固定：[虚3][虚3][虚2][虚1]（totalCost 9）→ 1575；[虚3]×4（totalCost 12）→ 2700（finalCooldownMs 属 S2，S14 只读，不产冷却）",
+		"landing": "notes[] + §3.2 例外行",
+	},
+]
 
 # ---------------------------------------------------------------- 锚点表
 func _anchor_microsu(mult_ppm: int) -> int:
@@ -298,8 +319,22 @@ func run() -> int:
 	# ── V10 · int64 界（B-10）
 	rep.check("bounds", "A×denSum 上界不溢出 int64", 14400000 * 12 * 1000000 <= 9223372036854775807, true)
 
-	# ── 互证标记：Python 侧同一向量表 37 项全过
-	rep.metric("vectors", 37)
+	# ── V11 · notes[] 三条固定锚点注在（I12 / A12-L4）
+	var note_ids: Array = []
+	var note_text_ok := true
+	var note_landing_ok := true
+	for n in REPORT_NOTES:
+		note_ids.append(str(n["id"]))
+		if str(n["text"]).strip_edges() == "":
+			note_text_ok = false
+		if str(n["landing"]).strip_edges() == "":
+			note_landing_ok = false
+	rep.check("notes", "V11 notes 三条", note_ids, ["anchor.purepan", "anchor.cn7nine", "anchor.fullvoidcd"])
+	rep.check("notes", "V11 notes 无空串", note_text_ok, true)
+	rep.check("notes", "V11 notes 落点非空", note_landing_ok, true)
+
+	# ── 互证标记：Python 侧同一向量表 40 项全过
+	rep.metric("vectors", 40)
 	rep.metric("def_01", "deviationPpm 显示式与 §3.2 量纲不自洽（判定式不受影响）")
 
 	rep.summarize()

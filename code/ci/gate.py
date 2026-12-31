@@ -45,7 +45,7 @@ EXPECTED_SCALES = {            # 4 套枚举集规模（GDD §4.2）
     "ENUM_V1W2_16": 11_102_666,
     "ENUM_6ATTR_18": 22_132_782,
 }
-EXPECTED_JUDGE_VECTORS = 37    # s14_judge.py / spike6 同一向量表
+EXPECTED_JUDGE_VECTORS = 40    # s14_judge.py / spike6 同一向量表（V11 三条 notes 后 37 → 40）
 
 COLD_RATIO = 0.80              # 探针 ratio ≥ 0.80 → COLD
 WARM_RATIO = 0.65              # 0.65–0.80 → WARM；< 0.65 → HOT
@@ -153,13 +153,13 @@ def level_l1(results: str, build: str) -> Checks:
             c.add("L1-GOLDEN", "golden 判定 + 94 条向量", g.get("verdict") == "PASS" and calls == 94,
                   f"{tag}: verdict={g.get('verdict')} vector_calls={calls}", tag=tag)
 
-        # --- spike6：S14 判定核心 37 向量 ---
+        # --- spike6：S14 判定核心 40 向量 ---
         j = _suite(rd, "spike6_judge")
         if j is None:
             c.add("L1-JUDGE", "spike6 报告存在", None, f"{tag}: 缺 spike6_judge.json", tag=tag)
         else:
             vectors = int(j.get("metrics", {}).get("vectors", 0) or 0)
-            c.add("L1-JUDGE", "S14 判定核心 37 向量", j.get("verdict") == "PASS" and vectors == EXPECTED_JUDGE_VECTORS,
+            c.add("L1-JUDGE", "S14 判定核心 40 向量", j.get("verdict") == "PASS" and vectors == EXPECTED_JUDGE_VECTORS,
                   f"{tag}: verdict={j.get('verdict')} vectors={vectors}", tag=tag)
 
         # --- spike5：真实枚举器（L1 的全部硬指标都在这） ---

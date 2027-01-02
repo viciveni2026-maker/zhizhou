@@ -271,6 +271,15 @@ jobs:
           grep -q "checks=" /tmp/s2_vectors.log
           if grep -q "SCRIPT ERROR" /tmp/s2_vectors.log; then echo "::error::GDScript 运行时错误（断言可能被吞，结果不可信）"; exit 1; fi
 
+      # ---------- M0-05/06 警告配额（G12）+ 悬崖双态 ----------
+      - name: M0-05/06 警告配额与悬崖双态（栏≤1 行 / 环外≤2 枚 / tag≤1 / ⚠✕）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$GODOT" --headless --path code/godot_game --quit-after 180 --script res://tests/unit/test_warn_ui.gd -- --out "$PWD/production/m0/report" 2>&1 | tee /tmp/warn_ui.log
+          grep -q "RESULT: PASS" /tmp/warn_ui.log
+          if grep -q "SCRIPT ERROR" /tmp/warn_ui.log; then echo "::error::GDScript 运行时错误（断言可能被吞，结果不可信）"; exit 1; fi
+
       # ---------- 判定 ----------
       # gate.py 是三层门共用的一份判定；这里跑 L1
       - name: L1 判定

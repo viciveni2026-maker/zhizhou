@@ -1,0 +1,26 @@
+{
+  "checker": "m0_warn_g12",
+  "checks": 36,
+  "cliff": {
+    "red_example": "火 失去主档（48.9% → 39.0%）",
+    "threshold_cases": 8,
+    "void_two_paths": {
+      "removed": "移除虚爻 → 虚显失效、逆法全失",
+      "sacrificed": "虚被舍 → 虚显失效、逆法全失"
+    }
+  },
+  "fails": [],
+  "g12": {
+    "bar_count": 1,
+    "bar_max": 1,
+    "climb_not_yellow": true,
+    "info_not_in_quota": true,
+    "ring_count": 2,
+    "ring_max": 2,
+    "tag_attrs": 6,
+    "tag_per_attr_max": 1,
+    "thresholds_covered": 8,
+    "violations": []
+  },
+  "verdict": "PASS"
+}

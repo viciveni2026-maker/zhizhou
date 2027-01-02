@@ -20,7 +20,7 @@
 ## 常用命令
 
 ```powershell
-# 布局与分层验收（M0-01/02/03/03b/04，L1–L9）
+# 布局与分层验收（M0-01/02/03/03b/04/05/06，L1–L10）
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\check_layout.py
 
 # 比例环几何单测（M0-04）：96/48/24 刻度 8·3·0、段宽阶梯、染/虚画法、悬崖 ≤2
@@ -48,6 +48,17 @@
 # 结果仍可能打印 PASS，所以 grep 到 SCRIPT ERROR 就当失败）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
   --headless --path code\godot_game --quit-after 180 --script res://tests/unit/test_s2_vectors.gd
+
+# M0-05/06 警告配额 + 悬崖双态单测（G12：栏≤1 行 / 环外≤2 枚 / tag 每属性≤1；
+# 悬崖 ⚠/✕「当前 → 改后」；虚失效两路径；升档不报黄。会写 production/m0/report/g12_quota.json）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --headless --path code\godot_game --quit-after 180 --script res://tests/unit/test_warn_ui.gd `
+  -- --out <报告目录>
+
+# M0-05/06 视觉证据（1280×800 三层 + info/升档细字；**不能加 --headless**）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --path code\godot_game --quit-after 400 --script res://tests/tools/render_warning_bar.gd `
+  -- --out <报告目录>
 
 # 数据表运行时加载自检（M0-02，headless）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `

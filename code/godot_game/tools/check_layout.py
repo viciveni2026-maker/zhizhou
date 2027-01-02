@@ -255,6 +255,70 @@ def main() -> int:
         "violations": bad_name,
     })
 
+    # M0-05/06 · L10：警告三层（全局栏 / 环外缘 / 行尾 tag）+ 悬崖双态（⚠ / ✕）
+    bad_warn = []
+    warn_files = [
+        "src/ui/hud/warning_bar.gd",
+        "src/ui/hud/warn_priority.gd",
+        "src/ui/hud/cliff_warn.gd",
+        "tests/unit/test_warn_ui.gd",
+        "tests/tools/render_warning_bar.gd",
+    ]
+    for rel in warn_files:
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_warn.append(rel + "：缺文件")
+
+    bar_p = os.path.join(ROOT, "src", "ui", "hud", "warning_bar.gd")
+    if os.path.isfile(bar_p):
+        with io.open(bar_p, encoding="utf-8") as f:
+            bar_txt = f.read()
+        if "extends Control" not in bar_txt:
+            bad_warn.append("warning_bar.gd：必须是 Control（三层承载是 Control + _draw）")
+        for child_api in ("add_child(", "instantiate()", "Label.new(", "Sprite2D.new("):
+            if child_api in bar_txt:
+                bad_warn.append(f"warning_bar.gd：出现子节点 API {child_api}（要求零子节点）")
+        if "PackedInt32Array([5" in bar_txt or "5, 10, 15, 20" in bar_txt:
+            bad_warn.append("warning_bar.gd：出现阈值序列字面量（须走 thresholds.tres）")
+        for lit in TIER_NAMES_ALL:
+            if "\"" + lit + "\"" in bar_txt:
+                bad_warn.append(f"warning_bar.gd：出现档名字面量「{lit}」")
+
+    prio_p = os.path.join(ROOT, "src", "ui", "hud", "warn_priority.gd")
+    if os.path.isfile(prio_p):
+        with io.open(prio_p, encoding="utf-8") as f:
+            prio_txt = f.read()
+        if "extends RefCounted" not in prio_txt:
+            bad_warn.append("warn_priority.gd：必须是纯 RefCounted")
+        for frozen in ("MAX_BAR := 1", "MAX_RING := 2", "MAX_TAG_PER_ATTR := 1"):
+            if frozen not in prio_txt:
+                bad_warn.append(f"warn_priority.gd：配额常量未冻结（缺 {frozen}）")
+        for lit in TIER_NAMES_ALL:
+            if "\"" + lit + "\"" in prio_txt:
+                bad_warn.append(f"warn_priority.gd：出现档名字面量「{lit}」")
+
+    cliff_p = os.path.join(ROOT, "src", "ui", "hud", "cliff_warn.gd")
+    if os.path.isfile(cliff_p):
+        with io.open(cliff_p, encoding="utf-8") as f:
+            cliff_txt = f.read()
+        if "extends RefCounted" not in cliff_txt:
+            bad_warn.append("cliff_warn.gd：必须是纯 RefCounted")
+        if "WARN_TRIANGLE" not in cliff_txt or "CROSS_SQUARE" not in cliff_txt:
+            bad_warn.append("cliff_warn.gd：⚠ / ✕ 双态图标未落（缺 WARN_TRIANGLE / CROSS_SQUARE）")
+        if "HOLLOW_RING" not in cliff_txt:
+            bad_warn.append("cliff_warn.gd：缺 info 空心小环（逆法未现不占红/黄配额）")
+        if "PATH_SACRIFICED" not in cliff_txt or "PATH_REMOVED" not in cliff_txt:
+            bad_warn.append("cliff_warn.gd：虚显失效两条路径未区分（移除虚爻 / 虚被舍）")
+        for lit in TIER_NAMES_ALL:
+            if "\"" + lit + "\"" in cliff_txt:
+                bad_warn.append(f"cliff_warn.gd：出现档名字面量「{lit}」")
+
+    checks.append({
+        "id": "L10",
+        "name": "警告三层 + 悬崖双态（栏≤1 / 环外≤2 / tag≤1 / ⚠✕ + 虚失效两路径）（M0-05/06）",
+        "pass": not bad_warn,
+        "violations": bad_warn,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

@@ -1,7 +1,7 @@
 {
   "checker": "m0_layout",
   "root": "C:\\Users\\13654\\Desktop\\织咒_项目成果_2026-12-25\\code\\godot_game",
-  "total": 9,
+  "total": 10,
   "failed": 0,
   "verdict": "PASS",
   "checks": [
@@ -58,6 +58,12 @@
     {
       "id": "L9",
       "name": "名字 / 警告 / 判定明细（RefCounted / 字表外置 / 八码齐备 / 重放就位）（M0-03b）",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "L10",
+      "name": "警告三层 + 悬崖双态（栏≤1 / 环外≤2 / tag≤1 / ⚠✕ + 虚失效两路径）（M0-05/06）",
       "pass": true,
       "violations": []
     }

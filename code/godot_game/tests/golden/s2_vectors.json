@@ -1424,6 +1424,127 @@
    }
   },
   {
+   "id": "Ex10",
+   "segments": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 10,
+    "totalCost": 10,
+    "modifierCost": 0,
+    "T": 1150,
+    "A_attr": [
+     100,
+     125,
+     125,
+     250,
+     250,
+     300
+    ],
+    "pPermille": [
+     87,
+     109,
+     109,
+     217,
+     217,
+     261
+    ],
+    "tier": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     5
+    ],
+    "tierNames": [
+     "染",
+     "痕二",
+     "痕二",
+     "次四",
+     "次四",
+     "次三"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      3,
+      4
+     ],
+     "trace": [
+      1,
+      2
+     ],
+     "stain": [
+      0
+     ]
+    },
+    "dropped": [],
+    "compositionCount": 5,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     400,
+     400
+    ],
+    "traceCoefs": [
+     500,
+     500
+    ],
+    "stainCoef": 500,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 3,
+    "panBalancePpm": 100,
+    "cooldownMs": 2500,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2250,
+    "entropyDelta": 8,
+    "nextTierGap": [
+     13,
+     41,
+     41,
+     33,
+     33,
+     39
+    ]
+   }
+  },
+  {
    "id": "Ex11A",
    "segments": [
     [
@@ -2109,43 +2230,7 @@
    }
   }
  ],
- "ex_blocked": [
-  {
-   "id": "Ex10",
-   "segments": [
-    [
-     1,
-     3
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     0,
-     1
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     5,
-     1
-    ]
-   ],
-   "modifierCost": 0,
-   "reason": "元素爻数上限 6（S1 MAX_ELEMENT_RUNES）"
-  }
- ],
+ "ex_blocked": [],
  "golden_s1s2": [
   {
    "fn": "e100",
@@ -13553,6 +13638,122 @@
   {
    "segments": [
     [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 12,
+    "totalCost": 12,
+    "modifierCost": 0,
+    "T": 1300,
+    "A_attr": [
+     200,
+     500,
+     0,
+     0,
+     100,
+     500
+    ],
+    "pPermille": [
+     154,
+     385,
+     0,
+     0,
+     77,
+     385
+    ],
+    "tier": [
+     3,
+     7,
+     0,
+     0,
+     1,
+     7
+    ],
+    "tierNames": [
+     "痕一",
+     "次一",
+     "未成",
+     "未成",
+     "染",
+     "次一"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      1
+     ],
+     "trace": [
+      0
+     ],
+     "stain": [
+      4
+     ]
+    },
+    "dropped": [],
+    "compositionCount": 3,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     550
+    ],
+    "traceCoefs": [
+     650
+    ],
+    "stainCoef": 500,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 3000,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2700,
+    "entropyDelta": 12,
+    "nextTierGap": [
+     46,
+     15,
+     50,
+     50,
+     23,
+     15
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
      5,
      1
     ],
@@ -16329,6 +16530,118 @@
   {
    "segments": [
     [
+     5,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 9,
+    "totalCost": 9,
+    "modifierCost": 0,
+    "T": 975,
+    "A_attr": [
+     0,
+     300,
+     125,
+     250,
+     0,
+     300
+    ],
+    "pPermille": [
+     0,
+     308,
+     128,
+     256,
+     0,
+     308
+    ],
+    "tier": [
+     0,
+     6,
+     2,
+     5,
+     0,
+     6
+    ],
+    "tierNames": [
+     "未成",
+     "次二",
+     "痕二",
+     "次三",
+     "未成",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      1,
+      3
+     ],
+     "trace": [
+      2
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "ZONG",
+    "scaleMultPpm": 1500,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     450
+    ],
+    "traceCoefs": [
+     500
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2250,
+    "overloaded": false,
+    "chargeModPct": -30,
+    "finalCooldownMs": 1575,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     50,
+     42,
+     22,
+     44,
+     50,
+     42
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
      1,
      3
     ],
@@ -17042,6 +17355,114 @@
      50,
      50,
      50
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     0,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 10,
+    "totalCost": 10,
+    "modifierCost": 0,
+    "T": 950,
+    "A_attr": [
+     300,
+     225,
+     0,
+     0,
+     125,
+     300
+    ],
+    "pPermille": [
+     316,
+     237,
+     0,
+     0,
+     132,
+     316
+    ],
+    "tier": [
+     6,
+     4,
+     0,
+     0,
+     2,
+     6
+    ],
+    "tierNames": [
+     "次二",
+     "次四",
+     "未成",
+     "未成",
+     "痕二",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      0,
+      1
+     ],
+     "trace": [
+      4
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     400
+    ],
+    "traceCoefs": [
+     500
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2500,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2250,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     34,
+     13,
+     50,
+     50,
+     18,
+     34
     ]
    }
   },
@@ -18180,6 +18601,116 @@
      33,
      50,
      -1
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 11,
+    "totalCost": 11,
+    "modifierCost": 0,
+    "T": 1050,
+    "A_attr": [
+     150,
+     0,
+     300,
+     300,
+     0,
+     300
+    ],
+    "pPermille": [
+     143,
+     0,
+     286,
+     286,
+     0,
+     286
+    ],
+    "tier": [
+     2,
+     0,
+     5,
+     5,
+     0,
+     5
+    ],
+    "tierNames": [
+     "痕二",
+     "未成",
+     "次三",
+     "次三",
+     "未成",
+     "次三"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      2,
+      3
+     ],
+     "trace": [
+      0
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     450,
+     450
+    ],
+    "traceCoefs": [
+     500
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [],
+    "fullHex": false,
+    "lawN": 3,
+    "panBalancePpm": 100,
+    "cooldownMs": 2750,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2475,
+    "entropyDelta": 9,
+    "nextTierGap": [
+     7,
+     50,
+     14,
+     14,
+     50,
+     14
     ]
    }
   },
@@ -19935,6 +20466,112 @@
      50,
      -1,
      50
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     0,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 9,
+    "totalCost": 9,
+    "modifierCost": 0,
+    "T": 800,
+    "A_attr": [
+     200,
+     0,
+     300,
+     0,
+     0,
+     300
+    ],
+    "pPermille": [
+     250,
+     0,
+     375,
+     0,
+     0,
+     375
+    ],
+    "tier": [
+     5,
+     0,
+     7,
+     0,
+     0,
+     7
+    ],
+    "tierNames": [
+     "次三",
+     "未成",
+     "次一",
+     "未成",
+     "未成",
+     "次一"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      2,
+      0
+     ],
+     "trace": [],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 3,
+    "coMainBase": -1,
+    "scaleCode": "ZONG",
+    "scaleMultPpm": 1500,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     550,
+     450
+    ],
+    "traceCoefs": [],
+    "stainCoef": -1,
+    "inverseLaws": [],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2250,
+    "overloaded": false,
+    "chargeModPct": -30,
+    "finalCooldownMs": 1575,
+    "entropyDelta": 12,
+    "nextTierGap": [
+     50,
+     50,
+     25,
+     50,
+     50,
+     25
     ]
    }
   },
@@ -31933,6 +32570,120 @@
   {
    "segments": [
     [
+     3,
+     2
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 11,
+    "totalCost": 11,
+    "modifierCost": 0,
+    "T": 1150,
+    "A_attr": [
+     0,
+     100,
+     250,
+     400,
+     0,
+     400
+    ],
+    "pPermille": [
+     0,
+     87,
+     217,
+     348,
+     0,
+     348
+    ],
+    "tier": [
+     0,
+     1,
+     4,
+     6,
+     0,
+     6
+    ],
+    "tierNames": [
+     "未成",
+     "染",
+     "次四",
+     "次二",
+     "未成",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      3,
+      2
+     ],
+     "trace": [],
+     "stain": [
+      1
+     ]
+    },
+    "dropped": [],
+    "compositionCount": 3,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     400
+    ],
+    "traceCoefs": [],
+    "stainCoef": 500,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2750,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2475,
+    "entropyDelta": 11,
+    "nextTierGap": [
+     50,
+     13,
+     33,
+     2,
+     50,
+     2
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
      2,
      2
     ],
@@ -32924,6 +33675,120 @@
   {
    "segments": [
     [
+     4,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 10,
+    "totalCost": 10,
+    "modifierCost": 0,
+    "T": 1035,
+    "A_attr": [
+     0,
+     110,
+     250,
+     300,
+     75,
+     300
+    ],
+    "pPermille": [
+     0,
+     106,
+     242,
+     290,
+     72,
+     290
+    ],
+    "tier": [
+     0,
+     2,
+     4,
+     5,
+     1,
+     5
+    ],
+    "tierNames": [
+     "未成",
+     "痕二",
+     "次四",
+     "次三",
+     "染",
+     "次三"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      3,
+      2
+     ],
+     "trace": [
+      1
+     ],
+     "stain": [
+      4
+     ]
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     450,
+     400
+    ],
+    "traceCoefs": [
+     500
+    ],
+    "stainCoef": 500,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 3,
+    "panBalancePpm": 100,
+    "cooldownMs": 2500,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2250,
+    "entropyDelta": 9,
+    "nextTierGap": [
+     50,
+     44,
+     8,
+     10,
+     28,
+     10
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
      3,
      1
     ],
@@ -33343,6 +34208,110 @@
      50,
      50,
      50
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 9,
+    "totalCost": 9,
+    "modifierCost": 0,
+    "T": 900,
+    "A_attr": [
+     0,
+     300,
+     0,
+     300,
+     0,
+     300
+    ],
+    "pPermille": [
+     0,
+     333,
+     0,
+     333,
+     0,
+     333
+    ],
+    "tier": [
+     0,
+     6,
+     0,
+     6,
+     0,
+     6
+    ],
+    "tierNames": [
+     "未成",
+     "次二",
+     "未成",
+     "次二",
+     "未成",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      1,
+      3
+     ],
+     "trace": [],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 3,
+    "coMainBase": -1,
+    "scaleCode": "ZONG",
+    "scaleMultPpm": 1500,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     500
+    ],
+    "traceCoefs": [],
+    "stainCoef": -1,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2250,
+    "overloaded": false,
+    "chargeModPct": -30,
+    "finalCooldownMs": 1575,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     50,
+     17,
+     50,
+     17,
+     50,
+     17
     ]
    }
   },
@@ -34561,6 +35530,112 @@
      50,
      50,
      50
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 10,
+    "totalCost": 10,
+    "modifierCost": 0,
+    "T": 950,
+    "A_attr": [
+     150,
+     0,
+     200,
+     300,
+     0,
+     300
+    ],
+    "pPermille": [
+     158,
+     0,
+     211,
+     316,
+     0,
+     316
+    ],
+    "tier": [
+     3,
+     0,
+     4,
+     6,
+     0,
+     6
+    ],
+    "tierNames": [
+     "痕一",
+     "未成",
+     "次四",
+     "次二",
+     "未成",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      3,
+      2
+     ],
+     "trace": [
+      0
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     400
+    ],
+    "traceCoefs": [
+     650
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2500,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2250,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     42,
+     50,
+     39,
+     34,
+     50,
+     34
     ]
    }
   },
@@ -35908,6 +36983,116 @@
      29,
      -1,
      27
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     5,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 11,
+    "totalCost": 11,
+    "modifierCost": 0,
+    "T": 1025,
+    "A_attr": [
+     225,
+     0,
+     300,
+     200,
+     0,
+     300
+    ],
+    "pPermille": [
+     220,
+     0,
+     293,
+     195,
+     0,
+     293
+    ],
+    "tier": [
+     4,
+     0,
+     5,
+     3,
+     0,
+     5
+    ],
+    "tierNames": [
+     "次四",
+     "未成",
+     "次三",
+     "痕一",
+     "未成",
+     "次三"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      2,
+      0
+     ],
+     "trace": [
+      3
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     450,
+     400
+    ],
+    "traceCoefs": [
+     650
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [],
+    "fullHex": false,
+    "lawN": 3,
+    "panBalancePpm": 100,
+    "cooldownMs": 2750,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2475,
+    "entropyDelta": 9,
+    "nextTierGap": [
+     30,
+     50,
+     7,
+     5,
+     50,
+     7
     ]
    }
   },
@@ -40522,6 +41707,106 @@
      -1,
      50,
      -1
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 9,
+    "totalCost": 9,
+    "modifierCost": 0,
+    "T": 900,
+    "A_attr": [
+     0,
+     300,
+     0,
+     300,
+     0,
+     300
+    ],
+    "pPermille": [
+     0,
+     333,
+     0,
+     333,
+     0,
+     333
+    ],
+    "tier": [
+     0,
+     6,
+     0,
+     6,
+     0,
+     6
+    ],
+    "tierNames": [
+     "未成",
+     "次二",
+     "未成",
+     "次二",
+     "未成",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      1,
+      3
+     ],
+     "trace": [],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 3,
+    "coMainBase": -1,
+    "scaleCode": "ZONG",
+    "scaleMultPpm": 1500,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     500
+    ],
+    "traceCoefs": [],
+    "stainCoef": -1,
+    "inverseLaws": [
+     "LAW_FIRE"
+    ],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2250,
+    "overloaded": false,
+    "chargeModPct": -30,
+    "finalCooldownMs": 1575,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     50,
+     17,
+     50,
+     17,
+     50,
+     17
     ]
    }
   },
@@ -48750,6 +50035,116 @@
   {
    "segments": [
     [
+     0,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "modifierCost": 0,
+   "expect": {
+    "wSum": 10,
+    "totalCost": 10,
+    "modifierCost": 0,
+    "T": 925,
+    "A_attr": [
+     100,
+     0,
+     300,
+     0,
+     225,
+     300
+    ],
+    "pPermille": [
+     108,
+     0,
+     324,
+     0,
+     243,
+     324
+    ],
+    "tier": [
+     2,
+     0,
+     6,
+     0,
+     4,
+     6
+    ],
+    "tierNames": [
+     "痕二",
+     "未成",
+     "次二",
+     "未成",
+     "次四",
+     "次二"
+    ],
+    "mainState": "PAN",
+    "seats": {
+     "main": [
+      5
+     ],
+     "next": [
+      2,
+      4
+     ],
+     "trace": [
+      0
+     ],
+     "stain": []
+    },
+    "dropped": [],
+    "compositionCount": 4,
+    "coMainBase": -1,
+    "scaleCode": "JIN",
+    "scaleMultPpm": 1800,
+    "techniqueKind": "代主",
+    "concPpm": 0,
+    "coeffPpm": 500,
+    "affinityCoefs": [
+     500,
+     400
+    ],
+    "traceCoefs": [
+     500
+    ],
+    "stainCoef": -1,
+    "inverseLaws": [],
+    "fullHex": false,
+    "lawN": 4,
+    "panBalancePpm": 100,
+    "cooldownMs": 2500,
+    "overloaded": true,
+    "chargeModPct": -30,
+    "finalCooldownMs": 2250,
+    "entropyDelta": 10,
+    "nextTierGap": [
+     42,
+     50,
+     26,
+     50,
+     7,
+     26
+    ]
+   }
+  },
+  {
+   "segments": [
+    [
      1,
      1
     ],
@@ -51637,1729 +53032,7 @@
      42
     ]
    }
-  },
-  {
-   "segments": [
-    [
-     2,
-     3
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     0,
-     1
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 11,
-    "totalCost": 11,
-    "modifierCost": 0,
-    "T": 1125,
-    "A_attr": [
-     750,
-     0,
-     225,
-     0,
-     150,
-     0
-    ],
-    "pPermille": [
-     667,
-     0,
-     200,
-     0,
-     133,
-     0
-    ],
-    "tier": [
-     8,
-     0,
-     4,
-     0,
-     2,
-     0
-    ],
-    "tierNames": [
-     "主",
-     "未成",
-     "次四",
-     "未成",
-     "痕二",
-     "未成"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      0
-     ],
-     "next": [
-      2
-     ],
-     "trace": [
-      4
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 3,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "主",
-    "concPpm": 100,
-    "coeffPpm": 1100,
-    "affinityCoefs": [
-     800
-    ],
-    "traceCoefs": [
-     1000
-    ],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 0,
-    "cooldownMs": 2750,
-    "overloaded": true,
-    "chargeModPct": 0,
-    "finalCooldownMs": 3300,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     -1,
-     50,
-     50,
-     50,
-     17,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     1,
-     3
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 10,
-    "totalCost": 10,
-    "modifierCost": 0,
-    "T": 1000,
-    "A_attr": [
-     0,
-     225,
-     425,
-     0,
-     250,
-     100
-    ],
-    "pPermille": [
-     0,
-     225,
-     425,
-     0,
-     250,
-     100
-    ],
-    "tier": [
-     0,
-     4,
-     8,
-     0,
-     5,
-     2
-    ],
-    "tierNames": [
-     "未成",
-     "次四",
-     "主",
-     "未成",
-     "次三",
-     "痕二"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      2
-     ],
-     "next": [
-      4,
-      1
-     ],
-     "trace": [
-      5
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 4,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "主",
-    "concPpm": 0,
-    "coeffPpm": 1000,
-    "affinityCoefs": [
-     900,
-     800
-    ],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": 2,
-    "panBalancePpm": 0,
-    "cooldownMs": 2500,
-    "overloaded": true,
-    "chargeModPct": -30,
-    "finalCooldownMs": 2250,
-    "entropyDelta": 3,
-    "nextTierGap": [
-     50,
-     25,
-     -1,
-     50,
-     50,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     0,
-     2
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 12,
-    "totalCost": 12,
-    "modifierCost": 0,
-    "T": 1090,
-    "A_attr": [
-     150,
-     385,
-     375,
-     180,
-     0,
-     0
-    ],
-    "pPermille": [
-     138,
-     353,
-     344,
-     165,
-     0,
-     0
-    ],
-    "tier": [
-     2,
-     7,
-     6,
-     3,
-     0,
-     0
-    ],
-    "tierNames": [
-     "痕二",
-     "次一",
-     "次二",
-     "痕一",
-     "未成",
-     "未成"
-    ],
-    "mainState": "PAN",
-    "seats": {
-     "main": [
-      1
-     ],
-     "next": [
-      2
-     ],
-     "trace": [
-      3,
-      0
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 4,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "代主",
-    "concPpm": 0,
-    "coeffPpm": 500,
-    "affinityCoefs": [
-     500
-    ],
-    "traceCoefs": [
-     650,
-     500
-    ],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 100,
-    "cooldownMs": 3000,
-    "overloaded": true,
-    "chargeModPct": 0,
-    "finalCooldownMs": 3600,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     12,
-     47,
-     6,
-     35,
-     50,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     2,
-     2
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     2,
-     3
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 11,
-    "totalCost": 11,
-    "modifierCost": 0,
-    "T": 1195,
-    "A_attr": [
-     0,
-     220,
-     875,
-     0,
-     0,
-     100
-    ],
-    "pPermille": [
-     0,
-     184,
-     732,
-     0,
-     0,
-     84
-    ],
-    "tier": [
-     0,
-     3,
-     8,
-     0,
-     0,
-     1
-    ],
-    "tierNames": [
-     "未成",
-     "痕一",
-     "主",
-     "未成",
-     "未成",
-     "染"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      2
-     ],
-     "next": [],
-     "trace": [
-      1
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 2,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "主",
-    "concPpm": 120,
-    "coeffPpm": 1120,
-    "affinityCoefs": [],
-    "traceCoefs": [
-     1300
-    ],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": 1,
-    "panBalancePpm": 0,
-    "cooldownMs": 2750,
-    "overloaded": true,
-    "chargeModPct": -30,
-    "finalCooldownMs": 2475,
-    "entropyDelta": 3,
-    "nextTierGap": [
-     50,
-     16,
-     -1,
-     50,
-     50,
-     16
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     0,
-     2
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     3
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 7,
-    "totalCost": 7,
-    "modifierCost": 0,
-    "T": 825,
-    "A_attr": [
-     200,
-     625,
-     0,
-     0,
-     0,
-     0
-    ],
-    "pPermille": [
-     242,
-     758,
-     0,
-     0,
-     0,
-     0
-    ],
-    "tier": [
-     4,
-     8,
-     0,
-     0,
-     0,
-     0
-    ],
-    "tierNames": [
-     "次四",
-     "主",
-     "未成",
-     "未成",
-     "未成",
-     "未成"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      1
-     ],
-     "next": [
-      0
-     ],
-     "trace": [],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 2,
-    "coMainBase": -1,
-    "scaleCode": "ZONG",
-    "scaleMultPpm": 1500,
-    "techniqueKind": "主",
-    "concPpm": 140,
-    "coeffPpm": 1140,
-    "affinityCoefs": [
-     800
-    ],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 0,
-    "cooldownMs": 1750,
-    "overloaded": false,
-    "chargeModPct": 0,
-    "finalCooldownMs": 1750,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     8,
-     -1,
-     50,
-     50,
-     50,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     3,
-     1
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     4,
-     2
-    ],
-    [
-     3,
-     2
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 10,
-    "totalCost": 10,
-    "modifierCost": 0,
-    "T": 1045,
-    "A_attr": [
-     250,
-     0,
-     255,
-     320,
-     220,
-     0
-    ],
-    "pPermille": [
-     239,
-     0,
-     244,
-     306,
-     211,
-     0
-    ],
-    "tier": [
-     4,
-     0,
-     4,
-     6,
-     4,
-     0
-    ],
-    "tierNames": [
-     "次四",
-     "未成",
-     "次四",
-     "次二",
-     "次四",
-     "未成"
-    ],
-    "mainState": "PAN",
-    "seats": {
-     "main": [
-      3
-     ],
-     "next": [
-      2,
-      0
-     ],
-     "trace": [],
-     "stain": []
-    },
-    "dropped": [
-     {
-      "attr": 4,
-      "tier": 4,
-      "reason": "SEAT_FULL"
-     }
-    ],
-    "compositionCount": 3,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "代主",
-    "concPpm": 0,
-    "coeffPpm": 500,
-    "affinityCoefs": [
-     400,
-     400
-    ],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 100,
-    "cooldownMs": 2500,
-    "overloaded": true,
-    "chargeModPct": 0,
-    "finalCooldownMs": 3000,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     11,
-     50,
-     6,
-     44,
-     39,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     0,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     4,
-     3
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 10,
-    "totalCost": 10,
-    "modifierCost": 0,
-    "T": 1075,
-    "A_attr": [
-     575,
-     0,
-     0,
-     0,
-     300,
-     200
-    ],
-    "pPermille": [
-     535,
-     0,
-     0,
-     0,
-     279,
-     186
-    ],
-    "tier": [
-     8,
-     0,
-     0,
-     0,
-     5,
-     3
-    ],
-    "tierNames": [
-     "主",
-     "未成",
-     "未成",
-     "未成",
-     "次三",
-     "痕一"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      0
-     ],
-     "next": [
-      4
-     ],
-     "trace": [
-      5
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 3,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "主",
-    "concPpm": 40,
-    "coeffPpm": 1040,
-    "affinityCoefs": [
-     900
-    ],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": 2,
-    "panBalancePpm": 0,
-    "cooldownMs": 2500,
-    "overloaded": true,
-    "chargeModPct": -30,
-    "finalCooldownMs": 2250,
-    "entropyDelta": 6,
-    "nextTierGap": [
-     -1,
-     50,
-     50,
-     50,
-     21,
-     14
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     1,
-     1
-    ],
-    [
-     4,
-     3
-    ],
-    [
-     4,
-     1
-    ],
-    [
-     2,
-     3
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 8,
-    "totalCost": 8,
-    "modifierCost": 0,
-    "T": 925,
-    "A_attr": [
-     0,
-     75,
-     375,
-     0,
-     475,
-     0
-    ],
-    "pPermille": [
-     0,
-     81,
-     405,
-     0,
-     514,
-     0
-    ],
-    "tier": [
-     0,
-     1,
-     8,
-     0,
-     8,
-     0
-    ],
-    "tierNames": [
-     "未成",
-     "染",
-     "主",
-     "未成",
-     "主",
-     "未成"
-    ],
-    "mainState": "DUAL_MAIN",
-    "seats": {
-     "main": [
-      4,
-      2
-     ],
-     "next": [],
-     "trace": [],
-     "stain": [
-      1
-     ]
-    },
-    "dropped": [],
-    "compositionCount": 2,
-    "coMainBase": -1,
-    "scaleCode": "ZONG",
-    "scaleMultPpm": 1500,
-    "techniqueKind": "合体",
-    "concPpm": 0,
-    "coeffPpm": 500,
-    "affinityCoefs": [],
-    "traceCoefs": [],
-    "stainCoef": 500,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 0,
-    "cooldownMs": 2000,
-    "overloaded": false,
-    "chargeModPct": 0,
-    "finalCooldownMs": 2000,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     50,
-     19,
-     -1,
-     50,
-     -1,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     0,
-     1
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     0,
-     2
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 10,
-    "totalCost": 10,
-    "modifierCost": 0,
-    "T": 780,
-    "A_attr": [
-     405,
-     0,
-     75,
-     300,
-     0,
-     0
-    ],
-    "pPermille": [
-     519,
-     0,
-     96,
-     385,
-     0,
-     0
-    ],
-    "tier": [
-     8,
-     0,
-     1,
-     7,
-     0,
-     0
-    ],
-    "tierNames": [
-     "主",
-     "未成",
-     "染",
-     "次一",
-     "未成",
-     "未成"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      0
-     ],
-     "next": [
-      3
-     ],
-     "trace": [],
-     "stain": [
-      2
-     ]
-    },
-    "dropped": [],
-    "compositionCount": 2,
-    "coMainBase": -1,
-    "scaleCode": "JIN",
-    "scaleMultPpm": 1800,
-    "techniqueKind": "主",
-    "concPpm": 40,
-    "coeffPpm": 1040,
-    "affinityCoefs": [
-     1100
-    ],
-    "traceCoefs": [],
-    "stainCoef": 500,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 0,
-    "cooldownMs": 2500,
-    "overloaded": true,
-    "chargeModPct": 0,
-    "finalCooldownMs": 3000,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     -1,
-     50,
-     4,
-     15,
-     50,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     5,
-     2
-    ],
-    [
-     5,
-     1
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 3,
-    "totalCost": 3,
-    "modifierCost": 0,
-    "T": 300,
-    "A_attr": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     300
-    ],
-    "pPermille": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     1000
-    ],
-    "tier": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     8
-    ],
-    "tierNames": [
-     "未成",
-     "未成",
-     "未成",
-     "未成",
-     "未成",
-     "主"
-    ],
-    "mainState": "VOID_ONLY",
-    "seats": {
-     "main": [
-      5
-     ],
-     "next": [],
-     "trace": [],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 1,
-    "coMainBase": -1,
-    "scaleCode": "SHU",
-    "scaleMultPpm": 1000,
-    "techniqueKind": null,
-    "concPpm": 0,
-    "coeffPpm": 0,
-    "affinityCoefs": [],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": 11,
-    "panBalancePpm": 0,
-    "cooldownMs": 750,
-    "overloaded": false,
-    "chargeModPct": -30,
-    "finalCooldownMs": 525,
-    "entropyDelta": 30,
-    "nextTierGap": [
-     50,
-     50,
-     50,
-     50,
-     50,
-     -1
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     0,
-     1
-    ],
-    [
-     0,
-     2
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 3,
-    "totalCost": 3,
-    "modifierCost": 0,
-    "T": 350,
-    "A_attr": [
-     350,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "pPermille": [
-     1000,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "tier": [
-     8,
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "tierNames": [
-     "主",
-     "未成",
-     "未成",
-     "未成",
-     "未成",
-     "未成"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      0
-     ],
-     "next": [],
-     "trace": [],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 1,
-    "coMainBase": -1,
-    "scaleCode": "SHU",
-    "scaleMultPpm": 1000,
-    "techniqueKind": "主",
-    "concPpm": 240,
-    "coeffPpm": 1240,
-    "affinityCoefs": [],
-    "traceCoefs": [],
-    "stainCoef": -1,
-    "inverseLaws": [],
-    "fullHex": false,
-    "lawN": -1,
-    "panBalancePpm": 0,
-    "cooldownMs": 750,
-    "overloaded": false,
-    "chargeModPct": 0,
-    "finalCooldownMs": 750,
-    "entropyDelta": 0,
-    "nextTierGap": [
-     -1,
-     50,
-     50,
-     50,
-     50,
-     50
-    ]
-   }
-  },
-  {
-   "segments": [
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     5,
-     1
-    ]
-   ],
-   "modifierCost": 0,
-   "expect": {
-    "wSum": 5,
-    "totalCost": 5,
-    "modifierCost": 0,
-    "T": 475,
-    "A_attr": [
-     0,
-     300,
-     0,
-     75,
-     0,
-     100
-    ],
-    "pPermille": [
-     0,
-     632,
-     0,
-     158,
-     0,
-     211
-    ],
-    "tier": [
-     0,
-     8,
-     0,
-     3,
-     0,
-     4
-    ],
-    "tierNames": [
-     "未成",
-     "主",
-     "未成",
-     "痕一",
-     "未成",
-     "次四"
-    ],
-    "mainState": "SINGLE_MAIN",
-    "seats": {
-     "main": [
-      1
-     ],
-     "next": [
-      5
-     ],
-     "trace": [
-      3
-     ],
-     "stain": []
-    },
-    "dropped": [],
-    "compositionCount": 3,
-    "coMainBase": -1,
-    "scaleCode": "FA",
-    "scaleMultPpm": 1250,
-    "techniqueKind": "主",
-    "concPpm": 80,
-    "coeffPpm": 1080,
-    "affinityCoefs": [],
-    "traceCoefs": [
-     1300
-    ],
-    "stainCoef": -1,
-    "inverseLaws": [
-     "LAW_FIRE"
-    ],
-    "fullHex": false,
-    "lawN": 3,
-    "panBalancePpm": 0,
-    "cooldownMs": 1250,
-    "overloaded": false,
-    "chargeModPct": -30,
-    "finalCooldownMs": 875,
-    "entropyDelta": 7,
-    "nextTierGap": [
-     50,
-     -1,
-     50,
-     42,
-     50,
-     39
-    ]
-   }
   }
  ],
- "pan_tiebreak": [
-  {
-   "segments": [
-    [
-     0,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     4,
-     1
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 1,
-   "A": [
-    200,
-    500,
-    0,
-    0,
-    100,
-    500
-   ],
-   "tier": [
-    3,
-    7,
-    0,
-    0,
-    1,
-    7
-   ]
-  },
-  {
-   "segments": [
-    [
-     5,
-     1
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     5,
-     2
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 1,
-   "A": [
-    0,
-    300,
-    125,
-    250,
-    0,
-    300
-   ],
-   "tier": [
-    0,
-    6,
-    2,
-    5,
-    0,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     0,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     4,
-     1
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 0,
-   "A": [
-    300,
-    225,
-    0,
-    0,
-    125,
-    300
-   ],
-   "tier": [
-    6,
-    4,
-    0,
-    0,
-    2,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     1
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     3,
-     2
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 2,
-   "A": [
-    150,
-    0,
-    300,
-    300,
-    0,
-    300
-   ],
-   "tier": [
-    2,
-    0,
-    5,
-    5,
-    0,
-    5
-   ]
-  },
-  {
-   "segments": [
-    [
-     0,
-     1
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     0,
-     1
-    ],
-    [
-     2,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 2,
-   "A": [
-    200,
-    0,
-    300,
-    0,
-    0,
-    300
-   ],
-   "tier": [
-    5,
-    0,
-    7,
-    0,
-    0,
-    7
-   ]
-  },
-  {
-   "segments": [
-    [
-     3,
-     2
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     2
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 3,
-   "A": [
-    0,
-    100,
-    250,
-    400,
-    0,
-    400
-   ],
-   "tier": [
-    0,
-    1,
-    4,
-    6,
-    0,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     4,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     3,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 3,
-   "A": [
-    0,
-    110,
-    250,
-    300,
-    75,
-    300
-   ],
-   "tier": [
-    0,
-    2,
-    4,
-    5,
-    1,
-    5
-   ]
-  },
-  {
-   "segments": [
-    [
-     3,
-     3
-    ],
-    [
-     5,
-     1
-    ],
-    [
-     5,
-     2
-    ],
-    [
-     1,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 1,
-   "A": [
-    0,
-    300,
-    0,
-    300,
-    0,
-    300
-   ],
-   "tier": [
-    0,
-    6,
-    0,
-    6,
-    0,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     2,
-     2
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     0,
-     2
-    ],
-    [
-     5,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 3,
-   "A": [
-    150,
-    0,
-    200,
-    300,
-    0,
-    300
-   ],
-   "tier": [
-    3,
-    0,
-    4,
-    6,
-    0,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     5,
-     2
-    ],
-    [
-     2,
-     3
-    ],
-    [
-     3,
-     2
-    ],
-    [
-     0,
-     3
-    ],
-    [
-     5,
-     1
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 2,
-   "A": [
-    225,
-    0,
-    300,
-    200,
-    0,
-    300
-   ],
-   "tier": [
-    4,
-    0,
-    5,
-    3,
-    0,
-    5
-   ]
-  },
-  {
-   "segments": [
-    [
-     3,
-     3
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     1,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 1,
-   "A": [
-    0,
-    300,
-    0,
-    300,
-    0,
-    300
-   ],
-   "tier": [
-    0,
-    6,
-    0,
-    6,
-    0,
-    6
-   ]
-  },
-  {
-   "segments": [
-    [
-     0,
-     1
-    ],
-    [
-     5,
-     3
-    ],
-    [
-     2,
-     1
-    ],
-    [
-     2,
-     2
-    ],
-    [
-     4,
-     3
-    ]
-   ],
-   "gddLeader": 5,
-   "pyLeader": 2,
-   "A": [
-    100,
-    0,
-    300,
-    0,
-    225,
-    300
-   ],
-   "tier": [
-    2,
-    0,
-    6,
-    0,
-    4,
-    6
-   ]
-  }
- ]
+ "pan_tiebreak": []
 }

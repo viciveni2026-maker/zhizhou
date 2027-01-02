@@ -1,8 +1,7 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-[BLOCKED-IN-BASELINE] Ex10：元素爻数上限 6（S1 MAX_ELEMENT_RUNES）
 
 === M0-03 S2 向量重放 ===
-golden 重放 36 条｜Ex 向量 20 组｜随机样本 500 条（含 E1–E5 不变量）｜DEF-07 并列 12 条
-checks=25378 fails=0
+golden 重放 36 条｜Ex 向量 21 组｜随机样本 500 条（含 E1–E5 不变量）｜DEF-07 并列 0 条
+checks=25438 fails=0
 RESULT: PASS

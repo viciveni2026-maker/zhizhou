@@ -249,8 +249,10 @@ def allocate_seats(state: str, a: list[int], tier: list[str]) -> dict:
         dropped.extend({"attr": x, "tier": tier[x], "reason": "SEAT_FULL"} for x in lst)
 
     if state == "PAN":
+        # v0.5.2 · DEF-07：max 取最大 → vote 须 1-if-虚 才等于 §4.3-4「虚优先」
+        #（原写 0-if-虚 是 §3.2 升序 sortKey 的写法，误用到 max，导致虚在并列时靠后）
         leader = max([x for x in range(6) if a[x] > 0],
-                     key=lambda x: (TIER_RANK[tier[x]], a[x], 0 if x == VOID else 1, -x))
+                     key=lambda x: (TIER_RANK[tier[x]], a[x], 1 if x == VOID else 0, -x))
         seats["main"] = [leader]
         push_drop([x for x in cand["MAIN"] if x != leader])
         for key, k in (("next", "NEXT"), ("trace", "TRACE"), ("stain", "STAIN")):

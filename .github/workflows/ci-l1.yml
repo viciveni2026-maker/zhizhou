@@ -250,6 +250,15 @@ jobs:
             ls -l "$OUT" || true
           done
 
+      # ---------- M0-04 比例环几何（godot_game 侧，纯几何断言，不需要真实渲染）----------
+      - name: M0-04 比例环几何（96/48/24 刻度 8·3·0 / 段宽阶梯 / 染点 / 悬崖 ≤2）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$GODOT" --headless --path code/godot_game --import || "$GODOT" --headless --path code/godot_game --editor --quit
+          "$GODOT" --headless --path code/godot_game --quit-after 120 --script res://tests/unit/test_ratio_ring.gd 2>&1 | tee /tmp/ring_geom.log
+          grep -q "RESULT: PASS" /tmp/ring_geom.log
+
       # ---------- 判定 ----------
       # gate.py 是三层门共用的一份判定；这里跑 L1
       - name: L1 判定

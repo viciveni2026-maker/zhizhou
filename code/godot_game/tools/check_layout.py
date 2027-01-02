@@ -171,6 +171,37 @@ def main() -> int:
         "violations": bad_core,
     })
 
+    # M0-04 · L8：比例环 HUD（Control + _draw，不建子节点）+ 三档尺寸冻结 + 几何单测就位
+    bad_hud = []
+    hud_files = [
+        "src/ui/hud/ratio_ring.gd",
+        "scenes/hud/ratio_ring.tscn",
+        "tests/unit/test_ratio_ring.gd",
+        "tests/tools/render_ratio_ring.gd",
+    ]
+    for rel in hud_files:
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_hud.append(rel + "：缺文件")
+    ring_p = os.path.join(ROOT, "src", "ui", "hud", "ratio_ring.gd")
+    if os.path.isfile(ring_p):
+        with io.open(ring_p, encoding="utf-8") as f:
+            txt = f.read()
+        if "extends Control" not in txt:
+            bad_hud.append("ratio_ring.gd：必须是 Control（环本身是 Control，不进 Node2D）")
+        for child_api in ("add_child(", "instantiate()", "Label.new(", "Sprite2D.new("):
+            if child_api in txt:
+                bad_hud.append(f"ratio_ring.gd：出现子节点 API {child_api}（任务卡要求 Control + _draw 不建子节点）")
+        if "SIZES = [96, 48, 24]" not in txt:
+            bad_hud.append("ratio_ring.gd：三档尺寸（96/48/24）未按 A11Y §4 冻结")
+        if "thresholds.tres" not in txt:
+            bad_hud.append("ratio_ring.gd：阈值/档名必须来自 thresholds.tres（不得自持数值）")
+    checks.append({
+        "id": "L8",
+        "name": "比例环 HUD（Control + _draw / 三档冻结 / 阈值外置 / 单测就位）（M0-04）",
+        "pass": not bad_hud,
+        "violations": bad_hud,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

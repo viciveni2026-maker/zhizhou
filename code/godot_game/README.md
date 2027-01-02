@@ -87,6 +87,19 @@
   --path code\godot_game --quit-after 3000 --script res://tests/tools/render_arena_120.gd `
   -- --out <报告目录>
 
+# M0-09 G10 固定可读性场景 12 张截图（6 模式 × 2 缩放；**不能加 --headless**，需真实 GL）
+# 首跑 + 复跑两遍比 sha256（同 seed byte-equal），落 production/m0/screens/capture_recap.json
+& 'C:\Users\13654\pwsh\7.7.1\pwsh.exe' -NoProfile -File code\godot_game\tools\m0_capture.ps1
+
+# 只跑一次出图（不等比对）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --path code\godot_game --quit-after 6000 --script res://tests/m0/capture.gd `
+  -- --out=<截图目录>
+
+# 色盲/灰度可辨度量（A2 证据；--check 复算比对已落盘 JSON）
+python -X utf8 code\godot_game\tools\m0_color_metrics.py
+python -X utf8 code\godot_game\tools\m0_color_metrics.py --check
+
 # 数据表运行时加载自检（M0-02，headless）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
   --headless --path code\godot_game --script res://tests/unit/test_tables.gd

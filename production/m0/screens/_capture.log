@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 457.20 - Compatibility - Using Device: NVIDIA - GeForce GTX 1060
+
+[png] g10_normal_100.png 1280x800 sha=8b9b39f6fcef
+[png] g10_normal_50.png 640x400 sha=306487a4a911
+[png] g10_deuteranopia_100.png 1280x800 sha=3c5567df3ad8
+[png] g10_deuteranopia_50.png 640x400 sha=a95ce9593adb
+[png] g10_protanopia_100.png 1280x800 sha=15bf8edf97e5
+[png] g10_protanopia_50.png 640x400 sha=6077a57e4fc8
+[png] g10_tritanopia_100.png 1280x800 sha=95d465ada430
+[png] g10_tritanopia_50.png 640x400 sha=a4f03b73d7af
+[png] g10_grayscale_100.png 1280x800 sha=b4e1277d24b5
+[png] g10_grayscale_50.png 640x400 sha=488e7e00157b
+[png] g10_preview_100.png 1280x800 sha=266a0ef4c22c
+[png] g10_preview_50.png 640x400 sha=c99c271aaf06
+[capture] 写出 12/12 张
+RESULT: PASS

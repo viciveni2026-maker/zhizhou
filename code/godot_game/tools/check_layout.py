@@ -466,6 +466,77 @@ def main() -> int:
         "violations": bad_f,
     })
 
+    # ---------- L13 M0-09 G10 12 张截图 + 落盘可重复性回执 ----------
+    scr = os.path.normpath(os.path.join(ROOT, "..", "..", "production", "m0", "screens"))
+    bad_f = []
+    expect_shots = [
+        ("g10_normal_100.png", 1280, 800), ("g10_normal_50.png", 640, 400),
+        ("g10_deuteranopia_100.png", 1280, 800), ("g10_deuteranopia_50.png", 640, 400),
+        ("g10_protanopia_100.png", 1280, 800), ("g10_protanopia_50.png", 640, 400),
+        ("g10_tritanopia_100.png", 1280, 800), ("g10_tritanopia_50.png", 640, 400),
+        ("g10_grayscale_100.png", 1280, 800), ("g10_grayscale_50.png", 640, 400),
+        ("g10_preview_100.png", 1280, 800), ("g10_preview_50.png", 640, 400),
+    ]
+    for name, w, h in expect_shots:
+        fp = os.path.join(scr, name)
+        if not os.path.isfile(fp):
+            bad_f.append(f"{name}：缺图")
+            continue
+        if os.path.getsize(fp) < 4096:
+            bad_f.append(f"{name}：文件过小（疑似空图）")
+    man_p = os.path.join(scr, "capture_manifest.json")
+    if not os.path.isfile(man_p):
+        bad_f.append("capture_manifest.json：缺落盘清单")
+    else:
+        with io.open(man_p, encoding="utf-8") as f:
+            man = json.load(f)
+        rows = man.get("files", [])
+        if len(rows) != 12:
+            bad_f.append(f"capture_manifest.json：条目 {len(rows)} != 12")
+        seen = set()
+        for r in rows:
+            fn = str(r.get("file", ""))
+            seen.add(fn)
+            if not str(r.get("sha256", "")).strip():
+                bad_f.append(f"{fn}：sha256 空")
+            sz = r.get("size", [])
+            if len(sz) != 2:
+                bad_f.append(f"{fn}：size 非法")
+                continue
+            for (en, ew, eh) in expect_shots:
+                if en == fn and (int(sz[0]) != ew or int(sz[1]) != eh):
+                    bad_f.append(f"{fn}：尺寸 {sz[0]}x{sz[1]} != {ew}x{eh}")
+        for en, _w, _h in expect_shots:
+            if en not in seen:
+                bad_f.append(f"{en}：manifest 无条目")
+    rec_p = os.path.join(scr, "capture_recap.json")
+    if not os.path.isfile(rec_p):
+        bad_f.append("capture_recap.json：缺两遍 byte-equal 回执")
+    else:
+        with io.open(rec_p, encoding="utf-8") as f:
+            rec = json.load(f)
+        if not rec.get("byte_equal", False):
+            bad_f.append("capture_recap.json：byte_equal != true（可重复性未达标）")
+        if int(rec.get("files_found", 0)) != 12:
+            bad_f.append("capture_recap.json：files_found != 12")
+    # M0-09 辅助证据：五色在四型视觉下的可辨识量（色盲非阻断项，仅要求证据落盘）
+    cm_p = os.path.join(scr, "a2_color_metrics.json")
+    if not os.path.isfile(cm_p):
+        bad_f.append("a2_color_metrics.json：缺色盲/灰度辨识度量")
+    else:
+        with io.open(cm_p, encoding="utf-8") as f:
+            cm = json.load(f)
+        for mode in ("normal", "deuteranopia", "protanopia", "tritanopia"):
+            if mode not in cm.get("modes", {}):
+                bad_f.append(f"a2_color_metrics.json：缺 {mode}")
+
+    checks.append({
+        "id": "L13",
+        "name": "G10 固定可读性场景 12 张截图（齐全 / 命名 / 尺寸 / 两遍 byte-equal 回执 / 色盲度量）（M0-09）",
+        "pass": not bad_f,
+        "violations": bad_f,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

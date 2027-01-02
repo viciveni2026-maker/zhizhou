@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "err": 0,
+      "file": "g10_normal_100.png",
+      "mode": "normal",
+      "scale": "100",
+      "sha256": "8b9b39f6fcef621be5f4217b856a75b0df575b76fc7572785214fa01ab4d0e59",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_normal_50.png",
+      "mode": "normal",
+      "scale": "50",
+      "sha256": "306487a4a9115385914b085765fce84ebca5c601c2307b3c81322aa861d07ef5",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_deuteranopia_100.png",
+      "mode": "deuteranopia",
+      "scale": "100",
+      "sha256": "3c5567df3ad86b649b3a74facf0266115110f6be2a0ae6f62541b9f4876864cd",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_deuteranopia_50.png",
+      "mode": "deuteranopia",
+      "scale": "50",
+      "sha256": "a95ce9593adb1286033d9ebfc065d84932931265c5b3c40e6a6d80b529ff9983",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_protanopia_100.png",
+      "mode": "protanopia",
+      "scale": "100",
+      "sha256": "15bf8edf97e59046879e27f1269ea8e4b6ac87af72b4220523cbcd0a682bb1a4",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_protanopia_50.png",
+      "mode": "protanopia",
+      "scale": "50",
+      "sha256": "6077a57e4fc8359ecb76b8f519257beb3af439ea08066aa21e0cc90b03dd25d7",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_tritanopia_100.png",
+      "mode": "tritanopia",
+      "scale": "100",
+      "sha256": "95d465ada43098ce13309178da392c1623050125fde1b25ecdb42a9e82d2a788",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_tritanopia_50.png",
+      "mode": "tritanopia",
+      "scale": "50",
+      "sha256": "a4f03b73d7afab1074d3d8dab19a80e4424f5f0300ee11b11082f269026d7b12",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_grayscale_100.png",
+      "mode": "grayscale",
+      "scale": "100",
+      "sha256": "b4e1277d24b545ad4c1dbac6cb9bc10f4d9513e67b3bf55f80904befe50dcecf",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_grayscale_50.png",
+      "mode": "grayscale",
+      "scale": "50",
+      "sha256": "488e7e00157b0698f37fe6cf9889b375ca32d4665d8e684648856d1eba99220e",
+      "size": [
+        640,
+        400
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_preview_100.png",
+      "mode": "preview",
+      "scale": "100",
+      "sha256": "266a0ef4c22c1f2d52b3e693a49e48349395c69d3197238448248a1ca0a2d48e",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "err": 0,
+      "file": "g10_preview_50.png",
+      "mode": "preview",
+      "scale": "50",
+      "sha256": "c99c271aaf06ddd9cddb37160d5f89f97ed2ebe5b45f74d4292e7f19257a9282",
+      "size": [
+        640,
+        400
+      ]
+    }
+  ],
+  "modes": [
+    "normal",
+    "deuteranopia",
+    "protanopia",
+    "tritanopia",
+    "grayscale",
+    "preview"
+  ],
+  "scales": [
+    "100",
+    "50"
+  ],
+  "seed": 20270102
+}

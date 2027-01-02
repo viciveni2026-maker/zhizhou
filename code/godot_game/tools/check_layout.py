@@ -388,6 +388,84 @@ def main() -> int:
         "violations": bad_c,
     })
 
+    # M0-08 · L12：灰盒战斗（平行数组 / 常量集中 / 池预分配 / 事件环零 append / perf 落盘达标）
+    bad_f = []
+    combat_files = [
+        "src/combat/combat_consts.gd",
+        "src/combat/event_ring.gd",
+        "src/combat/combat_world.gd",
+        "src/combat/arena_view.gd",
+        "tools/gen_m0_arena.gd",
+        "tests/unit/test_combat_120.gd",
+        "tests/tools/render_arena_120.gd",
+    ]
+    for rel in combat_files:
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_f.append(rel + "：缺文件")
+
+    consts_p = os.path.join(ROOT, "src", "combat", "combat_consts.gd")
+    if os.path.isfile(consts_p):
+        with io.open(consts_p, encoding="utf-8") as f:
+            consts_txt = f.read()
+        for frozen in ("EVENT_BUFFER_CAP := 128", "ENEMY_BULLET_CAP := 128",
+                       "MAX_ENEMIES_ALIVE := 24", "ENEMY_POOL_CAP := 32",
+                       "HIT_PROXY_POOL_CAP := 128", "QUERY_MAX_PER_FRAME := 18"):
+            if frozen not in consts_txt:
+                bad_f.append(f"combat_consts.gd：常量未按 GDD 冻结（缺 {frozen}）")
+
+    world_p = os.path.join(ROOT, "src", "combat", "combat_world.gd")
+    if os.path.isfile(world_p):
+        with io.open(world_p, encoding="utf-8") as f:
+            world_txt = f.read()
+        if "PackedFloat32Array" not in world_txt:
+            bad_f.append("combat_world.gd：未使用平行数组（PackedFloat32Array）")
+        for cls_new in ("Shot.new(", "EnemyBullet.new(", "Enemy.new("):
+            if cls_new in world_txt:
+                bad_f.append(f"combat_world.gd：tick 路径出现 {cls_new}（要求池预分配、零分配）")
+        for lit in ("128", "120"):
+            if f"= {lit}" in world_txt or f"[{lit}]" in world_txt:
+                bad_f.append(f"combat_world.gd：出现裸阈值字面量 {lit}（须走 combat_consts）")
+
+    ring_p = os.path.join(ROOT, "src", "combat", "event_ring.gd")
+    if os.path.isfile(ring_p):
+        with io.open(ring_p, encoding="utf-8") as f:
+            ring_txt = f.read()
+        if ".append(" in ring_txt:
+            bad_f.append("event_ring.gd：出现 append（要求预分配 + 下标写入，避免每帧扩容抖动）")
+        if "EVENT_BUFFER_CAP" not in ring_txt:
+            bad_f.append("event_ring.gd：容量未取 combat_consts")
+
+    arena_p = os.path.join(ROOT, "scenes/m0/arena_120.tscn")
+    if not os.path.isfile(arena_p):
+        bad_f.append("scenes/m0/arena_120.tscn：缺场景")
+    else:
+        with io.open(arena_p, encoding="utf-8") as f:
+            arena_txt = f.read()
+        if "arena_view.gd" not in arena_txt:
+            bad_f.append("arena_120.tscn：根未挂 arena_view.gd")
+
+    perf_p = os.path.join(ROOT, "..", "..", "production", "m0", "report", "perf.json")
+    perf_p = os.path.normpath(perf_p)
+    if not os.path.isfile(perf_p):
+        bad_f.append("production/m0/report/perf.json：缺落盘性能证据")
+    else:
+        with io.open(perf_p, encoding="utf-8") as f:
+            perf = json.load(f)
+        if perf.get("verdict") != "PASS":
+            bad_f.append(f"perf.json：verdict={perf.get('verdict')}（要求 PASS）")
+        tick_p99 = perf.get("tick_p99_ms", 99.0)
+        if float(tick_p99) > float(perf.get("gate_tick_p99_ms", 1.0)):
+            bad_f.append(f"perf.json：tick p99={tick_p99} 超门")
+        if int(perf.get("overflow_frames", 99)) != 0:
+            bad_f.append("perf.json：overflow_frames != 0")
+
+    checks.append({
+        "id": "L12",
+        "name": "灰盒战斗 120 弹（平行数组 / 常量集中 / 池零分配 / 事件环无 append / perf 达标）（M0-08）",
+        "pass": not bad_f,
+        "violations": bad_f,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

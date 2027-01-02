@@ -1,0 +1,27 @@
+{
+  "alive_bullets_min": 128,
+  "alive_shots_min": 106,
+  "clash_count": 52,
+  "draw_p99_ms": 0.666,
+  "engine": "4.7.2-stable (official)",
+  "frame_gate_basis": "单帧工作量 = tick + _draw（GDScript 侧全部 CPU 工作）；墙钟另记，含窗口 swap 与无 vsync 全速调度抖动",
+  "frame_wall_note": "无 vsync 全速跑时 wall p50≈9.4ms 且与绘制量无关（削减 draw call 前后不变）→ 瓶颈在窗口呈现而非本帧工作量；故 wall p99 仅作观察项不计门",
+  "frame_wall_p50_ms": 8.646,
+  "frame_wall_p99_ms": 18.526,
+  "frames_measured": 600,
+  "gate_frame_p99_ms": 16.67,
+  "gate_tick_p99_ms": 1.0,
+  "intent_marks": {
+    "count": 8,
+    "min_contrast": 3.56
+  },
+  "overflow_frames": 0,
+  "perf_monitor_note": "Performance.TIME_PROCESS 在本测量方式下读到 19–21ms 且大于墙钟帧间隔，判定为不可信口径，已弃用（值留在文件内供复核）",
+  "renderer": "gl_compatibility",
+  "tick_p50_ms": 0.19,
+  "tick_p99_ms": 0.562,
+  "verdict": "PASS",
+  "violations": [],
+  "work_p50_ms": 0.486,
+  "work_p99_ms": 1.218
+}

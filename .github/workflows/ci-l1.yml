@@ -290,6 +290,15 @@ jobs:
           grep -q "RESULT: PASS" /tmp/c_layer.log
           if grep -q "SCRIPT ERROR" /tmp/c_layer.log; then echo "::error::GDScript 运行时错误（断言可能被吞，结果不可信）"; exit 1; fi
 
+      # ---------- M0-08 灰盒战斗（120 弹 / 事件环 128 / query 预算 / 确定性）----------
+      - name: M0-08 灰盒战斗（tick p99 ≤1.0ms / 事件环 overflow 0 / 同 seed 确定性）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$GODOT" --headless --path code/godot_game --quit-after 900 --script res://tests/unit/test_combat_120.gd -- --out "$PWD/production/m0/report" 2>&1 | tee /tmp/combat120.log
+          grep -q "RESULT: PASS" /tmp/combat120.log
+          if grep -q "SCRIPT ERROR" /tmp/combat120.log; then echo "::error::GDScript 运行时错误（断言可能被吞，结果不可信）"; exit 1; fi
+
       # ---------- 判定 ----------
       # gate.py 是三层门共用的一份判定；这里跑 L1
       - name: L1 判定

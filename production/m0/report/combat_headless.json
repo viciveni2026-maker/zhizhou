@@ -1,0 +1,18 @@
+{
+  "checks": 34,
+  "fails": 0,
+  "perf": {
+    "alive_bullets_min": 128,
+    "alive_shots_min": 106,
+    "clash_count": 44,
+    "events_per_frame_max": 8,
+    "events_total": 1443,
+    "frames": 600,
+    "gate_p99_ms": 1.0,
+    "overflow_frames": 0,
+    "query_per_frame_max": 0,
+    "tick_max_ms": 0.662,
+    "tick_p50_ms": 0.112,
+    "tick_p99_ms": 0.456
+  }
+}

@@ -20,7 +20,7 @@
 ## 常用命令
 
 ```powershell
-# 布局与分层验收（M0-01/02/03/03b/04/05/06/07，L1–L11）
+# 布局与分层验收（M0-01/02/03/03b/04/05/06/07/08，L1–L12）
 & 'C:\Users\13654\python\312\python.exe' -X utf8 code\godot_game\tools\check_layout.py
 
 # 比例环几何单测（M0-04）：96/48/24 刻度 8·3·0、段宽阶梯、染/虚画法、悬崖 ≤2
@@ -75,6 +75,16 @@
 # 3) 对比实测视觉证据（60/120 弹真实渲染 + contrast.json；**不能加 --headless**）
 & 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
   --path code\godot_game --quit-after 600 --script res://tests/tools/render_c_layer.gd `
+  -- --out <报告目录>
+
+# M0-08 灰盒战斗（同屏 120 玩家弹 + 128 敌弹 + 24 敌；事件环 128 / query ≤18 每帧 / 同 seed 确定性）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --headless --path code\godot_game --quit-after 900 --script res://tests/unit/test_combat_120.gd `
+  -- --out <报告目录>
+
+# M0-08 性能与意图可读性实测（tick p99 / 单帧工作量 / 敌意图灰度对比；**不能加 --headless**）
+& 'C:\Users\13654\AppData\Local\Godot\4.7.2-stable\Godot_v4.7.2-stable_win64_console.exe' `
+  --path code\godot_game --quit-after 3000 --script res://tests/tools/render_arena_120.gd `
   -- --out <报告目录>
 
 # 数据表运行时加载自检（M0-02，headless）

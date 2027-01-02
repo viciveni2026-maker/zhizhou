@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/arena_view.gd" id="1_66lj2"]
+
+[node name="Arena120" type="Node2D" unique_id=1245819417]
+script = ExtResource("1_66lj2")

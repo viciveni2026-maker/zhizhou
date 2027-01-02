@@ -166,6 +166,7 @@ jobs:
       # 必须与已提交基线逐字节一致（GDD 改了数值却没重跑生成器 → 这里红）
       - name: M0-03 基线复算一致性
         run: |
+          python -X utf8 code/godot_game/tools/gen_name_tres.py --check
           python -X utf8 code/godot_game/tools/gen_s2_baseline.py
           git diff --exit-code -- code/godot_game/tests/golden/s2_vectors.json
 
@@ -258,6 +259,17 @@ jobs:
           "$GODOT" --headless --path code/godot_game --import || "$GODOT" --headless --path code/godot_game --editor --quit
           "$GODOT" --headless --path code/godot_game --quit-after 120 --script res://tests/unit/test_ratio_ring.gd 2>&1 | tee /tmp/ring_geom.log
           grep -q "RESULT: PASS" /tmp/ring_geom.log
+          if grep -q "SCRIPT ERROR" /tmp/ring_geom.log; then echo "::error::GDScript 运行时错误（断言可能被吞）"; exit 1; fi
+
+      # ---------- M0-03b 名字/警告/判定明细（21 组 Ex 名 + 八码 + 九 key 明细，含 E6–E8 不变量）----------
+      - name: M0-03b 名字与警告重放（spellName / warnings 八码 / verdictTrace 九 key）
+        run: |
+          set -euo pipefail
+          GODOT="$GODOT_CACHE/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          "$GODOT" --headless --path code/godot_game --quit-after 180 --script res://tests/unit/test_s2_vectors.gd 2>&1 | tee /tmp/s2_vectors.log
+          grep -q "RESULT: PASS" /tmp/s2_vectors.log
+          grep -q "checks=" /tmp/s2_vectors.log
+          if grep -q "SCRIPT ERROR" /tmp/s2_vectors.log; then echo "::error::GDScript 运行时错误（断言可能被吞，结果不可信）"; exit 1; fi
 
       # ---------- 判定 ----------
       # gate.py 是三层门共用的一份判定；这里跑 L1

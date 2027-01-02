@@ -81,6 +81,31 @@ func _norm(rs: Dictionary) -> Dictionary:
 	var gaps: Array = []
 	for g in rs["nextTierGap"]:
 		gaps.append(int(g["gapTenths"]))
+	# —— M0-03b：命名 / 警告 / 判定明细 ——
+	var warn_codes: Array = []
+	var warn_levels: Array = []
+	var warn_full: Array = []
+	for w in rs["warnings"]:
+		warn_codes.append(str(w["code"]))
+		warn_levels.append(str(w["level"]))
+		var e := {"code": str(w["code"]), "level": str(w["level"]), "args": w["args"]}
+		if w.has("attr"):
+			e["attr"] = int(w["attr"])
+		warn_full.append(e)
+	var vkeys: Array = []
+	var vargs: Array = []
+	for r in rs["verdictTrace"]:
+		vkeys.append(str(r["key"]))
+		vargs.append(r["args"])
+	var aff_labels: Array = []
+	for a in form["affinities"]:
+		aff_labels.append(str(a["label"]))
+	var trc_labels: Array = []
+	for t2 in form["traces"]:
+		trc_labels.append(str(t2["label"]))
+	var law_names: Array = []
+	for l in form["inverseLaws"]:
+		law_names.append(str(l["name"]))
 	return {
 		"wSum": int(rs["base"]["wSum"]),
 		"totalCost": int(rs["base"]["totalCost"]),
@@ -113,6 +138,19 @@ func _norm(rs: Dictionary) -> Dictionary:
 		"finalCooldownMs": int(cast["finalCooldownMs"]),
 		"entropyDelta": int(rs["ext"]["entropyDelta"]),
 		"nextTierGap": gaps,
+		"spellName": str(rs["spellName"]),
+		"spellNameEn": str(rs["spellNameEn"]),
+		"nameSlots": form["nameSlots"],
+		"warnCodes": warn_codes,
+		"warnLevels": warn_levels,
+		"warnings": warn_full,
+		"verdictKeys": vkeys,
+		"verdictArgs": vargs,
+		"techniqueLabel": (null if tech == null else str(tech["label"])),
+		"affinityLabels": aff_labels,
+		"traceLabels": trc_labels,
+		"stainLabel": (null if form["stain"] == null else str(form["stain"]["label"])),
+		"lawNames": law_names,
 	}
 
 
@@ -175,6 +213,44 @@ func _invariants(label: String, rs: Dictionary) -> void:
 	else:
 		_c(label + "/E5_lawN0", int(form["lawN"]), -1)
 	_c(label + "/E5_vv", vv, n_void > 0 and n_void * 100 >= _facade.thresholds.void_visible_pct * t)
+
+	# E6 警告八码闭集：码 ∈ name_tables.warn_codes，level ∈ {info,yellow,red}，args 长度=表定
+	var wn = _facade.name_tables
+	for w in rs["warnings"]:
+		var code: String = str(w["code"])
+		var ci: int = wn.warn_codes.find(code)
+		_c(label + "/E6_code", ci >= 0, true)
+		_c(label + "/E6_level", ["info", "yellow", "red"].has(str(w["level"])), true)
+		if ci >= 0:
+			_c(label + "/E6_args|%s" % code, w["args"].size(), int(wn.warn_arglen[ci]))
+		_c(label + "/E6_key", str(w["messageKey"]), "template.warn." + code)
+
+	# E7 命名文法：规模名 · 体（+ ·妄）；VOID_MAIN 不叠后缀；泛相/纯泛/圆满/全虚 不拼次痕字
+	var nm: String = str(rs["spellName"])
+	var sep: String = str(wn.sep)
+	_c(label + "/E7_has_sep", nm.find(sep) > 0, true)
+	var suffix: bool = bool(rs["form"]["nameSlots"]["voidSuffix"])
+	_c(label + "/E7_suffix", suffix, vv and state != "VOID_MAIN")
+	_c(label + "/E7_suffix_tail", nm.ends_with(str(wn.name_zh[wn.name_keys.find("name.suffix.VOID")])), suffix)
+	if state != "SINGLE_MAIN" and state != "DUAL_MAIN":
+		_c(label + "/E7_no_next", str(rs["form"]["nameSlots"]["nextSlot"]), "")
+		_c(label + "/E7_no_trace", str(rs["form"]["nameSlots"]["traceSlot"]), "")
+
+	# E8 判定明细：九类 key 顺序唯一且相邻两类不交叉（scale → tier*6 → … → seatFull）
+	var keys: Array = []
+	for r in rs["verdictTrace"]:
+		keys.append(str(r["key"]))
+	var order: Array = ["trace.scale", "trace.tier", "trace.affinity", "trace.trace",
+		"trace.stain", "trace.correction", "trace.mainState", "trace.void", "trace.seatFull"]
+	var last: int = -1
+	var ordered_ok := true
+	for k in keys:
+		var oi: int = order.find(k)
+		if oi < 0 or oi < last:
+			ordered_ok = false
+		last = maxi(last, oi)
+	_c(label + "/E8_order", ordered_ok, true)
+	_c(label + "/E8_tier6", keys.count("trace.tier"), 6)
 
 
 # ---------------------------------------------------------------- 主流程

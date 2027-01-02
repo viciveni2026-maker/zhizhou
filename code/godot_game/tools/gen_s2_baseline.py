@@ -122,11 +122,12 @@ def parse_ex_table():
             raise BaselineError(f"{cid}: W/T 解析失败 {cols[2]!r}")
         ps, ts = parse_p_cell(cols[3])
         state = parse_state_cell(cols[4])
+        gdd_name = cols[5].replace("*", "").strip()
         extra = cols[6]
         conc_m = re.search(r"浓度\s*\+(\d+)%", extra)
         rows.append({"id": cid, "segments": segs, "modifierCost": mod,
                      "gdd": {"wSum": int(wt[0]), "T": int(wt[1]), "p": ps, "tier": ts,
-                             "mainState": state,
+                             "mainState": state, "spellName": gdd_name,
                              "concPpm": 10 * int(conc_m.group(1)) if conc_m else None,
                              "sumEOverW": re.search(r"ΣE/W\s*([\d.]+)", extra).group(1)
                              if re.search(r"ΣE/W\s*([\d.]+)", extra) else None}})
@@ -135,9 +136,11 @@ def parse_ex_table():
     return rows
 
 
-def expect_of(rs, mod):
+def expect_of(rs, mod, deep=True):
+    """deep=True：Ex 向量逐字段（名字 + 警告 args + 判定明细 args 全比）；
+    deep=False：随机样本只比名字与「码/键序列」（控体量，仍能抓结构性回归）。"""
     ev = rs["effective"]
-    return {
+    d = {
         "wSum": rs["base"]["wSum"], "totalCost": rs["base"]["totalCost"],
         "modifierCost": mod,
         "T": ev["T"], "A_attr": ev["A_attr"],
@@ -167,12 +170,31 @@ def expect_of(rs, mod):
         "entropyDelta": rs["ext"]["entropyDelta"],
         "nextTierGap": [g["gapTenths"] if g["gapTenths"] is not None else -1
                         for g in rs["nextTierGap"]],
+        # —— M0-03b：命名 / 警告 / 判定明细 ——
+        "spellName": rs["spellName"], "spellNameEn": rs["spellNameEn"],
+        "nameSlots": rs["form"]["nameSlots"],
+        "warnCodes": [w["code"] for w in rs["warnings"]],
+        "warnLevels": [w["level"] for w in rs["warnings"]],
+        "verdictKeys": [r["key"] for r in rs["verdictTrace"]],
     }
+    if deep:
+        d["warnings"] = [{"code": w["code"], "level": w["level"], "args": w["args"],
+                          **({"attr": w["attr"]} if "attr" in w else {})}
+                         for w in rs["warnings"]]
+        d["verdictArgs"] = [r["args"] for r in rs["verdictTrace"]]
+        d["techniqueLabel"] = (rs["form"]["technique"] or {}).get("label")
+        d["affinityLabels"] = [a["label"] for a in rs["form"]["affinities"]]
+        d["traceLabels"] = [t2["label"] for t2 in rs["form"]["traces"]]
+        d["stainLabel"] = rs["form"]["stain"]["label"] if rs["form"]["stain"] else None
+        d["lawNames"] = [l["name"] for l in rs["form"]["inverseLaws"]]
+    return d
 
 
 def check_against_gdd(row, exp):
     g = row["gdd"]
     errs = []
+    if g.get("spellName") and g["spellName"] != exp.get("spellName"):
+        errs.append(f"名 {exp.get('spellName')} != GDD {g['spellName']}")
     if g["wSum"] != exp["wSum"]:
         errs.append(f"W {exp['wSum']} != GDD {g['wSum']}")
     if g["T"] != exp["T"]:
@@ -262,7 +284,7 @@ def random_samples(n=500, seed=20270101):
             continue
         seen.add(key)
         rs = S2.resolve([tuple(s) for s in segs])
-        exp = expect_of(rs, 0)
+        exp = expect_of(rs, 0, deep=False)
         if exp["mainState"] == "PAN":
             py = exp["seats"]["main"][0]
             gdd = gdd_pan_leader(exp["A_attr"], exp["tier"])

@@ -62,6 +62,12 @@ def scan_gd(rel_dir: str):
     return out
 
 
+TIER_NAMES_ALL = ["未成", "痕二", "痕一", "次四", "次三", "次二", "次一", "主"]
+REL_ZH_ALL = ["叠", "生", "承", "役", "激", "乱"]
+WARN_CODES8 = ["WARN_CLIFF_DROP", "WARN_VOID_LOST", "WARN_NEAR_UP", "WARN_NEAR_DOWN",
+               "WARN_SEAT_FULL", "WARN_OVERLOAD", "WARN_PURE_PAN", "INFO_LAW_NOT_PRESENT"]
+
+
 def main() -> int:
     checks = []
 
@@ -200,6 +206,53 @@ def main() -> int:
         "name": "比例环 HUD（Control + _draw / 三档冻结 / 阈值外置 / 单测就位）（M0-04）",
         "pass": not bad_hud,
         "violations": bad_hud,
+    })
+
+    # M0-03b · L9：名字 / 警告 / 判定明细四件（extends RefCounted + 字表外置 + 八码齐备）
+    bad_name = []
+    name_files = [
+        "data/config/name_tables.tres",
+        "src/core/data/name_tables.gd",
+        "src/core/s5_form/name_builder.gd",
+        "src/core/s2_ratio/warn_rules.gd",
+        "src/core/s2_ratio/trace_builder.gd",
+        "tools/gen_name_tres.py",
+        "tests/unit/test_s2_vectors.gd",
+    ]
+    for rel in name_files:
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_name.append(rel + "：缺文件")
+
+    for rel in ("src/core/s5_form/name_builder.gd", "src/core/s2_ratio/warn_rules.gd",
+                "src/core/s2_ratio/trace_builder.gd"):
+        p = os.path.join(ROOT, rel.replace("/", os.sep))
+        if not os.path.isfile(p):
+            continue
+        with io.open(p, encoding="utf-8") as f:
+            txt = f.read()
+        if "extends RefCounted" not in txt:
+            bad_name.append(rel + "：内核件必须 extends RefCounted（不得挂节点）")
+        for lit in TIER_NAMES_ALL:
+            if "\"" + lit + "\"" in txt:
+                bad_name.append(rel + f"：出现档名字面量「{lit}」（须走 thresholds.tres）")
+        for lit in REL_ZH_ALL:
+            if "\"" + lit + "\"" in txt:
+                bad_name.append(rel + f"：出现关系中文字面量「{lit}」（须走 contrib_table）")
+
+    tres_p = os.path.join(ROOT, "data", "config", "name_tables.tres")
+    if os.path.isfile(tres_p):
+        with io.open(tres_p, encoding="utf-8") as f:
+            tres = f.read()
+        if "name.suffix.VOID" not in tres:
+            bad_name.append("name_tables.tres：缺 name.suffix.VOID（虚后缀）")
+        for code8 in WARN_CODES8:
+            if code8 not in tres:
+                bad_name.append("name_tables.tres：缺警告码 " + code8)
+    checks.append({
+        "id": "L9",
+        "name": "名字 / 警告 / 判定明细（RefCounted / 字表外置 / 八码齐备 / 重放就位）（M0-03b）",
+        "pass": not bad_name,
+        "violations": bad_name,
     })
 
     failed = [c for c in checks if not c["pass"]]

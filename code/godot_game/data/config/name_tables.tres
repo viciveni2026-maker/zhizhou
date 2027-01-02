@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/name_tables.gd" id="1_tbl"]
+
+[resource]
+script = ExtResource("1_tbl")
+name_keys = PackedStringArray("name.scale.SHU", "name.scale.FA", "name.scale.ZONG", "name.scale.JIN", "name.char.main.WOOD", "name.char.main.FIRE", "name.char.main.EARTH", "name.char.main.METAL", "name.char.main.WATER", "name.char.main.VOID", "name.char.trace.WOOD", "name.char.trace.FIRE", "name.char.trace.EARTH", "name.char.trace.METAL", "name.char.trace.WATER", "name.char.combine.EARTH_METAL", "name.char.combine.EARTH_WATER", "name.char.combine.FIRE_EARTH", "name.char.combine.FIRE_METAL", "name.char.combine.FIRE_WATER", "name.char.combine.METAL_WATER", "name.char.combine.WOOD_EARTH", "name.char.combine.WOOD_FIRE", "name.char.combine.WOOD_METAL", "name.char.combine.WOOD_WATER", "name.suffix.VOID", "name.core.VOID_MAIN", "name.core.PAN", "name.core.PERFECT", "name.core.VOID_ONLY")
+name_zh = PackedStringArray("术", "法", "宗", "禁", "苍", "炎", "垒", "锋", "渊", "妄", "缠", "烈", "厚", "锐", "润", "矿", "泥", "焦", "熔", "沸", "淬", "芽", "炽", "伐", "滋", "·妄", "虚妄", "泛", "圆满", "无相")
+name_en = PackedStringArray("Art", "Craft", "Canon", "Ban", "Verdant", "Flame", "Rampart", "Lance", "Abyss", "Unmake", "Coil", "Ember", "Bulwark", "Shard", "Mist", "Ore", "Mire", "Scorch", "Molten", "Boil", "Quench", "Sproutling", "Blaze", "Fell", "Nourish", "·Unmade", "Unwoven", "All", "Perfection", "Formless")
+elem_zh = PackedStringArray("木", "火", "土", "金", "水", "虚")
+elem_code = PackedStringArray("WOOD", "FIRE", "EARTH", "METAL", "WATER", "VOID")
+technique_zh = PackedStringArray("生", "爆", "垒", "锋", "流", "妄")
+technique_en = PackedStringArray("Sprout", "Blast", "Rampart", "Lance", "Stream", "Unmake")
+affinity_zh = PackedStringArray("缠", "烈", "厚", "锐", "润")
+law_codes = PackedStringArray("LAW_WOOD", "LAW_FIRE", "LAW_EARTH", "LAW_METAL", "LAW_WATER", "LAW_FULL_HEX")
+law_zh = PackedStringArray("瞬生", "逆燃", "崩解", "折锋", "凝滞", "全逆·六合")
+law_en = PackedStringArray("Instant Bloom", "Backfire", "Sunder", "Folded Edge", "Stasis", "Full Reversal: Sixfold")
+warn_codes = PackedStringArray("WARN_CLIFF_DROP", "WARN_VOID_LOST", "WARN_NEAR_UP", "WARN_NEAR_DOWN", "WARN_SEAT_FULL", "WARN_OVERLOAD", "WARN_PURE_PAN", "INFO_LAW_NOT_PRESENT")
+seat_kind_codes = PackedStringArray("MAIN", "NEXT", "TRACE", "STAIN")
+seat_kind_zh = PackedStringArray("主", "次", "痕", "染")
+warn_arglen = PackedInt32Array(4, 1, 3, 2, 4, 2, 0, 0)
+sep = "·"

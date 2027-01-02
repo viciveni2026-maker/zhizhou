@@ -36,6 +36,14 @@ var _tc
 var _cc
 var _s1
 var _s3
+var _nt = null      # NameTables（M0-03b 注入后填 label / 逆法名）
+var _nb = null       # NameBuilder
+
+
+## M0-03b：注入名字构建器后，assemble_form 会把 label / 逆法名填上真实字符
+func set_name_builder(name_builder, name_tables) -> void:
+	_nb = name_builder
+	_nt = name_tables
 
 
 func _init(thresholds, tier_coeffs, casting_consts, s1, s3) -> void:
@@ -261,18 +269,20 @@ func assemble_form(state: String, seats: Dictionary, a_attr: Array, t: int,
 		var k: int = (100 * a_attr[m] - 40 * t) / (5 * t)
 		conc = _tc.conc_step_ppm * k
 		technique = {"kind": "主", "attrs": [m], "coeffPpm": BASE_COEFF_PPM + conc,
-			"concPpm": conc, "label": ""}
+			"concPpm": conc, "label": _nb.technique_zh(m) if _nb != null else ""}
 	elif state == "VOID_MAIN":
 		var k2: int = (100 * a_attr[VOID] - 40 * t) / (5 * t)
 		conc = _tc.conc_step_ppm * k2
 		technique = {"kind": "虚主", "attrs": [VOID], "coeffPpm": BASE_COEFF_PPM + conc,
-			"concPpm": conc, "label": ""}
+			"concPpm": conc, "label": _nb.main_zh(VOID) if _nb != null else ""}
 	elif state == "DUAL_MAIN":
 		technique = {"kind": "合体", "attrs": [seats["main"][0], seats["main"][1]],
-			"coeffPpm": DUAL_PAN_COEFF_PPM, "concPpm": 0, "label": ""}
+			"coeffPpm": DUAL_PAN_COEFF_PPM, "concPpm": 0,
+			"label": _nb.combine_zh(int(seats["main"][0]), int(seats["main"][1])) if _nb != null else ""}
 	elif state == "PAN":
 		technique = {"kind": "代主", "attrs": [seats["main"][0]],
-			"coeffPpm": DUAL_PAN_COEFF_PPM, "concPpm": 0, "label": ""}
+			"coeffPpm": DUAL_PAN_COEFF_PPM, "concPpm": 0,
+			"label": _nb.technique_zh(int(seats["main"][0])) if _nb != null else ""}
 
 	var pan: bool = state in ["PAN", "PURE_PAN"]
 	var mul: int = _tc.pan_half_pct if pan else 100
@@ -280,23 +290,27 @@ func assemble_form(state: String, seats: Dictionary, a_attr: Array, t: int,
 	for x in seats["next"]:
 		if x == VOID:
 			continue
-		affinities.append({"attr": x, "tier": tiers[x], "label": "",
+		affinities.append({"attr": x, "tier": tiers[x],
+			"label": _nb.affinity_zh(x) if _nb != null else "",
 			"coeffPpm": _tc.affinity_coeff[AFFINITY_SLOT[tiers[x]]] * mul / 100})
 	var traces: Array = []
 	for x in seats["trace"]:
 		if x == VOID:
 			continue
-		traces.append({"attr": x, "tier": tiers[x], "label": "",
+		traces.append({"attr": x, "tier": tiers[x],
+			"label": _nb.trace_zh(x) if _nb != null else "",
 			"coeffPpm": _tc.trace_coeff[TRACE_SLOT[tiers[x]]] * mul / 100})
 	var stain = null
 	if (not seats["stain"].is_empty()) and seats["stain"][0] != VOID:
 		var sx: int = seats["stain"][0]
-		stain = {"attr": sx, "tier": tiers[sx], "label": "", "coeffPpm": _tc.stain_coeff}
+		stain = {"attr": sx, "tier": tiers[sx],
+			"label": _nb.trace_zh(sx) if _nb != null else "", "coeffPpm": _tc.stain_coeff}
 
 	var vl: Dictionary = void_laws(a_attr, t, state, available_laws)
 	var inverse_laws: Array = []
 	for l in vl["laws"]:
-		inverse_laws.append({"lawId": l, "name": "", "baseAttr": -1})
+		inverse_laws.append({"lawId": l,
+			"name": _nb.law_zh_by_code(str(l)) if _nb != null else "", "baseAttr": -1})
 	var balance: int = _tc.pan_balance_ppm if (pan or state == "PERFECT") else 0
 	return {"technique": technique, "affinities": affinities, "traces": traces,
 		"stain": stain, "inverseLaws": inverse_laws, "fullHex": vl["fullHex"],

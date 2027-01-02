@@ -1,7 +1,7 @@
 {
   "checker": "m0_layout",
   "root": "C:\\Users\\13654\\Desktop\\织咒_项目成果_2026-12-25\\code\\godot_game",
-  "total": 8,
+  "total": 9,
   "failed": 0,
   "verdict": "PASS",
   "checks": [
@@ -17,7 +17,7 @@
       "name": "src/core/** 无 extends Node（纯 RefCounted）",
       "pass": true,
       "violations": [],
-      "scanned": 10
+      "scanned": 14
     },
     {
       "id": "L3",
@@ -52,6 +52,12 @@
     {
       "id": "L8",
       "name": "比例环 HUD（Control + _draw / 三档冻结 / 阈值外置 / 单测就位）（M0-04）",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "L9",
+      "name": "名字 / 警告 / 判定明细（RefCounted / 字表外置 / 八码齐备 / 重放就位）（M0-03b）",
       "pass": true,
       "violations": []
     }

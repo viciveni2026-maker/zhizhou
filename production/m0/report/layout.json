@@ -1,7 +1,7 @@
 {
   "checker": "m0_layout",
   "root": "C:\\Users\\13654\\Desktop\\织咒_项目成果_2026-12-25\\code\\godot_game",
-  "total": 10,
+  "total": 11,
   "failed": 0,
   "verdict": "PASS",
   "checks": [
@@ -64,6 +64,12 @@
     {
       "id": "L10",
       "name": "警告三层 + 悬崖双态（栏≤1 / 环外≤2 / tag≤1 / ⚠✕ + 虚失效两路径）（M0-05/06）",
+      "pass": true,
+      "violations": []
+    },
+    {
+      "id": "L11",
+      "name": "C 层水墨低保真（3–5 贴片 / shd_c_layer_grade / Z0–Z1 封顶 / 无自发光）（M0-07）",
       "pass": true,
       "violations": []
     }

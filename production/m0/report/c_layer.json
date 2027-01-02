@@ -1,0 +1,71 @@
+{
+  "cap_luma": 0.5436,
+  "cap_ratio": 0.6,
+  "checks": 102,
+  "fails": 0,
+  "notes": [
+    {
+      "max_luma": 0.451,
+      "max_sat": 0.0,
+      "mean_luma": 0.131,
+      "size": [
+        128,
+        128
+      ],
+      "tile": "bg_room_a_floor.png"
+    },
+    {
+      "max_luma": 0.286,
+      "max_sat": 0.0,
+      "mean_luma": 0.106,
+      "size": [
+        128,
+        128
+      ],
+      "tile": "bg_room_a_wall.png"
+    },
+    {
+      "max_luma": 0.447,
+      "max_sat": 0.0,
+      "mean_luma": 0.096,
+      "size": [
+        128,
+        128
+      ],
+      "tile": "bg_room_boss_floor.png"
+    },
+    {
+      "max_luma": 0.078,
+      "max_sat": 0.0,
+      "mean_luma": 0.078,
+      "size": [
+        256,
+        256
+      ],
+      "tile": "bg_overlay_ink_01.png"
+    },
+    {
+      "max_luma": 0.176,
+      "max_sat": 0.0,
+      "mean_luma": 0.085,
+      "size": [
+        128,
+        256
+      ],
+      "tile": "bg_curtain_01.png"
+    },
+    {
+      "canvas_items": 5,
+      "scene": "room_a.tscn"
+    },
+    {
+      "canvas_items": 5,
+      "scene": "room_boss.tscn"
+    },
+    {
+      "floor_mean_luma": 0.131,
+      "foot_contrast": 5.3
+    }
+  ],
+  "paper_luma": 0.906
+}

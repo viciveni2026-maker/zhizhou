@@ -319,6 +319,75 @@ def main() -> int:
         "violations": bad_warn,
     })
 
+    # M0-07 · L11：C 层水墨低保真（灰墨贴片 / shd_c_layer_grade / Z0–Z1 封顶 / 全灰阶）
+    bad_c = []
+    c_tiles = [
+        "assets/c_layer/bg_room_a_floor.png",
+        "assets/c_layer/bg_room_a_wall.png",
+        "assets/c_layer/bg_room_boss_floor.png",
+        "assets/c_layer/bg_overlay_ink_01.png",
+        "assets/c_layer/bg_curtain_01.png",
+    ]
+    for rel in c_tiles:
+        p = os.path.join(ROOT, rel.replace("/", os.sep))
+        if not os.path.isfile(p):
+            bad_c.append(rel + "：缺贴片")
+        elif os.path.getsize(p) < 200:
+            bad_c.append(rel + "：贴片文件过小（疑似空图）")
+    if len(c_tiles) < 3 or len(c_tiles) > 5:
+        bad_c.append(f"C 层贴片数量 {len(c_tiles)} 不在 3–5 张（任务卡 M0-07）")
+
+    shd_p = os.path.join(ROOT, "assets", "shaders", "shd_c_layer_grade.gdshader")
+    if not os.path.isfile(shd_p):
+        bad_c.append("assets/shaders/shd_c_layer_grade.gdshader：缺文件")
+    else:
+        with io.open(shd_p, encoding="utf-8") as f:
+            shd_txt = f.read()
+        for uni in ("brightness_cap", "paper_luma", "sat_cap", "ink_levels", "density_darken"):
+            if "uniform" not in shd_txt or uni not in shd_txt:
+                bad_c.append(f"shd_c_layer_grade：缺 uniform {uni}")
+        if "EMISSION" in shd_txt:
+            bad_c.append("shd_c_layer_grade：出现 EMISSION（C 层不发光）")
+        if "COLOR" not in shd_txt:
+            bad_c.append("shd_c_layer_grade：未写 COLOR 输出")
+
+    for rel in ("scenes/c_layer/room_a.tscn", "scenes/c_layer/room_boss.tscn"):
+        p = os.path.join(ROOT, rel.replace("/", os.sep))
+        if not os.path.isfile(p):
+            bad_c.append(rel + "：缺场景")
+            continue
+        with io.open(p, encoding="utf-8") as f:
+            tscn_txt = f.read()
+        import re as _re
+        for m in _re.finditer(r"z_index\s*=\s*(-?\d+)", tscn_txt):
+            z = int(m.group(1))
+            if z < 0 or z > 1:
+                bad_c.append(f"{rel}：z_index={z} 越过 Z1（C 层封 Z0–Z1，永不越 Z3）")
+        if "shd_c_layer_grade" not in tscn_txt:
+            bad_c.append(f"{rel}：未挂 shd_c_layer_grade 材质")
+
+    for rel in ("tools/gen_c_layer_tiles.gd", "tools/gen_c_layer_scenes.gd",
+                "tests/unit/test_c_layer.gd", "tests/tools/render_c_layer.gd"):
+        if not os.path.isfile(os.path.join(ROOT, rel.replace("/", os.sep))):
+            bad_c.append(rel + "：缺文件")
+
+    t_p = os.path.join(ROOT, "tools", "gen_c_layer_tiles.gd")
+    if os.path.isfile(t_p):
+        with io.open(t_p, encoding="utf-8") as f:
+            t_txt = f.read()
+        if "L_PAPER_ECHO" not in t_txt:
+            bad_c.append("gen_c_layer_tiles.gd：缺露白上限常量（防越 G11 亮度上限）")
+        for lit in ("emission", "light("):
+            if lit in t_txt:
+                bad_c.append(f"gen_c_layer_tiles.gd：出现发光相关 {lit}")
+
+    checks.append({
+        "id": "L11",
+        "name": "C 层水墨低保真（3–5 贴片 / shd_c_layer_grade / Z0–Z1 封顶 / 无自发光）（M0-07）",
+        "pass": not bad_c,
+        "violations": bad_c,
+    })
+
     failed = [c for c in checks if not c["pass"]]
     for c in checks:
         print(f"[{c['id']}] {'PASS' if c['pass'] else 'FAIL'}  {c['name']}")

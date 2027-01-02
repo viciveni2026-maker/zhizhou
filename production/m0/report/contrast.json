@@ -1,0 +1,33 @@
+{
+  "c_only_120": {
+    "max_luma": 0.298,
+    "max_sat": 0.0,
+    "mean_luma": 0.0586,
+    "pixels": 1024000
+  },
+  "c_only_60": {
+    "max_luma": 0.4,
+    "max_sat": 0.0,
+    "mean_luma": 0.0786,
+    "pixels": 1024000
+  },
+  "cap_luma": 0.5412,
+  "cap_ratio": 0.6,
+  "composite_120": {
+    "max_luma": 0.9033,
+    "max_sat": 1.0,
+    "mean_luma": 0.0672,
+    "pixels": 1024000
+  },
+  "composite_60": {
+    "max_luma": 0.9033,
+    "max_sat": 1.0,
+    "mean_luma": 0.083,
+    "pixels": 1024000
+  },
+  "density_darken_ratio": 0.746,
+  "formula": "C层最亮 luma <= paper_luma * 0.60",
+  "paper_luma": 0.902,
+  "verdict": "PASS",
+  "violations": []
+}
